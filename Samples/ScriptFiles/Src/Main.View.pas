@@ -39,31 +39,24 @@ type
     lbArquivo: TLabel;
     gBoxScript: TGroupBox;
     memoScript: TIDEMemo;
-    pnStatus: TPanel;
-    lbStatus: TLabel;
     IDEScripter1: TIDEScripter;
     PascalStyler: TScrPascalMemoStyler;
     procedure FormCreate(Sender: TObject);
-    procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
     procedure btnCarregarScriptClick(Sender: TObject);
     procedure btnSalvarScriptClick(Sender: TObject);
     procedure btnExecutarClick(Sender: TObject);
     procedure memoScriptChange(Sender: TObject);
     procedure edtValorCompraChange(Sender: TObject);
-    procedure ScripterError(Sender: TObject; var Msg: string; Row, Col: Integer;
-      var ShowException: Boolean);
+    procedure ScripterError(Sender: TObject; var Msg: string; Row, Col: Integer; var ShowException: Boolean);
   private
     FScriptAtual: Integer;
     FCodigoSalvo: string;
     FCarregando: Boolean;
-    FFormatSettings: TFormatSettings;
     function NomeArquivo(ANumero: Integer): string;
-    function ConfirmarAlteracoes: Boolean;
     procedure CarregarScript(ANumero: Integer);
     procedure SalvarScript(ANumero: Integer);
     procedure LimparResultados;
     procedure AtualizarArquivo;
-    procedure MostrarErro(const AMensagem: string);
   end;
 
 var
@@ -75,13 +68,7 @@ implementation
 
 procedure TMainView.FormCreate(Sender: TObject);
 begin
-  FFormatSettings := TFormatSettings.Create('pt-BR');
-  try
-    Self.CarregarScript(1);
-  except
-    on E: Exception do
-      Self.MostrarErro(E.Message);
-  end;
+  Self.CarregarScript(1);
 end;
 
 function TMainView.NomeArquivo(ANumero: Integer): string;
@@ -115,7 +102,6 @@ begin
   btnExecutar.Enabled := True;
   Self.LimparResultados;
   Self.AtualizarArquivo;
-  lbStatus.Caption := 'Script carregado. Edite a regra, execute ou salve no arquivo.';
 end;
 
 procedure TMainView.SalvarScript(ANumero: Integer);
@@ -128,80 +114,33 @@ begin
   memoScript.Lines.SaveToFile(LArquivo, TEncoding.UTF8);
   FCodigoSalvo := memoScript.Lines.Text;
   Self.AtualizarArquivo;
-  lbStatus.Caption := ExtractFileName(LArquivo) + ' salvo em UTF-8.';
-end;
-
-function TMainView.ConfirmarAlteracoes: Boolean;
-begin
-  Result := True;
-  if (FScriptAtual = 0) or (memoScript.Lines.Text = FCodigoSalvo) then
-    Exit;
-
-  case TaskMessageDlg('Salvar alterações',
-    'O script foi alterado. Deseja salvar antes de continuar?',
-    mtConfirmation, [mbYes, mbNo, mbCancel], 0, mbCancel,
-    ['Salvar', 'Descartar', 'Cancelar']) of
-    mrYes: Self.SalvarScript(FScriptAtual);
-    mrNo: Result := True;
-  else
-    Result := False;
-  end;
 end;
 
 procedure TMainView.btnCarregarScriptClick(Sender: TObject);
 begin
-  try
-    if Self.ConfirmarAlteracoes then
-      Self.CarregarScript((Sender as TButton).Tag);
-  except
-    on E: Exception do
-      Self.MostrarErro(E.Message);
-  end;
+  Self.CarregarScript((Sender as TButton).Tag);
 end;
 
 procedure TMainView.btnSalvarScriptClick(Sender: TObject);
 begin
-  try
-    Self.SalvarScript((Sender as TButton).Tag);
-  except
-    on E: Exception do
-      Self.MostrarErro(E.Message);
-  end;
+  Self.SalvarScript((Sender as TButton).Tag);
 end;
 
 procedure TMainView.btnExecutarClick(Sender: TObject);
 begin
   Self.LimparResultados;
-  try
-    var LValorCompra: Currency;
-    if not TryStrToCurr(Trim(edtValorCompra.Text), LValorCompra, FFormatSettings) then
-      raise EArgumentException.Create('Informe um valor válido, por exemplo: 400,00.');
 
-    LValorCompra := RoundTo(LValorCompra, -2);
-    if LValorCompra <= 0 then
-      raise EArgumentException.Create('O valor da compra deve ser maior que zero.');
+  var LValorCompra := StrToFloatDef(edtValorCompra.Text, 0) ;
+  if LValorCompra <= 0 then
+    raise Exception.Create('O valor da compra deve ser maior que zero.');
 
-    // Executa o texto atual do editor, inclusive antes de salvar o arquivo.
-    IDEScripter1.SourceCode := memoScript.Lines;
-    IDEScripter1.Compile;
-    var LRetorno := IDEScripter1.ExecuteSubroutineAsVariant('CalcularDesconto', [LValorCompra]);
-    if not VarIsNumeric(LRetorno) or (VarType(LRetorno) = varBoolean) then
-      raise EArgumentException.Create('CalcularDesconto deve retornar um valor numérico.');
+  IDEScripter1.SourceCode := memoScript.Lines;
+  IDEScripter1.Compile;
+  var LDesconto := IDEScripter1.ExecuteSubroutineAsVariant('CalcularDesconto', [LValorCompra]);
 
-    var LDesconto: Double := LRetorno;
-    if IsNan(LDesconto) or IsInfinite(LDesconto) or
-      (LDesconto < 0) or (LDesconto > LValorCompra) then
-      raise EArgumentException.Create('O desconto deve estar entre zero e o valor da compra.');
-
-    var LValorDesconto: Currency := RoundTo(LDesconto, -2);
-    var LValorFinal := LValorCompra - LValorDesconto;
-    edtDesconto.Text := 'R$ ' + FormatFloat('#,##0.00', LValorDesconto, FFormatSettings);
-    edtValorFinal.Text := 'R$ ' + FormatFloat('#,##0.00', LValorFinal, FFormatSettings);
-    lbStatus.Caption := 'Calculado com o script do editor. Salve para manter as alterações no arquivo.';
-  except
-    on E: Exception do
-      Self.MostrarErro(E.Message);
-  end;
+  var LValorFinal := LValorCompra - LDesconto;
+  edtDesconto.Text := 'R$ ' + FloatToStr(LDesconto);
+  edtValorFinal.Text := 'R$ ' + FloatToStr(LValorFinal);
 end;
 
 procedure TMainView.LimparResultados;
@@ -229,41 +168,17 @@ begin
 
   Self.LimparResultados;
   Self.AtualizarArquivo;
-  lbStatus.Caption := 'Script alterado. Execute para testar ou salve no arquivo correspondente.';
 end;
 
 procedure TMainView.edtValorCompraChange(Sender: TObject);
 begin
   Self.LimparResultados;
-  lbStatus.Caption := 'Valor da compra alterado. Execute novamente.';
 end;
 
-procedure TMainView.FormCloseQuery(Sender: TObject; var CanClose: Boolean);
-begin
-  try
-    CanClose := Self.ConfirmarAlteracoes;
-  except
-    on E: Exception do
-    begin
-      CanClose := False;
-      Self.MostrarErro(E.Message);
-    end;
-  end;
-end;
-
-procedure TMainView.MostrarErro(const AMensagem: string);
-begin
-  Self.LimparResultados;
-  lbStatus.Caption := 'Erro: ' + AMensagem;
-  TaskMessageDlg('TMS Scripter - Erro', AMensagem, mtError, [mbOK], 0);
-end;
-
-procedure TMainView.ScripterError(Sender: TObject; var Msg: string; Row, Col: Integer;
-  var ShowException: Boolean);
+procedure TMainView.ScripterError(Sender: TObject; var Msg: string; Row, Col: Integer; var ShowException: Boolean);
 begin
   if Row > 0 then
     Msg := Format('Linha %d, coluna %d: %s', [Row, Col, Msg]);
-  ShowException := True;
 end;
 
 end.

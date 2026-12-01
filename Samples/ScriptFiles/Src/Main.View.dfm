@@ -14,7 +14,6 @@ object MainView: TMainView
   Font.Style = []
   KeyPreview = True
   Position = poScreenCenter
-  OnCloseQuery = FormCloseQuery
   OnCreate = FormCreate
   TextHeight = 17
   object pnVenda: TPanel
@@ -156,7 +155,7 @@ object MainView: TMainView
     Left = 0
     Top = 186
     Width = 900
-    Height = 376
+    Height = 414
     Align = alClient
     Caption = ' Script Pascal '
     Padding.Left = 8
@@ -164,11 +163,12 @@ object MainView: TMainView
     Padding.Right = 8
     Padding.Bottom = 8
     TabOrder = 2
+    ExplicitHeight = 376
     object memoScript: TIDEMemo
       Left = 10
       Top = 27
       Width = 880
-      Height = 339
+      Height = 377
       Cursor = crIBeam
       ActiveLineSettings.ShowActiveLine = False
       ActiveLineSettings.ShowActiveLineIndicator = False
@@ -286,27 +286,7 @@ object MainView: TMainView
       Version = '3.9.3.0'
       WordWrap = wwNone
       OnChange = memoScriptChange
-    end
-  end
-  object pnStatus: TPanel
-    Left = 0
-    Top = 562
-    Width = 900
-    Height = 38
-    Align = alBottom
-    BevelOuter = bvNone
-    Padding.Left = 16
-    Padding.Right = 16
-    TabOrder = 3
-    object lbStatus: TLabel
-      Left = 16
-      Top = 0
-      Width = 868
-      Height = 38
-      Align = alClient
-      AutoSize = False
-      Caption = 'Carregue um script para calcular o desconto.'
-      Layout = tlCenter
+      ExplicitHeight = 339
     end
   end
   object IDEScripter1: TIDEScripter
