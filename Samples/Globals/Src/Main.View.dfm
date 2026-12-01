@@ -109,9 +109,9 @@ object MainView: TMainView
     TabOrder = 1
     object mmScript: TIDEMemo
       Left = 10
-      Top = 10
+      Top = 27
       Width = 800
-      Height = 388
+      Height = 371
       Cursor = crIBeam
       ActiveLineSettings.ShowActiveLine = False
       ActiveLineSettings.ShowActiveLineIndicator = False
@@ -205,7 +205,7 @@ object MainView: TMainView
         'end;')
       MarkerList.UseDefaultMarkerImageIndex = False
       MarkerList.DefaultMarkerImageIndex = -1
-      MarkerList.ImageTransparentColor = -1
+      MarkerList.ImageTransparentColor = 33554432
       OleDropTarget = []
       PrintOptions.MarginLeft = 0
       PrintOptions.MarginRight = 0
@@ -238,8 +238,6 @@ object MainView: TMainView
       Version = '3.9.3.0'
       WordWrap = wwNone
       OnChange = LimparResultadosChange
-      ExplicitTop = 27
-      ExplicitHeight = 371
     end
   end
   object IDEScripter1: TIDEScripter
