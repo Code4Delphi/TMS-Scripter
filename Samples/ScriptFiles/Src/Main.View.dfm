@@ -24,7 +24,6 @@ object MainView: TMainView
     Align = alTop
     BevelOuter = bvNone
     TabOrder = 0
-    ExplicitTop = 6
     object lbValorCompra: TLabel
       Left = 16
       Top = 16
@@ -150,8 +149,6 @@ object MainView: TMainView
     Padding.Right = 8
     Padding.Bottom = 8
     TabOrder = 2
-    ExplicitTop = 186
-    ExplicitHeight = 376
     object mmScript: TIDEMemo
       Left = 10
       Top = 27
@@ -241,7 +238,7 @@ object MainView: TMainView
         '')
       MarkerList.UseDefaultMarkerImageIndex = False
       MarkerList.DefaultMarkerImageIndex = -1
-      MarkerList.ImageTransparentColor = -1
+      MarkerList.ImageTransparentColor = 33554432
       OleDropTarget = []
       PrintOptions.MarginLeft = 0
       PrintOptions.MarginRight = 0
@@ -274,9 +271,6 @@ object MainView: TMainView
       Version = '3.9.3.0'
       WordWrap = wwNone
       OnChange = mmScriptChange
-      ExplicitLeft = 9
-      ExplicitTop = 26
-      ExplicitHeight = 377
     end
   end
   object IDEScripter1: TIDEScripter

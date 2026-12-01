@@ -24,6 +24,9 @@
         <Projects Include="ScriptFiles\ScripterScriptFiles.dproj">
             <Dependencies/>
         </Projects>
+        <Projects Include="Globals\ScripterGlobals.dproj">
+            <Dependencies/>
+        </Projects>
     </ItemGroup>
     <ProjectExtensions>
         <Borland.Personality>Default.Personality.12</Borland.Personality>
@@ -95,14 +98,23 @@
     <Target Name="ScripterScriptFiles:Make">
         <MSBuild Projects="ScriptFiles\ScripterScriptFiles.dproj" Targets="Make"/>
     </Target>
+    <Target Name="ScripterGlobals">
+        <MSBuild Projects="Globals\ScripterGlobals.dproj"/>
+    </Target>
+    <Target Name="ScripterGlobals:Clean">
+        <MSBuild Projects="Globals\ScripterGlobals.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="ScripterGlobals:Make">
+        <MSBuild Projects="Globals\ScripterGlobals.dproj" Targets="Make"/>
+    </Target>
     <Target Name="Build">
-        <CallTarget Targets="ScripterSimple;ScripterShippingCalculator;ScripterFunctions;ScripterObjectParameters;ScripterDiscountRules;ScripterCustomReports;ScripterScriptFiles"/>
+        <CallTarget Targets="ScripterSimple;ScripterShippingCalculator;ScripterFunctions;ScripterObjectParameters;ScripterDiscountRules;ScripterCustomReports;ScripterScriptFiles;ScripterGlobals"/>
     </Target>
     <Target Name="Clean">
-        <CallTarget Targets="ScripterSimple:Clean;ScripterShippingCalculator:Clean;ScripterFunctions:Clean;ScripterObjectParameters:Clean;ScripterDiscountRules:Clean;ScripterCustomReports:Clean;ScripterScriptFiles:Clean"/>
+        <CallTarget Targets="ScripterSimple:Clean;ScripterShippingCalculator:Clean;ScripterFunctions:Clean;ScripterObjectParameters:Clean;ScripterDiscountRules:Clean;ScripterCustomReports:Clean;ScripterScriptFiles:Clean;ScripterGlobals:Clean"/>
     </Target>
     <Target Name="Make">
-        <CallTarget Targets="ScripterSimple:Make;ScripterShippingCalculator:Make;ScripterFunctions:Make;ScripterObjectParameters:Make;ScripterDiscountRules:Make;ScripterCustomReports:Make;ScripterScriptFiles:Make"/>
+        <CallTarget Targets="ScripterSimple:Make;ScripterShippingCalculator:Make;ScripterFunctions:Make;ScripterObjectParameters:Make;ScripterDiscountRules:Make;ScripterCustomReports:Make;ScripterScriptFiles:Make;ScripterGlobals:Make"/>
     </Target>
     <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
 </Project>
