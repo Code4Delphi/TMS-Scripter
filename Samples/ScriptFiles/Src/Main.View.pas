@@ -36,27 +36,24 @@ type
     btnSalvarScript1: TButton;
     btnCarregarScript2: TButton;
     btnSalvarScript2: TButton;
-    lbArquivo: TLabel;
     gBoxScript: TGroupBox;
-    memoScript: TIDEMemo;
+    mmScript: TIDEMemo;
     IDEScripter1: TIDEScripter;
     PascalStyler: TScrPascalMemoStyler;
     procedure FormCreate(Sender: TObject);
-    procedure btnCarregarScriptClick(Sender: TObject);
-    procedure btnSalvarScriptClick(Sender: TObject);
     procedure btnExecutarClick(Sender: TObject);
-    procedure memoScriptChange(Sender: TObject);
+    procedure mmScriptChange(Sender: TObject);
     procedure edtValorCompraChange(Sender: TObject);
     procedure ScripterError(Sender: TObject; var Msg: string; Row, Col: Integer; var ShowException: Boolean);
+    procedure btnCarregarScript1Click(Sender: TObject);
+    procedure btnCarregarScript2Click(Sender: TObject);
+    procedure btnSalvarScript1Click(Sender: TObject);
+    procedure btnSalvarScript2Click(Sender: TObject);
   private
-    FScriptAtual: Integer;
-    FCodigoSalvo: string;
-    FCarregando: Boolean;
     function NomeArquivo(ANumero: Integer): string;
-    procedure CarregarScript(ANumero: Integer);
-    procedure SalvarScript(ANumero: Integer);
+    procedure CarregarScript1;
+    procedure CarregarScript2;
     procedure LimparResultados;
-    procedure AtualizarArquivo;
   end;
 
 var
@@ -68,7 +65,7 @@ implementation
 
 procedure TMainView.FormCreate(Sender: TObject);
 begin
-  Self.CarregarScript(1);
+  Self.CarregarScript1;
 end;
 
 function TMainView.NomeArquivo(ANumero: Integer): string;
@@ -80,50 +77,36 @@ begin
     Format('Scripts\script-%.2d.psc', [ANumero]));
 end;
 
-procedure TMainView.CarregarScript(ANumero: Integer);
+procedure TMainView.btnCarregarScript1Click(Sender: TObject);
 begin
-  var LCodigo := TStringList.Create;
-  try
-    LCodigo.LoadFromFile(Self.NomeArquivo(ANumero), TEncoding.UTF8);
-    FCarregando := True;
-    try
-      memoScript.Lines.Assign(LCodigo);
-      FScriptAtual := ANumero;
-      FCodigoSalvo := memoScript.Lines.Text;
-    finally
-      FCarregando := False;
-    end;
-  finally
-    LCodigo.Free;
-  end;
+  Self.CarregarScript1;
+end;
 
-  btnSalvarScript1.Enabled := FScriptAtual = 1;
-  btnSalvarScript2.Enabled := FScriptAtual = 2;
+procedure TMainView.CarregarScript1;
+begin
+  var LArquivo := '.\Scripts\script-01.psc'; //TPath.Combine(ExtractFilePath(ParamStr(0)), 'Scripts\script-01.psc');
+  mmScript.Lines.LoadFromFile(LArquivo);
+
+  btnSalvarScript1.Enabled := True;
+  btnSalvarScript2.Enabled := False;
   btnExecutar.Enabled := True;
   Self.LimparResultados;
-  Self.AtualizarArquivo;
 end;
 
-procedure TMainView.SalvarScript(ANumero: Integer);
+procedure TMainView.btnCarregarScript2Click(Sender: TObject);
 begin
-  if (FScriptAtual = 0) or (ANumero <> FScriptAtual) then
-    raise EInvalidOperation.Create('Carregue este script antes de salvá-lo.');
-
-  var LArquivo := Self.NomeArquivo(ANumero);
-  ForceDirectories(ExtractFilePath(LArquivo));
-  memoScript.Lines.SaveToFile(LArquivo, TEncoding.UTF8);
-  FCodigoSalvo := memoScript.Lines.Text;
-  Self.AtualizarArquivo;
+  Self.CarregarScript2;
 end;
 
-procedure TMainView.btnCarregarScriptClick(Sender: TObject);
+procedure TMainView.CarregarScript2;
 begin
-  Self.CarregarScript((Sender as TButton).Tag);
-end;
+  var LArquivo := '.\Scripts\script-02.psc';
+  mmScript.Lines.LoadFromFile(LArquivo);
 
-procedure TMainView.btnSalvarScriptClick(Sender: TObject);
-begin
-  Self.SalvarScript((Sender as TButton).Tag);
+  btnSalvarScript1.Enabled := False;
+  btnSalvarScript2.Enabled := True;
+  btnExecutar.Enabled := True;
+  Self.LimparResultados;
 end;
 
 procedure TMainView.btnExecutarClick(Sender: TObject);
@@ -134,7 +117,7 @@ begin
   if LValorCompra <= 0 then
     raise Exception.Create('O valor da compra deve ser maior que zero.');
 
-  IDEScripter1.SourceCode := memoScript.Lines;
+  IDEScripter1.SourceCode := mmScript.Lines;
   IDEScripter1.Compile;
   var LDesconto := IDEScripter1.ExecuteSubroutineAsVariant('CalcularDesconto', [LValorCompra]);
 
@@ -143,31 +126,35 @@ begin
   edtValorFinal.Text := 'R$ ' + FloatToStr(LValorFinal);
 end;
 
+procedure TMainView.btnSalvarScript1Click(Sender: TObject);
+begin
+  if mmScript.Lines.Text.Trim.IsEmpty then
+    raise Exception.Create('Informe o script para salva-lo');
+
+  var LArquivo := '.\Scripts\script-01.psc';
+  ForceDirectories(ExtractFilePath(LArquivo));
+  mmScript.Lines.SaveToFile(LArquivo, TEncoding.UTF8);
+end;
+
+procedure TMainView.btnSalvarScript2Click(Sender: TObject);
+begin
+  if mmScript.Lines.Text.Trim.IsEmpty then
+    raise Exception.Create('Informe o script para salva-lo');
+
+  var LArquivo := '.\Scripts\script-02.psc';
+  ForceDirectories(ExtractFilePath(LArquivo));
+  mmScript.Lines.SaveToFile(LArquivo, TEncoding.UTF8);
+end;
+
 procedure TMainView.LimparResultados;
 begin
   edtDesconto.Clear;
   edtValorFinal.Clear;
 end;
 
-procedure TMainView.AtualizarArquivo;
+procedure TMainView.mmScriptChange(Sender: TObject);
 begin
-  if FScriptAtual = 0 then
-    Exit;
-
-  var LArquivo := Self.NomeArquivo(FScriptAtual);
-  lbArquivo.Caption := 'Arquivo: ' + ExtractFileName(LArquivo);
-  if memoScript.Lines.Text <> FCodigoSalvo then
-    lbArquivo.Caption := lbArquivo.Caption + ' (alterado)';
-  lbArquivo.Hint := LArquivo;
-end;
-
-procedure TMainView.memoScriptChange(Sender: TObject);
-begin
-  if FCarregando then
-    Exit;
-
   Self.LimparResultados;
-  Self.AtualizarArquivo;
 end;
 
 procedure TMainView.edtValorCompraChange(Sender: TObject);

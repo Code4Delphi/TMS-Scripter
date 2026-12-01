@@ -24,6 +24,7 @@ object MainView: TMainView
     Align = alTop
     BevelOuter = bvNone
     TabOrder = 0
+    ExplicitTop = 6
     object lbValorCompra: TLabel
       Left = 16
       Top = 16
@@ -51,7 +52,7 @@ object MainView: TMainView
     object edtValorCompra: TEdit
       Left = 16
       Top = 38
-      Width = 160
+      Width = 180
       Height = 25
       TabOrder = 0
       Text = '400,00'
@@ -60,7 +61,7 @@ object MainView: TMainView
     object edtDesconto: TEdit
       Left = 200
       Top = 38
-      Width = 160
+      Width = 180
       Height = 25
       Color = clBtnFace
       ReadOnly = True
@@ -69,14 +70,14 @@ object MainView: TMainView
     object edtValorFinal: TEdit
       Left = 384
       Top = 38
-      Width = 160
+      Width = 180
       Height = 25
       Color = clBtnFace
       ReadOnly = True
       TabOrder = 2
     end
     object btnExecutar: TButton
-      Left = 568
+      Left = 569
       Top = 35
       Width = 144
       Height = 30
@@ -90,24 +91,10 @@ object MainView: TMainView
     Left = 0
     Top = 92
     Width = 900
-    Height = 94
+    Height = 61
     Align = alTop
     BevelOuter = bvNone
     TabOrder = 1
-    DesignSize = (
-      900
-      94)
-    object lbArquivo: TLabel
-      Left = 16
-      Top = 55
-      Width = 868
-      Height = 17
-      Anchors = [akLeft, akTop, akRight]
-      AutoSize = False
-      Caption = 'Nenhum script carregado'
-      ParentShowHint = False
-      ShowHint = True
-    end
     object btnCarregarScript1: TButton
       Tag = 1
       Left = 16
@@ -116,18 +103,18 @@ object MainView: TMainView
       Height = 30
       Caption = 'Carregar script 1'
       TabOrder = 0
-      OnClick = btnCarregarScriptClick
+      OnClick = btnCarregarScript1Click
     end
     object btnSalvarScript1: TButton
       Tag = 1
-      Left = 179
+      Left = 174
       Top = 12
       Width = 145
       Height = 30
       Caption = 'Salvar script 1'
       Enabled = False
       TabOrder = 1
-      OnClick = btnSalvarScriptClick
+      OnClick = btnSalvarScript1Click
     end
     object btnCarregarScript2: TButton
       Tag = 2
@@ -137,25 +124,25 @@ object MainView: TMainView
       Height = 30
       Caption = 'Carregar script 2'
       TabOrder = 2
-      OnClick = btnCarregarScriptClick
+      OnClick = btnCarregarScript2Click
     end
     object btnSalvarScript2: TButton
       Tag = 2
-      Left = 511
+      Left = 506
       Top = 12
       Width = 145
       Height = 30
       Caption = 'Salvar script 2'
       Enabled = False
       TabOrder = 3
-      OnClick = btnSalvarScriptClick
+      OnClick = btnSalvarScript2Click
     end
   end
   object gBoxScript: TGroupBox
     Left = 0
-    Top = 186
+    Top = 153
     Width = 900
-    Height = 414
+    Height = 447
     Align = alClient
     Caption = ' Script Pascal '
     Padding.Left = 8
@@ -163,12 +150,13 @@ object MainView: TMainView
     Padding.Right = 8
     Padding.Bottom = 8
     TabOrder = 2
+    ExplicitTop = 186
     ExplicitHeight = 376
-    object memoScript: TIDEMemo
+    object mmScript: TIDEMemo
       Left = 10
       Top = 27
       Width = 880
-      Height = 377
+      Height = 410
       Cursor = crIBeam
       ActiveLineSettings.ShowActiveLine = False
       ActiveLineSettings.ShowActiveLineIndicator = False
@@ -285,8 +273,10 @@ object MainView: TMainView
       UseStyler = True
       Version = '3.9.3.0'
       WordWrap = wwNone
-      OnChange = memoScriptChange
-      ExplicitHeight = 339
+      OnChange = mmScriptChange
+      ExplicitLeft = 9
+      ExplicitTop = 26
+      ExplicitHeight = 377
     end
   end
   object IDEScripter1: TIDEScripter
