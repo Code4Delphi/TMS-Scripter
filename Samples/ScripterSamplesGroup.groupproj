@@ -21,6 +21,9 @@
         <Projects Include="CustomReports\ScripterCustomReports.dproj">
             <Dependencies/>
         </Projects>
+        <Projects Include="ScriptFiles\ScripterScriptFiles.dproj">
+            <Dependencies/>
+        </Projects>
     </ItemGroup>
     <ProjectExtensions>
         <Borland.Personality>Default.Personality.12</Borland.Personality>
@@ -83,14 +86,23 @@
     <Target Name="ScripterCustomReports:Make">
         <MSBuild Projects="CustomReports\ScripterCustomReports.dproj" Targets="Make"/>
     </Target>
+    <Target Name="ScripterScriptFiles">
+        <MSBuild Projects="ScriptFiles\ScripterScriptFiles.dproj"/>
+    </Target>
+    <Target Name="ScripterScriptFiles:Clean">
+        <MSBuild Projects="ScriptFiles\ScripterScriptFiles.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="ScripterScriptFiles:Make">
+        <MSBuild Projects="ScriptFiles\ScripterScriptFiles.dproj" Targets="Make"/>
+    </Target>
     <Target Name="Build">
-        <CallTarget Targets="ScripterSimple;ScripterShippingCalculator;ScripterFunctions;ScripterObjectParameters;ScripterDiscountRules;ScripterCustomReports"/>
+        <CallTarget Targets="ScripterSimple;ScripterShippingCalculator;ScripterFunctions;ScripterObjectParameters;ScripterDiscountRules;ScripterCustomReports;ScripterScriptFiles"/>
     </Target>
     <Target Name="Clean">
-        <CallTarget Targets="ScripterSimple:Clean;ScripterShippingCalculator:Clean;ScripterFunctions:Clean;ScripterObjectParameters:Clean;ScripterDiscountRules:Clean;ScripterCustomReports:Clean"/>
+        <CallTarget Targets="ScripterSimple:Clean;ScripterShippingCalculator:Clean;ScripterFunctions:Clean;ScripterObjectParameters:Clean;ScripterDiscountRules:Clean;ScripterCustomReports:Clean;ScripterScriptFiles:Clean"/>
     </Target>
     <Target Name="Make">
-        <CallTarget Targets="ScripterSimple:Make;ScripterShippingCalculator:Make;ScripterFunctions:Make;ScripterObjectParameters:Make;ScripterDiscountRules:Make;ScripterCustomReports:Make"/>
+        <CallTarget Targets="ScripterSimple:Make;ScripterShippingCalculator:Make;ScripterFunctions:Make;ScripterObjectParameters:Make;ScripterDiscountRules:Make;ScripterCustomReports:Make;ScripterScriptFiles:Make"/>
     </Target>
     <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
 </Project>
