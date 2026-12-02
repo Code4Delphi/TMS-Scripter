@@ -34,8 +34,7 @@ type
     procedure FormCreate(Sender: TObject);
     procedure btnExecutarClick(Sender: TObject);
     procedure LimparResultadoChange(Sender: TObject);
-    procedure ScripterError(Sender: TObject; var Msg: string; Row, Col: Integer;
-      var ShowException: Boolean);
+    procedure ScripterError(Sender: TObject; var Msg: string; Row, Col: Integer; var ShowException: Boolean);
   private
     procedure RegistrarRotinas;
     procedure CalcularDescontoProc(AMachine: TatVirtualMachine);

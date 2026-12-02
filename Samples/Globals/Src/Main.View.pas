@@ -111,7 +111,6 @@ procedure TMainView.btnExecutarClick(Sender: TObject);
 begin
   Self.LimparResultados;
 
-
   var LValorCompra := StrToFloatDef(edtValorCompra.Text, 0) ;
   if LValorCompra <= 0 then
     raise Exception.Create('O valor da compra deve ser maior que zero.');

@@ -2,9 +2,9 @@ object MainView: TMainView
   Left = 0
   Top = 0
   Caption = 
-    'TMS Scripter - Constantes e vari'#225'veis globais / Global constants' +
-    ' and variables'
-  ClientHeight = 520
+    'TMS Scripter - Global constants and variables / Constantes e var' +
+    'i'#225'veis globais'
+  ClientHeight = 410
   ClientWidth = 820
   Color = clBtnFace
   Constraints.MinHeight = 420
@@ -14,6 +14,7 @@ object MainView: TMainView
   Font.Height = -13
   Font.Name = 'Segoe UI'
   Font.Style = []
+  FormStyle = fsStayOnTop
   KeyPreview = True
   Position = poScreenCenter
   OnCreate = FormCreate
@@ -99,7 +100,7 @@ object MainView: TMainView
     Left = 0
     Top = 112
     Width = 820
-    Height = 408
+    Height = 298
     Align = alClient
     Caption = ' Script Pascal '
     Padding.Left = 8
@@ -107,11 +108,12 @@ object MainView: TMainView
     Padding.Right = 8
     Padding.Bottom = 8
     TabOrder = 1
+    ExplicitHeight = 408
     object mmScript: TIDEMemo
       Left = 10
       Top = 27
       Width = 800
-      Height = 371
+      Height = 261
       Cursor = crIBeam
       ActiveLineSettings.ShowActiveLine = False
       ActiveLineSettings.ShowActiveLineIndicator = False
@@ -238,6 +240,7 @@ object MainView: TMainView
       Version = '3.9.3.0'
       WordWrap = wwNone
       OnChange = LimparResultadosChange
+      ExplicitHeight = 371
     end
   end
   object IDEScripter1: TIDEScripter

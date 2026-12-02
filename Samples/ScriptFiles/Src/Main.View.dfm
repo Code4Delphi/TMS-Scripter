@@ -1,8 +1,8 @@
 object MainView: TMainView
   Left = 0
   Top = 0
-  Caption = 'TMS Scripter - Scripts em arquivos'
-  ClientHeight = 600
+  Caption = 'TMS Scripter - Scripts in files / Scripts em arquivos'
+  ClientHeight = 461
   ClientWidth = 900
   Color = clBtnFace
   Constraints.MinHeight = 500
@@ -12,6 +12,7 @@ object MainView: TMainView
   Font.Height = -13
   Font.Name = 'Segoe UI'
   Font.Style = []
+  FormStyle = fsStayOnTop
   KeyPreview = True
   Position = poScreenCenter
   OnCreate = FormCreate
@@ -141,7 +142,7 @@ object MainView: TMainView
     Left = 0
     Top = 153
     Width = 900
-    Height = 447
+    Height = 308
     Align = alClient
     Caption = ' Script Pascal '
     Padding.Left = 8
@@ -149,11 +150,12 @@ object MainView: TMainView
     Padding.Right = 8
     Padding.Bottom = 8
     TabOrder = 2
+    ExplicitHeight = 447
     object mmScript: TIDEMemo
       Left = 10
       Top = 27
       Width = 880
-      Height = 410
+      Height = 271
       Cursor = crIBeam
       ActiveLineSettings.ShowActiveLine = False
       ActiveLineSettings.ShowActiveLineIndicator = False
@@ -271,6 +273,7 @@ object MainView: TMainView
       Version = '3.9.3.0'
       WordWrap = wwNone
       OnChange = mmScriptChange
+      ExplicitHeight = 410
     end
   end
   object IDEScripter1: TIDEScripter

@@ -1,8 +1,10 @@
 object MainView: TMainView
   Left = 0
   Top = 0
-  Caption = 'TMS Scripter - Fun'#231#245'es e procedimentos regulares'
-  ClientHeight = 600
+  Caption = 
+    'TMS Scripter - Regular functions and procedures / Fun'#231#245'es e proc' +
+    'edimentos regulares'
+  ClientHeight = 503
   ClientWidth = 820
   Color = clBtnFace
   Constraints.MinHeight = 500
@@ -12,6 +14,7 @@ object MainView: TMainView
   Font.Height = -13
   Font.Name = 'Segoe UI'
   Font.Style = []
+  FormStyle = fsStayOnTop
   KeyPreview = True
   Position = poScreenCenter
   OnCreate = FormCreate
@@ -71,7 +74,7 @@ object MainView: TMainView
   end
   object gBoxResultado: TGroupBox
     Left = 0
-    Top = 456
+    Top = 359
     Width = 820
     Height = 144
     Align = alBottom
@@ -81,6 +84,7 @@ object MainView: TMainView
     Padding.Right = 8
     Padding.Bottom = 8
     TabOrder = 2
+    ExplicitTop = 456
     object mmResultado: TMemo
       Left = 10
       Top = 27
@@ -104,7 +108,7 @@ object MainView: TMainView
     Left = 0
     Top = 88
     Width = 820
-    Height = 368
+    Height = 271
     Align = alClient
     Caption = ' Script Pascal '
     Padding.Left = 8
@@ -112,11 +116,12 @@ object MainView: TMainView
     Padding.Right = 8
     Padding.Bottom = 8
     TabOrder = 1
+    ExplicitHeight = 368
     object mmScript: TIDEMemo
       Left = 10
       Top = 27
       Width = 800
-      Height = 331
+      Height = 234
       Cursor = crIBeam
       ActiveLineSettings.ShowActiveLine = False
       ActiveLineSettings.ShowActiveLineIndicator = False
@@ -213,7 +218,7 @@ object MainView: TMainView
         'end;')
       MarkerList.UseDefaultMarkerImageIndex = False
       MarkerList.DefaultMarkerImageIndex = -1
-      MarkerList.ImageTransparentColor = -1
+      MarkerList.ImageTransparentColor = 33554432
       OleDropTarget = []
       PrintOptions.MarginLeft = 0
       PrintOptions.MarginRight = 0
@@ -246,6 +251,7 @@ object MainView: TMainView
       Version = '3.9.3.0'
       WordWrap = wwNone
       OnChange = LimparResultadoChange
+      ExplicitHeight = 331
     end
   end
   object IDEScripter1: TIDEScripter
