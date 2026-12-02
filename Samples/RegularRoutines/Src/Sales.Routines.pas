@@ -7,7 +7,6 @@ uses
   System.Classes;
 
 function CalcularDesconto(AValorCompra, APercentual: Double): Double;
-procedure RegistrarMensagem(ADestino: TStrings; const AMensagem: string);
 
 implementation
 
@@ -20,11 +19,6 @@ begin
     raise Exception.Create('O percentual deve estar entre 0 e 100.');
 
   Result := AValorCompra * APercentual / 100;
-end;
-
-procedure RegistrarMensagem(ADestino: TStrings; const AMensagem: string);
-begin
-  ADestino.Add(AMensagem);
 end;
 
 end.

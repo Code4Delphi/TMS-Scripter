@@ -73,7 +73,7 @@ end;
 procedure TMainView.RegistrarMensagemProc(AMachine: TatVirtualMachine);
 begin
   var LMensagem := AMachine.GetInputArgAsString(0);
-  Sales.Routines.RegistrarMensagem(mmResultado.Lines, LMensagem);
+  mmResultado.Lines.Add(LMensagem);
 end;
 
 procedure TMainView.btnExecutarClick(Sender: TObject);

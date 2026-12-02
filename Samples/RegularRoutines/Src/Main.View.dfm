@@ -119,9 +119,9 @@ object MainView: TMainView
     ExplicitHeight = 368
     object mmScript: TIDEMemo
       Left = 10
-      Top = 27
+      Top = 10
       Width = 800
-      Height = 234
+      Height = 251
       Cursor = crIBeam
       ActiveLineSettings.ShowActiveLine = False
       ActiveLineSettings.ShowActiveLineIndicator = False
@@ -203,6 +203,7 @@ object MainView: TMainView
       Font.Style = []
       HiddenCaret = False
       Lines.Strings = (
+        ''
         '// CalcularDesconto e RegistrarMensagem sao rotinas Delphi.'
         'procedure ProcessarCompra(AValorCompra, APercentual);'
         'var'
@@ -213,8 +214,9 @@ object MainView: TMainView
         
           '  RegistrarMensagem('#39'Desconto: $ '#39' + FormatFloat('#39'0.00'#39', LDescon' +
           'to));'
-        '  RegistrarMensagem('#39'Valor final: $ '#39' +'
-        '    FormatFloat('#39'0.00'#39', AValorCompra - LDesconto));'
+        
+          '  RegistrarMensagem('#39'Valor final: $ '#39' + FormatFloat('#39'0.00'#39', AVal' +
+          'orCompra - LDesconto));'
         'end;')
       MarkerList.UseDefaultMarkerImageIndex = False
       MarkerList.DefaultMarkerImageIndex = -1
@@ -226,6 +228,7 @@ object MainView: TMainView
       PrintOptions.MarginBottom = 0
       PrintOptions.PageNr = False
       PrintOptions.PrintLineNumbers = False
+      RightMargin = 90
       RightMarginColor = 14869218
       ScrollHint = False
       SelColor = clHighlightText
@@ -251,6 +254,7 @@ object MainView: TMainView
       Version = '3.9.3.0'
       WordWrap = wwNone
       OnChange = LimparResultadoChange
+      ExplicitTop = 27
       ExplicitHeight = 331
     end
   end
