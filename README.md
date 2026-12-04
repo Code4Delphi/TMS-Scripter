@@ -10,24 +10,24 @@ Automatize tarefas e **personalize regras de negócio** sem recompilar o projeto
 
 ## Exemplos
 
-- [Simple](Samples/Simple/): execução de scripts e acesso aos componentes da tela.
-- [Languages](Samples/Languages/): a mesma função de soma em Pascal, Basic e JavaScript, com dois parâmetros, mensagem e retorno em três abas.
-- [JavaScript](Samples/JavaScript/): exemplo exclusivo em JavaScript com parâmetro e retorno, acesso a um TEdit, constante e variável global do Delphi, if com operadores, for e try/catch.
-- [ShippingCalculator](Samples/ShippingCalculator/): cálculo de frete com um parâmetro, um retorno e edição da regra em memória, sem recompilar.
-- [Functions](Samples/Functions/): função com o tipo de cliente como parâmetro e retorno do percentual de desconto para um TEdit.
-- [ObjectParameters](Samples/ObjectParameters/): objeto `TClient` como parâmetro, leitura de propriedades no script e retorno do percentual de desconto.
-- [ScriptFiles](Samples/ScriptFiles/): dois arquivos `.psc` com políticas de desconto, edição com `TIDEMemo` e botões para carregar e salvar cada script.
-- [Globals](Samples/Globals/): constantes Delphi com `AddConstant` e variáveis globais com `DefineProp`, leitura e escrita pelo script em uma tela simples.
-- [RegularRoutines](Samples/RegularRoutines/): chamada de funções e procedimentos regulares do Delphi pelo script, com `DefineMethod`, parâmetros e retorno.
-- [BusinessRules](Samples/BusinessRules/): regras de desconto com parâmetros, retorno, arquivos externos e depuração na IDE, sem recompilar o aplicativo.
-- [CustomReports](Samples/CustomReports/): relatório de vendas em texto com título e comissão personalizados por script, sem recompilar o aplicativo.
+- [Simple](Samples/Simple/): execução de scripts e acesso aos componentes da tela
+- [ShippingCalculator](Samples/ShippingCalculator/): cálculo de frete com um parâmetro, um retorno e edição da regra em memória, sem recompilar
+- [Functions](Samples/Functions/): função com o tipo de cliente como parâmetro e retorno do percentual de desconto para um TEdit
+- [ObjectParameters](Samples/ObjectParameters/): objeto `TClient` como parâmetro, leitura de propriedades no script e retorno do percentual de desconto
+- [BusinessRules](Samples/BusinessRules/): regras de desconto com parâmetros, retorno, arquivos externos e depuração na IDE, sem recompilar o aplicativo
+- [CustomReports](Samples/CustomReports/): relatório de vendas em texto com título e comissão personalizados por script, sem recompilar o aplicativo
+- [ScriptFiles](Samples/ScriptFiles/): dois arquivos `.psc` com políticas de desconto, edição com `TIDEMemo` e botões para carregar e salvar cada script
+- [Globals](Samples/Globals/): constantes Delphi com `AddConstant` e variáveis globais com `DefineProp`, leitura e escrita pelo script em uma tela simples
+- [RegularRoutines](Samples/RegularRoutines/): chamada de funções e procedimentos regulares do Delphi pelo script, com `DefineMethod`, parâmetros e retorno
+- [Languages](Samples/Languages/): a mesma função de soma em Pascal, Basic e JavaScript, com dois parâmetros, mensagem e retorno em três abas
+- [JavaScript](Samples/JavaScript/): exemplo exclusivo em JavaScript com parâmetro e retorno, acesso a um TEdit, constante e variável global do Delphi, if com operadores, for e try/catch
 
 ### Demos oficiais
 
 Os demos oficiais instalados com o TMS Scripter podem ser consultados como fonte de informação e referência para o desenvolvimento dos exemplos:
 
 ```text
-C:\Users\Cesar\AppData\Local\TMS Setup\Products\tms.biz.scripter\demos
+C:\Users\NOME-DO-USUARIO\AppData\Local\TMS Setup\Products\tms.biz.scripter\demos
 ```
 
 ## 🏷️ Cupom de desconto
