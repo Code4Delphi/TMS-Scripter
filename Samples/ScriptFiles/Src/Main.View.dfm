@@ -273,7 +273,8 @@ object MainView: TMainView
       Version = '3.9.3.0'
       WordWrap = wwNone
       OnChange = mmScriptChange
-      ExplicitHeight = 410
+      ExplicitLeft = 11
+      ExplicitTop = 26
     end
   end
   object IDEScripter1: TIDEScripter

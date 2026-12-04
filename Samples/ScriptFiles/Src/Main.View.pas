@@ -120,6 +120,7 @@ begin
   IDEScripter1.SourceCode := mmScript.Lines;
   //LOAD DIRECTLY FROM FILE - CARREGAR DIRETAMENTE DO ARQUIVO
   //IDEScripter1.SourceCode.LoadFromFile('.\Scripts\script-01.psc');
+  //IDEScripter1.SourceCode.SaveToFile('.\Scripts\script-01.psc');
   IDEScripter1.Compile;
   var LDesconto := IDEScripter1.ExecuteSubroutineAsVariant('CalcularDesconto', [LValorCompra]);
 

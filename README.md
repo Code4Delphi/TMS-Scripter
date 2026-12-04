@@ -11,6 +11,7 @@ Automatize tarefas e **personalize regras de negócio** sem recompilar o projeto
 ## Exemplos
 
 - [Simple](Samples/Simple/): execução de scripts e acesso aos componentes da tela.
+- [Languages](Samples/Languages/): a mesma função de soma em Pascal, Basic e JavaScript, com dois parâmetros, mensagem e retorno em três abas.
 - [ShippingCalculator](Samples/ShippingCalculator/): cálculo de frete com um parâmetro, um retorno e edição da regra em memória, sem recompilar.
 - [Functions](Samples/Functions/): função com o tipo de cliente como parâmetro e retorno do percentual de desconto para um TEdit.
 - [ObjectParameters](Samples/ObjectParameters/): objeto `TClient` como parâmetro, leitura de propriedades no script e retorno do percentual de desconto.
