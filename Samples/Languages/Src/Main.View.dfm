@@ -97,7 +97,7 @@ object MainView: TMainView
     Margins.Top = 8
     Margins.Right = 8
     Margins.Bottom = 8
-    ActivePage = tabPascal
+    ActivePage = tabJavascript
     Align = alClient
     TabOrder = 1
     OnChange = InputsChange
