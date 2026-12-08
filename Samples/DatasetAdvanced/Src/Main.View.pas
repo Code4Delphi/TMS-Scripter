@@ -76,6 +76,7 @@ begin
   MTB_Sales.AppendRecord(['Olivia Wilson', 4, 32.40, 129.60]);
   MTB_Sales.First;
 
+  //Disponibiliza aos scripts as classes, metodos e propriedades de banco de dados, como TDataSet e TField esta declarada em ap_DB
   atScripter1.AddLibrary(TatDBLibrary);
   atScripter1.AddComponent(MTB_Sales);
 end;
@@ -92,8 +93,7 @@ begin
   atScripter1.Execute;
 end;
 
-procedure TMainView.ScripterError(Sender: TObject; var Msg: string; Row, Col: Integer;
-  var ShowException: Boolean);
+procedure TMainView.ScripterError(Sender: TObject; var Msg: string; Row, Col: Integer; var ShowException: Boolean);
 begin
   if Row > 0 then
     Msg := Format('Line %d %sColumn %d %sMessage: %s', [Row, sLineBreak, Col, sLineBreak, Msg]);
