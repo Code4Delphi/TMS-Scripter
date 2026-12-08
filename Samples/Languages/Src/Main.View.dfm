@@ -97,7 +97,7 @@ object MainView: TMainView
     Margins.Top = 8
     Margins.Right = 8
     Margins.Bottom = 8
-    ActivePage = tabJavascript
+    ActivePage = tabPascal
     Align = alClient
     TabOrder = 1
     OnChange = InputsChange
@@ -189,7 +189,7 @@ object MainView: TMainView
           'function SumValues(AValue1, AValue2);'
           'begin'
           '  Result := AValue1 + AValue2;'
-          '  ShowMessage('#39'Soma / Sum: '#39' + IntToStr(Result));'
+          '  ShowMessage('#39'Soma / Sum (Pascal): '#39' + IntToStr(Result));'
           'end;')
         MarkerList.UseDefaultMarkerImageIndex = False
         MarkerList.DefaultMarkerImageIndex = -1
@@ -314,7 +314,7 @@ object MainView: TMainView
         Lines.Strings = (
           'function SumValues(AValue1, AValue2) {'
           '  var sum = AValue1 + AValue2;'
-          '  ShowMessage("Soma / Sum: " + IntToStr(sum));'
+          '  ShowMessage("Soma / Sum (JavaScript): " + IntToStr(sum));'
           '  return sum;'
           '}')
         MarkerList.UseDefaultMarkerImageIndex = False
@@ -442,7 +442,7 @@ object MainView: TMainView
           'Function SumValues(AValue1, AValue2)'
           '  Dim sum'
           '  sum = AValue1 + AValue2'
-          '  ShowMessage("Soma / Sum: " & IntToStr(sum))'
+          '  ShowMessage("Soma / Sum (Basic): " & IntToStr(sum))'
           '  SumValues = sum'
           'End Function')
         MarkerList.UseDefaultMarkerImageIndex = False

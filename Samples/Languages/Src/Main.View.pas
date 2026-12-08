@@ -54,8 +54,8 @@ implementation
 procedure TMainView.btnExecuteClick(Sender: TObject);
 begin
   case pageControlScripts.ActivePageIndex of
-    0: Self.ExecuteScript(mmJavascript, slJavaScript);
-    1: Self.ExecuteScript(mmPascal, slPascal);
+    0: Self.ExecuteScript(mmPascal, slPascal);
+    1: Self.ExecuteScript(mmJavascript, slJavaScript);
     2: Self.ExecuteScript(mmBasic, slBasic);
   end;
 end;

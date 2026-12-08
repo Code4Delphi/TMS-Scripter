@@ -21,6 +21,7 @@ Automatize tarefas e **personalize regras de negócio** sem recompilar o projeto
 - [RegularRoutines](Samples/RegularRoutines/): chamada de funções e procedimentos regulares do Delphi pelo script, com `DefineMethod`, parâmetros e retorno
 - [Languages](Samples/Languages/): a mesma função de soma em Pascal, Basic e JavaScript, com dois parâmetros, mensagem e retorno em três abas
 - [JavaScript](Samples/JavaScript/): exemplo exclusivo em JavaScript com parâmetro e retorno, acesso a um TEdit, constante e variável global do Delphi, if com operadores, for e try/catch
+- [Dataset](Samples/Dataset/): sete vendas em um TFDMemTable, grid à esquerda e script Pascal que mostra o cliente e o total da venda selecionada
 
 ### Demos oficiais
 
