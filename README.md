@@ -19,6 +19,7 @@ Automatize tarefas e **personalize regras de negócio** sem recompilar o projeto
 - [ScriptFiles](Samples/ScriptFiles/): dois arquivos `.psc` com políticas de desconto, edição com `TIDEMemo` e botões para carregar e salvar cada script
 - [Globals](Samples/Globals/): constantes Delphi com `AddConstant` e variáveis globais com `DefineProp`, leitura e escrita pelo script em uma tela simples
 - [RegularRoutines](Samples/RegularRoutines/): chamada de funções e procedimentos regulares do Delphi pelo script, com `DefineMethod`, parâmetros e retorno
+- [CommercialLibrary](Samples/CommercialLibrary/): biblioteca comercial própria com `CalcularDesconto`, `CalcularFrete` e `CalcularComissao`, disponibilizadas ao script por uma única chamada de `AddLibrary`
 - [Languages](Samples/Languages/): a mesma função de soma em Pascal, Basic e JavaScript, com dois parâmetros, mensagem e retorno em três abas
 - [JavaScript](Samples/JavaScript/): exemplo exclusivo em JavaScript com parâmetro e retorno, acesso a um TEdit, constante e variável global do Delphi, if com operadores, for e try/catch
 - [Dataset](Samples/Dataset/): sete vendas em um TFDMemTable, grid à esquerda e script Pascal que mostra o cliente e o total da venda selecionada
