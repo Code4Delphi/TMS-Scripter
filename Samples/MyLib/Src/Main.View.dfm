@@ -24,9 +24,6 @@ object MainView: TMainView
     Align = alTop
     BevelOuter = bvNone
     TabOrder = 0
-    DesignSize = (
-      1040
-      81)
     object lbValorVenda: TLabel
       Left = 13
       Top = 19
@@ -57,7 +54,6 @@ object MainView: TMainView
       Top = 34
       Width = 128
       Height = 30
-      Anchors = [akLeft, akTop, akRight]
       Caption = 'Executar'
       Default = True
       TabOrder = 1
@@ -70,6 +66,15 @@ object MainView: TMainView
       Height = 25
       TabOrder = 2
       Text = 'add'
+    end
+    object btnJavaScript: TButton
+      Left = 465
+      Top = 34
+      Width = 168
+      Height = 30
+      Caption = 'Carregar JavaScript'
+      TabOrder = 3
+      OnClick = btnJavaScriptClick
     end
   end
   object gBoxResultado: TGroupBox
@@ -87,9 +92,9 @@ object MainView: TMainView
     object mmResultado: TMemo
       AlignWithMargins = True
       Left = 10
-      Top = 20
+      Top = 37
       Width = 1020
-      Height = 131
+      Height = 114
       Margins.Left = 0
       Margins.Top = 10
       Margins.Right = 0
@@ -106,8 +111,6 @@ object MainView: TMainView
       ScrollBars = ssBoth
       TabOrder = 0
       WordWrap = False
-      ExplicitTop = 32
-      ExplicitHeight = 119
     end
   end
   object gBoxScript: TGroupBox
@@ -122,8 +125,6 @@ object MainView: TMainView
     Padding.Right = 8
     Padding.Bottom = 8
     TabOrder = 1
-    ExplicitTop = 104
-    ExplicitHeight = 424
     object mmScript: TIDEMemo
       Left = 10
       Top = 27
@@ -235,7 +236,7 @@ object MainView: TMainView
         'end;  ')
       MarkerList.UseDefaultMarkerImageIndex = False
       MarkerList.DefaultMarkerImageIndex = -1
-      MarkerList.ImageTransparentColor = -1
+      MarkerList.ImageTransparentColor = 33554432
       OleDropTarget = []
       PrintOptions.MarginLeft = 0
       PrintOptions.MarginRight = 0
@@ -267,7 +268,6 @@ object MainView: TMainView
       UseStyler = True
       Version = '3.9.3.0'
       WordWrap = wwNone
-      ExplicitHeight = 387
     end
   end
   object IDEScripter1: TIDEScripter
@@ -279,8 +279,8 @@ object MainView: TMainView
       '$(APPDIR)')
     LibOptions.UseScriptFiles = False
     CallExecHookEvent = False
-    Left = 752
-    Top = 144
+    Left = 760
+    Top = 152
   end
   object PascalStyler: TScrPascalMemoStyler
     AutoBlockEnd = True
@@ -457,6 +457,124 @@ object MainView: TMainView
         ShowComments = False
       end>
     Left = 848
+    Top = 152
+  end
+  object JavaScriptStyler: TScrJavaScriptMemoStyler
+    AutoBlockEnd = True
+    BlockStart = '{'
+    BlockEnd = '}'
+    EscapeChar = '\'
+    LineComment = '//'
+    MultiCommentLeft = '/*'
+    MultiCommentRight = '*/'
+    CommentStyle.TextColor = clNavy
+    CommentStyle.BkColor = clNone
+    CommentStyle.Style = [fsItalic]
+    NumberStyle.TextColor = clFuchsia
+    NumberStyle.BkColor = clNone
+    NumberStyle.Style = [fsBold]
+    HighlightStyle.TextColor = clWhite
+    HighlightStyle.BkColor = clRed
+    HighlightStyle.Style = [fsBold]
+    AllStyles = <
+      item
+        KeyWords.Strings = (
+          'BREAK'
+          'CASE'
+          'CATCH'
+          'CONST'
+          'CONTINUE'
+          'DEFAULT'
+          'DO'
+          'ELSE'
+          'FALSE'
+          'FINALLY'
+          'FOR'
+          'FUNCTION'
+          'IF'
+          'IMPORT'
+          'INSTANCEOF'
+          'LET'
+          'NEW'
+          'NULL'
+          'RETURN'
+          'SWITCH'
+          'THROW'
+          'TRUE'
+          'TRY'
+          'UNDEFINED'
+          'VAR'
+          'WHILE')
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clGreen
+        Font.Height = -13
+        Font.Name = 'Courier New'
+        Font.Style = [fsBold]
+        BGColor = clNone
+        StyleType = stKeyword
+        BracketStart = #0
+        BracketEnd = #0
+        Info = 'JavaScript'
+      end
+      item
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlue
+        Font.Height = -13
+        Font.Name = 'Courier New'
+        Font.Style = []
+        BGColor = clNone
+        StyleType = stBracket
+        BracketStart = #39
+        BracketEnd = #39
+        Info = 'Simple Quote'
+      end
+      item
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlue
+        Font.Height = -13
+        Font.Name = 'Courier New'
+        Font.Style = []
+        BGColor = clNone
+        StyleType = stBracket
+        BracketStart = '"'
+        BracketEnd = '"'
+        Info = 'Double Quote'
+      end
+      item
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clRed
+        Font.Height = -13
+        Font.Name = 'Courier New'
+        Font.Style = []
+        BGColor = clNone
+        StyleType = stSymbol
+        BracketStart = #0
+        BracketEnd = #0
+        Symbols = ' ,;:.(){}[]=+-*/^%<>!&|?'#13#10
+        Info = 'Symbols'
+      end>
+    Description = 'JavaScript (TMS Scripter)'
+    Filter = 'Scripter JavaScript Files (*.jsc)|*.jsc'
+    DefaultExtension = '.jsc'
+    StylerName = 'Scripter JavaScript'
+    Extensions = 'jsc'
+    AutoCompletion.Strings = (
+      'ShowMessage'
+      'MessageDlg')
+    HintParameter.TextColor = clBlack
+    HintParameter.BkColor = clInfoBk
+    HintParameter.HintCharStart = '('
+    HintParameter.HintCharEnd = ')'
+    HintParameter.HintCharDelimiter = ';'
+    HintParameter.HintClassDelimiter = '.'
+    HintParameter.HintCharWriteDelimiter = ','
+    HintParameter.Parameters.Strings = (
+      'ShowMessage(Msg: string)'
+      
+        'MessageDlg(Msg: string, DlgType: TMsgDlgType, Buttons: TMsgDlgBu' +
+        'ttons, HelpCtx: Longint)')
+    RegionDefinitions = <>
+    Left = 944
     Top = 152
   end
 end
