@@ -2,7 +2,7 @@ object MainView: TMainView
   Left = 0
   Top = 0
   Caption = 'TMS Scripter - Biblioteca comercial com AddLibrary'
-  ClientHeight = 720
+  ClientHeight = 641
   ClientWidth = 1040
   Color = clBtnFace
   Constraints.MinHeight = 680
@@ -20,124 +20,63 @@ object MainView: TMainView
     Left = 0
     Top = 0
     Width = 1040
-    Height = 104
+    Height = 81
     Align = alTop
     BevelOuter = bvNone
     TabOrder = 0
     DesignSize = (
       1040
-      104)
+      81)
     object lbValorVenda: TLabel
-      Left = 16
-      Top = 16
-      Width = 115
+      Left = 13
+      Top = 19
+      Width = 42
       Height = 17
-      Caption = 'Valor da venda (R$)'
-      FocusControl = edtValorVenda
+      Caption = 'Id User'
+      FocusControl = edtIdUser
     end
     object lbDesconto: TLabel
-      Left = 190
-      Top = 16
-      Width = 78
+      Left = 165
+      Top = 19
+      Width = 102
       Height = 17
-      Caption = 'Desconto (%)'
-      FocusControl = edtDesconto
+      Caption = 'Permission Name'
+      FocusControl = edtPermissionName
     end
-    object lbPeso: TLabel
-      Left = 350
-      Top = 16
-      Width = 54
-      Height = 17
-      Caption = 'Peso (kg)'
-      FocusControl = edtPeso
-    end
-    object lbValorPorKg: TLabel
-      Left = 480
-      Top = 16
-      Width = 100
-      Height = 17
-      Caption = 'Valor por kg (R$)'
-      FocusControl = edtValorPorKg
-    end
-    object lbComissao: TLabel
-      Left = 650
-      Top = 16
-      Width = 80
-      Height = 17
-      Caption = 'Comiss'#227'o (%)'
-      FocusControl = edtComissao
-    end
-    object lbRegras: TLabel
-      Left = 16
-      Top = 76
-      Width = 517
-      Height = 17
-      Caption = 
-        'Desconto sobre a venda; frete por kg; comiss'#227'o sobre o valor com' +
-        ' desconto, sem frete.'
-    end
-    object edtValorVenda: TEdit
-      Left = 16
-      Top = 38
-      Width = 154
+    object edtIdUser: TEdit
+      Left = 13
+      Top = 39
+      Width = 150
       Height = 25
+      NumbersOnly = True
       TabOrder = 0
-      Text = '400'
-      OnChange = LimparResultadoChange
-    end
-    object edtDesconto: TEdit
-      Left = 190
-      Top = 38
-      Width = 140
-      Height = 25
-      TabOrder = 1
-      Text = '10'
-      OnChange = LimparResultadoChange
-    end
-    object edtPeso: TEdit
-      Left = 350
-      Top = 38
-      Width = 110
-      Height = 25
-      TabOrder = 2
-      Text = '5'
-      OnChange = LimparResultadoChange
-    end
-    object edtValorPorKg: TEdit
-      Left = 480
-      Top = 38
-      Width = 150
-      Height = 25
-      TabOrder = 3
-      Text = '4'
-      OnChange = LimparResultadoChange
-    end
-    object edtComissao: TEdit
-      Left = 650
-      Top = 38
-      Width = 150
-      Height = 25
-      TabOrder = 4
-      Text = '5'
-      OnChange = LimparResultadoChange
+      Text = '1'
     end
     object btnExecutar: TButton
-      Left = 820
-      Top = 35
-      Width = 204
+      Left = 321
+      Top = 34
+      Width = 128
       Height = 30
       Anchors = [akLeft, akTop, akRight]
       Caption = 'Executar'
       Default = True
-      TabOrder = 5
+      TabOrder = 1
       OnClick = btnExecutarClick
+    end
+    object edtPermissionName: TEdit
+      Left = 165
+      Top = 39
+      Width = 150
+      Height = 25
+      TabOrder = 2
+      Text = 'add'
     end
   end
   object gBoxResultado: TGroupBox
     Left = 0
-    Top = 528
+    Top = 480
     Width = 1040
-    Height = 192
+    Height = 161
     Align = alBottom
     Caption = ' Resultado '
     Padding.Left = 8
@@ -146,10 +85,15 @@ object MainView: TMainView
     Padding.Bottom = 8
     TabOrder = 2
     object mmResultado: TMemo
+      AlignWithMargins = True
       Left = 10
-      Top = 27
+      Top = 20
       Width = 1020
-      Height = 155
+      Height = 131
+      Margins.Left = 0
+      Margins.Top = 10
+      Margins.Right = 0
+      Margins.Bottom = 0
       Align = alClient
       Color = clBtnFace
       Font.Charset = DEFAULT_CHARSET
@@ -162,13 +106,15 @@ object MainView: TMainView
       ScrollBars = ssBoth
       TabOrder = 0
       WordWrap = False
+      ExplicitTop = 32
+      ExplicitHeight = 119
     end
   end
   object gBoxScript: TGroupBox
     Left = 0
-    Top = 104
+    Top = 81
     Width = 1040
-    Height = 424
+    Height = 399
     Align = alClient
     Caption = ' Script Pascal '
     Padding.Left = 8
@@ -176,11 +122,13 @@ object MainView: TMainView
     Padding.Right = 8
     Padding.Bottom = 8
     TabOrder = 1
+    ExplicitTop = 104
+    ExplicitHeight = 424
     object mmScript: TIDEMemo
       Left = 10
       Top = 27
       Width = 1020
-      Height = 387
+      Height = 362
       Cursor = crIBeam
       ActiveLineSettings.ShowActiveLine = False
       ActiveLineSettings.ShowActiveLineIndicator = False
@@ -263,37 +211,28 @@ object MainView: TMainView
       HiddenCaret = False
       Lines.Strings = (
         
-          '// Funcoes Delphi disponibilizadas por AddLibrary(TCommercialLib' +
-          'rary).'
-        
-          'function ProcessarVenda(AValorVenda, APercentualDesconto, APesoK' +
-          'g,'
-        '  AValorPorKg, APercentualComissao);'
+          'function MyFunction(AIdUser, APermissionName);                  ' +
+          '            '
         'var'
-        '  LDesconto, LFrete, LComissao, LValorLiquido: Double;'
+        '  LMaxDiscount: Double;'
         'begin'
         
-          '  LDesconto := CalcularDesconto(AValorVenda, APercentualDesconto' +
-          ');'
-        '  LValorLiquido := AValorVenda - LDesconto;'
-        '  LFrete := CalcularFrete(APesoKg, AValorPorKg);'
-        
-          '  LComissao := CalcularComissao(LValorLiquido, APercentualComiss' +
-          'ao);'
+          '  Result := '#39#39';                                                 ' +
+          '       '
         ''
+        '  if GetPermission(AIdUser, APermissionName) then     '
+        '    Result := '#39'Permission YES'#39
+        '  else     '
+        '  begin            '
+        '    Result := '#39'Permission NO'#39';'
+        '    Exit;'
+        '  end;  '
+        '                                            '
+        '  LMaxDiscount := MaxDiscount(AIdUser); '
         
-          '  Result := '#39'Valor da venda: R$ '#39' + FormatFloat('#39'0.00'#39', AValorVe' +
-          'nda) + #13#10 +'
-        '    '#39'Desconto: R$ '#39' + FormatFloat('#39'0.00'#39', LDesconto) + #13#10 +'
-        '    '#39'Frete: R$ '#39' + FormatFloat('#39'0.00'#39', LFrete) + #13#10 +'
-        
-          '    '#39'Total da venda: R$ '#39' + FormatFloat('#39'0.00'#39', LValorLiquido + ' +
-          'LFrete) + #13#10 +'
-        
-          '    '#39'Base da comissao: R$ '#39' + FormatFloat('#39'0.00'#39', LValorLiquido)' +
-          ' + #13#10 +'
-        '    '#39'Comissao: R$ '#39' + FormatFloat('#39'0.00'#39', LComissao);'
-        'end;')
+          '  Result := Result + #13#10 + '#39'Max Discount: '#39' + FloatToStr(LMax' +
+          'Discount); '
+        'end;  ')
       MarkerList.UseDefaultMarkerImageIndex = False
       MarkerList.DefaultMarkerImageIndex = -1
       MarkerList.ImageTransparentColor = -1
@@ -328,7 +267,7 @@ object MainView: TMainView
       UseStyler = True
       Version = '3.9.3.0'
       WordWrap = wwNone
-      OnChange = LimparResultadoChange
+      ExplicitHeight = 387
     end
   end
   object IDEScripter1: TIDEScripter
@@ -340,8 +279,8 @@ object MainView: TMainView
       '$(APPDIR)')
     LibOptions.UseScriptFiles = False
     CallExecHookEvent = False
-    Left = 896
-    Top = 72
+    Left = 752
+    Top = 144
   end
   object PascalStyler: TScrPascalMemoStyler
     AutoBlockEnd = True
@@ -517,7 +456,7 @@ object MainView: TMainView
         RegionType = rtClosed
         ShowComments = False
       end>
-    Left = 976
-    Top = 72
+    Left = 848
+    Top = 152
   end
 end

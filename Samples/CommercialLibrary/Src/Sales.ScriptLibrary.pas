@@ -3,15 +3,15 @@ unit Sales.ScriptLibrary;
 interface
 
 uses
-  atScript,
-  Sales.Routines;
+  atScript;
 
 type
   TCommercialLibrary = class(TatScripterLibrary)
   private
-    procedure CalcularDescontoProc(AMachine: TatVirtualMachine);
-    procedure CalcularFreteProc(AMachine: TatVirtualMachine);
-    procedure CalcularComissaoProc(AMachine: TatVirtualMachine);
+    procedure GetPermission(AMachine: TatVirtualMachine);
+
+    procedure MaxDiscountProc(AMachine: TatVirtualMachine);
+    function MaxDiscount(AIdUser: Integer): Double;
   protected
     procedure Init; override;
   public
@@ -28,30 +28,28 @@ end;
 procedure TCommercialLibrary.Init;
 begin
   // AddLibrary chama Init e disponibiliza as tres funcoes no mesmo Scripter.
-  Scripter.DefineMethod('CalcularDesconto', 2, tkFloat, nil, Self.CalcularDescontoProc);
-  Scripter.DefineMethod('CalcularFrete', 2, tkFloat, nil, Self.CalcularFreteProc);
-  Scripter.DefineMethod('CalcularComissao', 2, tkFloat, nil, Self.CalcularComissaoProc);
+  Scripter.DefineMethod('GetPermission', 2, tkVariant, nil, Self.GetPermission);
+  Scripter.DefineMethod('MaxDiscount', 1, tkFloat, nil, Self.MaxDiscountProc);
 end;
 
-procedure TCommercialLibrary.CalcularDescontoProc(AMachine: TatVirtualMachine);
+procedure TCommercialLibrary.GetPermission(AMachine: TatVirtualMachine);
 begin
-  var LValorVenda := AMachine.GetInputArgAsFloat(0);
-  var LPercentual := AMachine.GetInputArgAsFloat(1);
-  AMachine.ReturnOutputArg(Sales.Routines.CalcularDesconto(LValorVenda, LPercentual));
+  var LIdUser := AMachine.GetInputArgAsInteger(0);
+  var LPermissionName := AMachine.GetInputArgAsString(1);
+
+  var LResult := (LIdUser = 1) and (LPermissionName = 'add');
+  AMachine.ReturnOutputArg(LResult);
 end;
 
-procedure TCommercialLibrary.CalcularFreteProc(AMachine: TatVirtualMachine);
+procedure TCommercialLibrary.MaxDiscountProc(AMachine: TatVirtualMachine);
 begin
-  var LPesoKg := AMachine.GetInputArgAsFloat(0);
-  var LValorPorKg := AMachine.GetInputArgAsFloat(1);
-  AMachine.ReturnOutputArg(Sales.Routines.CalcularFrete(LPesoKg, LValorPorKg));
+  var LIdUser:= AMachine.GetInputArgAsInteger(0);
+  AMachine.ReturnOutputArg(Self.MaxDiscount(LIdUser));
 end;
 
-procedure TCommercialLibrary.CalcularComissaoProc(AMachine: TatVirtualMachine);
+function TCommercialLibrary.MaxDiscount(AIdUser: Integer): Double;
 begin
-  var LValorVenda := AMachine.GetInputArgAsFloat(0);
-  var LPercentual := AMachine.GetInputArgAsFloat(1);
-  AMachine.ReturnOutputArg(Sales.Routines.CalcularComissao(LValorVenda, LPercentual));
+  Result := AIdUser + 10;
 end;
 
 end.
