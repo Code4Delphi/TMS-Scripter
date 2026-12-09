@@ -27,8 +27,8 @@ type
     btnExecutar: TButton;
     gBoxScript: TGroupBox;
     mmScript: TIDEMemo;
-    gBoxResultado: TGroupBox;
-    mmResultado: TMemo;
+    gBoxResult: TGroupBox;
+    mmResult: TMemo;
     IDEScripter1: TIDEScripter;
     PascalStyler: TScrPascalMemoStyler;
     lbDesconto: TLabel;
@@ -57,7 +57,7 @@ end;
 
 procedure TMainView.btnExecutarClick(Sender: TObject);
 begin
-  mmResultado.Clear;
+  mmResult.Clear;
 
   var LIdUser := StrToIntDef(edtIdUser.Text, 0);
   var LPermissionName := edtPermissionName.Text;
@@ -66,27 +66,31 @@ begin
   IDEScripter1.CurrentScript := IDEScripter1.AddScript(IDEScripter1.DefaultLanguage);
   IDEScripter1.SourceCode := mmScript.Lines;
   IDEScripter1.Compile;
-  var LResultado := IDEScripter1.ExecuteSubroutineAsVariant('MyFunction', [LIdUser, LPermissionName]);
-  mmResultado.Text := VarToStr(LResultado);
+  var LResult := IDEScripter1.ExecuteSubroutineAsVariant('MyFunction', [LIdUser, LPermissionName]);
+  mmResult.Text := VarToStr(LResult);
 end;
 
 procedure TMainView.btnJavaScriptClick(Sender: TObject);
 begin
-  mmResultado.Clear;
+  mmResult.Clear;
   IDEScripter1.DefaultLanguage := slJavaScript;
   mmScript.SyntaxStyles := JavaScriptStyler;
   gBoxScript.Caption := ' Script JavaScript ';
 
   mmScript.Lines.Text :=
-    'function MyFunction(AIdUser, APermissionName) {' + sLineBreak +
-    '  var LResult = "";' + sLineBreak + sLineBreak +
-    '  if (GetPermission(AIdUser, APermissionName))' + sLineBreak +
-    '    LResult = "Permission YES";' + sLineBreak +
-    '  else' + sLineBreak +
-    '    return "Permission NO";' + sLineBreak + sLineBreak +
-    '  var LMaxDiscount = MaxDiscount(AIdUser);' + sLineBreak +
-    '  return LResult + "\r\nMax Discount: " + FloatToStr(LMaxDiscount);' + sLineBreak +
-    '}';
+    '''
+    function MyFunction(AIdUser, APermissionName) {
+      var LResult = "";
+
+      if (GetPermission(AIdUser, APermissionName))
+        LResult = "Permission YES";
+      else
+        return "Permission NO";
+
+      var LMaxDiscount = MaxDiscount(AIdUser);
+      return LResult + "\r\nMax Discount: " + FloatToStr(LMaxDiscount);
+    }
+    ''';
 end;
 
 end.

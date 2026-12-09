@@ -24,6 +24,7 @@ object MainView: TMainView
     Align = alTop
     BevelOuter = bvNone
     TabOrder = 0
+    ExplicitTop = -6
     object lbValorVenda: TLabel
       Left = 13
       Top = 19
@@ -54,7 +55,7 @@ object MainView: TMainView
       Top = 34
       Width = 128
       Height = 30
-      Caption = 'Executar'
+      Caption = 'Execute'
       Default = True
       TabOrder = 1
       OnClick = btnExecutarClick
@@ -72,24 +73,24 @@ object MainView: TMainView
       Top = 34
       Width = 168
       Height = 30
-      Caption = 'Carregar JavaScript'
+      Caption = 'Load JavaScript'
       TabOrder = 3
       OnClick = btnJavaScriptClick
     end
   end
-  object gBoxResultado: TGroupBox
+  object gBoxResult: TGroupBox
     Left = 0
     Top = 480
     Width = 1040
     Height = 161
     Align = alBottom
-    Caption = ' Resultado '
+    Caption = 'Result'
     Padding.Left = 8
     Padding.Top = 8
     Padding.Right = 8
     Padding.Bottom = 8
     TabOrder = 2
-    object mmResultado: TMemo
+    object mmResult: TMemo
       AlignWithMargins = True
       Left = 10
       Top = 37
@@ -108,7 +109,6 @@ object MainView: TMainView
       Font.Style = []
       ParentFont = False
       ReadOnly = True
-      ScrollBars = ssBoth
       TabOrder = 0
       WordWrap = False
     end

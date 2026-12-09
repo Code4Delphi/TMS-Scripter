@@ -111,7 +111,7 @@ object MainView: TMainView
       Top = 12
       Width = 721
       Height = 490
-      ActivePage = tabScript03
+      ActivePage = tabScript01
       Align = alClient
       TabOrder = 0
       object tabScript01: TTabSheet
@@ -201,7 +201,8 @@ object MainView: TMainView
             'var '
             '  LGrandTotal: Double;'
             'begin'
-            '  LGrandTotal := 0;'
+            '  LGrandTotal := 0;     '
+            '  MTB_Sales.First;'
             '  while not MTB_Sales.Eof do'
             '  begin'
             
@@ -313,7 +314,6 @@ object MainView: TMainView
             BFBFBFBFBFB72525FDFD9A9ABFBFBFBFBFB7BFBFB7B72525FDFDFD25BFBFBFBF
             BFBFBFBFBFB72525FDFD9A9ABFBFBFBFBFBFBFBFBFB725FDFDFDFD2525252525
             25252525252525FDFDFDFDFDFDFDFDFDFDFDFDFDFDFDFDFDFDFD}
-          BorderColor = 10724259
           BorderStyle = bsSingle
           ClipboardFormats = [cfText]
           CodeFolding.Enabled = False
@@ -326,8 +326,6 @@ object MainView: TMainView
           Gutter.Font.Height = -13
           Gutter.Font.Name = 'Consolas'
           Gutter.Font.Style = []
-          Gutter.BorderColor = 10724259
-          Gutter.GutterColor = clWhite
           Gutter.GutterColorTo = clBtnFace
           Gutter.LineNumberTextColor = clWindowText
           Font.Charset = DEFAULT_CHARSET
@@ -387,7 +385,6 @@ object MainView: TMainView
           UseStyler = True
           Version = '3.9.3.0'
           WordWrap = wwNone
-          ExplicitTop = -2
         end
       end
       object tabScript03: TTabSheet
@@ -454,7 +451,6 @@ object MainView: TMainView
             BFBFBFBFBFB72525FDFD9A9ABFBFBFBFBFB7BFBFB7B72525FDFDFD25BFBFBFBF
             BFBFBFBFBFB72525FDFD9A9ABFBFBFBFBFBFBFBFBFB725FDFDFDFD2525252525
             25252525252525FDFDFDFDFDFDFDFDFDFDFDFDFDFDFDFDFDFDFD}
-          BorderColor = 10724259
           BorderStyle = bsSingle
           ClipboardFormats = [cfText]
           CodeFolding.Enabled = False
@@ -467,8 +463,6 @@ object MainView: TMainView
           Gutter.Font.Height = -13
           Gutter.Font.Name = 'Consolas'
           Gutter.Font.Style = []
-          Gutter.BorderColor = 10724259
-          Gutter.GutterColor = clWhite
           Gutter.GutterColorTo = clBtnFace
           Gutter.LineNumberTextColor = clWindowText
           Font.Charset = DEFAULT_CHARSET
@@ -531,7 +525,6 @@ object MainView: TMainView
           UseStyler = True
           Version = '3.9.3.0'
           WordWrap = wwNone
-          ExplicitTop = -2
         end
       end
     end

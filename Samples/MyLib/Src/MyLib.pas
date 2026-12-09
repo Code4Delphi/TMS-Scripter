@@ -9,7 +9,6 @@ type
   TMyLibrary = class(TatScripterLibrary)
   private
     procedure GetPermission(AMachine: TatVirtualMachine);
-
     procedure MaxDiscountProc(AMachine: TatVirtualMachine);
     function MaxDiscount(AIdUser: Integer): Double;
   protected
