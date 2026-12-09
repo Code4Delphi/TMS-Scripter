@@ -4,8 +4,8 @@
         <ProjectVersion>20.3</ProjectVersion>
         <FrameworkType>VCL</FrameworkType>
         <AppType>Application</AppType>
-        <MainSource>ScripterCommercialLibrary.dpr</MainSource>
-        <ProjectName>ScripterCommercialLibrary</ProjectName>
+        <MainSource>ScripterMyLib.dpr</MainSource>
+        <ProjectName>ScripterMyLib</ProjectName>
         <Base>True</Base>
         <Config Condition="'$(Config)'==''">Base</Config>
         <Platform Condition="'$(Platform)'==''">Win32</Platform>
@@ -14,7 +14,7 @@
         <DelphiLibraryPath>$(BDS)\lib\$(Platform)\release</DelphiLibraryPath>
         <DelphiDebugDCUPath>$(BDS)\lib\$(Platform)\debug</DelphiDebugDCUPath>
         <TMSScripterDir Condition="'$(TMSScripterDir)'==''">$(LOCALAPPDATA)\TMS Setup\Products\tms.biz.scripter</TMSScripterDir>
-        <ProjectName Condition="'$(ProjectName)'==''">ScripterCommercialLibrary</ProjectName>
+        <ProjectName Condition="'$(ProjectName)'==''">ScripterMyLib</ProjectName>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Config)'=='Base' or '$(Base)'!=''">
         <Base>true</Base>
@@ -38,7 +38,7 @@
         <Manifest_File>$(BDS)\bin\default_app.manifest</Manifest_File>
         <VerInfo_Locale>1046</VerInfo_Locale>
         <AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
-        <SanitizedProjectName>ScripterCommercialLibrary</SanitizedProjectName>
+        <SanitizedProjectName>ScripterMyLib</SanitizedProjectName>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Base_Win32)'!=''">
         <BT_BuildType>Debug</BT_BuildType>
@@ -54,7 +54,7 @@
             <Form>MainView</Form>
             <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="Src\Sales.ScriptLibrary.pas"/>
+        <DCCReference Include="Src\MyLib.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>
@@ -65,7 +65,7 @@
         <BorlandProject>
             <Delphi.Personality>
                 <Source>
-                    <Source Name="MainSource">ScripterCommercialLibrary.dpr</Source>
+                    <Source Name="MainSource">ScripterMyLib.dpr</Source>
                 </Source>
             </Delphi.Personality>
             <Platforms>

@@ -1,7 +1,7 @@
 object MainView: TMainView
   Left = 0
   Top = 0
-  Caption = 'TMS Scripter - Biblioteca comercial com AddLibrary'
+  Caption = 'TMS Scripter - MyLib com AddLibrary'
   ClientHeight = 641
   ClientWidth = 1040
   Color = clBtnFace

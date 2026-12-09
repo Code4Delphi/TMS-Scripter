@@ -1,4 +1,4 @@
-unit Sales.ScriptLibrary;
+unit MyLib;
 
 interface
 
@@ -6,7 +6,7 @@ uses
   atScript;
 
 type
-  TCommercialLibrary = class(TatScripterLibrary)
+  TMyLibrary = class(TatScripterLibrary)
   private
     procedure GetPermission(AMachine: TatVirtualMachine);
 
@@ -20,19 +20,19 @@ type
 
 implementation
 
-class function TCommercialLibrary.LibraryName: string;
+class function TMyLibrary.LibraryName: string;
 begin
-  Result := 'Comercial';
+  Result := 'MyLib';
 end;
 
-procedure TCommercialLibrary.Init;
+procedure TMyLibrary.Init;
 begin
-  // AddLibrary chama Init e disponibiliza as tres funcoes no mesmo Scripter.
+  // AddLibrary chama Init e disponibiliza as funcoes no mesmo Scripter.
   Scripter.DefineMethod('GetPermission', 2, tkVariant, nil, Self.GetPermission);
   Scripter.DefineMethod('MaxDiscount', 1, tkFloat, nil, Self.MaxDiscountProc);
 end;
 
-procedure TCommercialLibrary.GetPermission(AMachine: TatVirtualMachine);
+procedure TMyLibrary.GetPermission(AMachine: TatVirtualMachine);
 begin
   var LIdUser := AMachine.GetInputArgAsInteger(0);
   var LPermissionName := AMachine.GetInputArgAsString(1);
@@ -41,13 +41,13 @@ begin
   AMachine.ReturnOutputArg(LResult);
 end;
 
-procedure TCommercialLibrary.MaxDiscountProc(AMachine: TatVirtualMachine);
+procedure TMyLibrary.MaxDiscountProc(AMachine: TatVirtualMachine);
 begin
   var LIdUser:= AMachine.GetInputArgAsInteger(0);
   AMachine.ReturnOutputArg(Self.MaxDiscount(LIdUser));
 end;
 
-function TCommercialLibrary.MaxDiscount(AIdUser: Integer): Double;
+function TMyLibrary.MaxDiscount(AIdUser: Integer): Double;
 begin
   Result := AIdUser + 10;
 end;

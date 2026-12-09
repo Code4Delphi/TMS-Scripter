@@ -16,7 +16,7 @@ uses
   IDEMain,
   ScrMemo,
   ScrMps,
-  Sales.ScriptLibrary;
+  MyLib;
 
 type
   TMainView = class(TForm)
@@ -47,8 +47,8 @@ implementation
 
 procedure TMainView.FormCreate(Sender: TObject);
 begin
-  // Uma unica chamada registra as tres funcoes da biblioteca comercial.
-  IDEScripter1.AddLibrary(TCommercialLibrary);
+  // Uma unica chamada registra as funcoes da biblioteca MyLib.
+  IDEScripter1.AddLibrary(TMyLibrary);
 end;
 
 procedure TMainView.btnExecutarClick(Sender: TObject);
