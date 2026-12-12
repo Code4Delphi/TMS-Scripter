@@ -39,7 +39,7 @@ uses
   ap_ComCtrls,
   ScrMemo,
   Vcl.CategoryButtons,
-  InspectorControls, Vcl.Menus;
+  InspectorControls, Vcl.Menus, Vcl.Buttons;
 
 type
   TMainView = class(TForm)
@@ -116,7 +116,6 @@ type
     File1: TMenuItem;
     Newproject1: TMenuItem;
     Open1: TMenuItem;
-    abs1: TMenuItem;
     Save1: TMenuItem;
     Newunit1: TMenuItem;
     NewForm1: TMenuItem;
@@ -129,9 +128,14 @@ type
     Stop2: TMenuItem;
     Breakpoint1: TMenuItem;
     Addwatch1: TMenuItem;
-    abWin321: TMenuItem;
-    Unregister1: TMenuItem;
-    Register1: TMenuItem;
+    btnConfigPalette: TSpeedButton;
+    pMenuConfigPalette: TPopupMenu;
+    abWin322: TMenuItem;
+    Unregister2: TMenuItem;
+    Register2: TMenuItem;
+    CollapseAll1: TMenuItem;
+    ExpandAll1: TMenuItem;
+    N2: TMenuItem;
     procedure FormCreate(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
@@ -157,11 +161,15 @@ type
     procedure acBreakpointExecute(Sender: TObject);
     procedure acAddWatchExecute(Sender: TObject);
     procedure btnOpenTestProjectClick(Sender: TObject);
-    procedure Unregister1Click(Sender: TObject);
-    procedure Register1Click(Sender: TObject);
+    procedure Unregister2Click(Sender: TObject);
+    procedure Register2Click(Sender: TObject);
+    procedure btnConfigPaletteClick(Sender: TObject);
+    procedure CollapseAll1Click(Sender: TObject);
+    procedure ExpandAll1Click(Sender: TObject);
   private
     FCodeWidthRatio: Double;
     FHasNewFiles: Boolean;
+    FCollapsePalette: Boolean;
     procedure OpenTestProject;
     procedure SelectFirstForm;
     procedure SetAreaVisible(APanel: TPanel; AControl: TControl; AVisible: Boolean);
@@ -172,6 +180,7 @@ type
     function FindExistingFile(AFile: TIDEProjectFile): string;
     function SaveProject: Boolean;
     function CanCloseProject: Boolean;
+    procedure CollapsePalette(ACollapse: Boolean);
   public
     procedure BeforeDestruction; override;
   end;
@@ -192,6 +201,7 @@ begin
   IDEWatchList.Column[0].Caption := 'Expression';
   IDEWatchList.Column[1].Caption := 'Value';
   Self.UpdateAreaVisibility;
+  FCollapsePalette := False;
 end;
 
 procedure TMainView.OpenTestProject;
@@ -535,16 +545,46 @@ begin
     lbStatus.Caption := 'In edition';
 end;
 
-procedure TMainView.Unregister1Click(Sender: TObject);
+procedure TMainView.btnConfigPaletteClick(Sender: TObject);
+begin
+  pMenuConfigPalette.Popup(Mouse.CursorPos.X, Mouse.CursorPos.Y);
+end;
+
+procedure TMainView.CollapsePalette(ACollapse: Boolean);
+begin
+  IDEPalette.Categories.BeginUpdate;
+  try
+    for var I := 0 to Pred(IDEPalette.Categories.Count) do
+      IDEPalette.Categories[I].Collapsed := ACollapse;
+  finally
+    IDEPalette.Categories.EndUpdate;
+  end;
+
+  FCollapsePalette := ACollapse;
+end;
+
+procedure TMainView.CollapseAll1Click(Sender: TObject);
+begin
+  Self.CollapsePalette(True);
+end;
+
+procedure TMainView.ExpandAll1Click(Sender: TObject);
+begin
+  Self.CollapsePalette(False);
+end;
+
+procedure TMainView.Unregister2Click(Sender: TObject);
 begin
   IDEEngine.UnregisterTab('Win32');
   IDEPalette.Populate;
+  Self.CollapsePalette(FCollapsePalette);
 end;
 
-procedure TMainView.Register1Click(Sender: TObject);
+procedure TMainView.Register2Click(Sender: TObject);
 begin
   IDEEngine.RegisterWin32Tab;
   IDEPalette.Populate;
+  Self.CollapsePalette(FCollapsePalette);
 end;
 
 end.
