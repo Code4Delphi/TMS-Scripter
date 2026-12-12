@@ -117,7 +117,21 @@ type
     Newproject1: TMenuItem;
     Open1: TMenuItem;
     abs1: TMenuItem;
-    UnregisterTabWin321: TMenuItem;
+    Save1: TMenuItem;
+    Newunit1: TMenuItem;
+    NewForm1: TMenuItem;
+    Run1: TMenuItem;
+    Run2: TMenuItem;
+    Stop1: TMenuItem;
+    N1: TMenuItem;
+    StepOver1: TMenuItem;
+    raceinto1: TMenuItem;
+    Stop2: TMenuItem;
+    Breakpoint1: TMenuItem;
+    Addwatch1: TMenuItem;
+    abWin321: TMenuItem;
+    Unregister1: TMenuItem;
+    Register1: TMenuItem;
     procedure FormCreate(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
@@ -143,7 +157,8 @@ type
     procedure acBreakpointExecute(Sender: TObject);
     procedure acAddWatchExecute(Sender: TObject);
     procedure btnOpenTestProjectClick(Sender: TObject);
-    procedure UnregisterTabWin321Click(Sender: TObject);
+    procedure Unregister1Click(Sender: TObject);
+    procedure Register1Click(Sender: TObject);
   private
     FCodeWidthRatio: Double;
     FHasNewFiles: Boolean;
@@ -244,11 +259,6 @@ begin
   pnNavigation.Visible := pnSelector.Visible or pnFileTabs.Visible;
   splCode.Visible := pnCode.Visible and pnDesigner.Visible;
   Self.AdjustCodeSplitter;
-end;
-
-procedure TMainView.UnregisterTabWin321Click(Sender: TObject);
-begin
-  IDEEngine.UnregisterTab('Win32');
 end;
 
 procedure TMainView.VisibilityClick(Sender: TObject);
@@ -523,6 +533,18 @@ begin
     lbStatus.Caption := 'Unsaved changes'
   else
     lbStatus.Caption := 'In edition';
+end;
+
+procedure TMainView.Unregister1Click(Sender: TObject);
+begin
+  IDEEngine.UnregisterTab('Win32');
+  IDEPalette.Populate;
+end;
+
+procedure TMainView.Register1Click(Sender: TObject);
+begin
+  IDEEngine.RegisterWin32Tab;
+  IDEPalette.Populate;
 end;
 
 end.

@@ -134,7 +134,6 @@ object MainView: TMainView
       Margins.Bottom = 0
       Action = acOpen
       Align = alLeft
-      Caption = 'Open'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
       Font.Height = -12
@@ -156,7 +155,6 @@ object MainView: TMainView
       Margins.Bottom = 0
       Action = acSave
       Align = alLeft
-      Caption = 'Save'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
       Font.Height = -12
@@ -177,7 +175,6 @@ object MainView: TMainView
       Margins.Bottom = 0
       Action = acNewUnit
       Align = alLeft
-      Caption = 'New unit'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
       Font.Height = -12
@@ -199,7 +196,6 @@ object MainView: TMainView
       Margins.Bottom = 0
       Action = acNewForm
       Align = alLeft
-      Caption = 'New form'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
       Font.Height = -12
@@ -220,7 +216,6 @@ object MainView: TMainView
       Margins.Bottom = 0
       Action = acRun
       Align = alLeft
-      Caption = 'Run F9'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
       Font.Height = -12
@@ -249,6 +244,7 @@ object MainView: TMainView
       Font.Style = []
       ParentFont = False
       TabOrder = 6
+      ExplicitTop = 1
     end
     object btnTraceInto: TButton
       AlignWithMargins = True
@@ -283,7 +279,6 @@ object MainView: TMainView
       Margins.Bottom = 0
       Action = acStop
       Align = alLeft
-      Caption = 'Stop'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
       Font.Height = -12
@@ -324,7 +319,6 @@ object MainView: TMainView
       Margins.Bottom = 0
       Action = acAddWatch
       Align = alLeft
-      Caption = 'Add watch'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
       Font.Height = -12
@@ -1070,68 +1064,68 @@ object MainView: TMainView
     Filter = 'Projeto do TMS Scripter (*.ssproj)|*.ssproj'
     Options = [ofOverwritePrompt, ofHideReadOnly, ofNoChangeDir, ofPathMustExist, ofEnableSizing]
     Title = 'Salvar projeto'
-    Left = 616
-    Top = 382
+    Left = 688
+    Top = 379
   end
   object dlgOpen: TOpenDialog
     DefaultExt = 'ssproj'
     Filter = 'Projeto do TMS Scripter (*.ssproj)|*.ssproj'
     Options = [ofHideReadOnly, ofNoChangeDir, ofFileMustExist, ofEnableSizing]
     Title = 'Abrir projeto'
-    Left = 696
-    Top = 382
+    Left = 768
+    Top = 379
   end
   object actionList: TActionList
     OnUpdate = actionListUpdate
-    Left = 528
-    Top = 382
+    Left = 600
+    Top = 379
     object acNewProject: TAction
-      Caption = 'Novo projeto'
+      Caption = 'New Project'
       Hint = 'Criar um projeto em branco'
       OnExecute = acNewProjectExecute
     end
     object acOpen: TAction
-      Caption = 'Abrir'
+      Caption = 'Open'
       Hint = 'Abrir projeto (Ctrl+O)'
       ShortCut = 16463
       OnExecute = acOpenExecute
     end
     object acSave: TAction
-      Caption = 'Salvar'
+      Caption = 'Save'
       Hint = 'Salvar projeto e arquivos (Ctrl+S)'
       ShortCut = 16467
       OnExecute = acSaveExecute
     end
     object acNewUnit: TAction
-      Caption = 'Nova unit'
+      Caption = 'New unit'
       Hint = 'Adicionar unidade de c'#243'digo'
       OnExecute = acNewUnitExecute
     end
     object acNewForm: TAction
-      Caption = 'Novo formul'#225'rio'
+      Caption = 'New form'
       Hint = 'Adicionar formul'#225'rio'
       OnExecute = acNewFormExecute
     end
     object acRun: TAction
-      Caption = 'Executar  F9'
+      Caption = 'Run F9'
       Hint = 'Executar ou continuar (F9)'
       ShortCut = 120
       OnExecute = acRunExecute
     end
     object acStepOver: TAction
-      Caption = 'Passo  F8'
+      Caption = 'Step over'
       Hint = 'Avan'#231'ar sem entrar na rotina (F8)'
       ShortCut = 119
       OnExecute = acStepOverExecute
     end
     object acTraceInto: TAction
-      Caption = 'Entrar  F7'
+      Caption = 'Trace into'
       Hint = 'Entrar na rotina (F7)'
       ShortCut = 118
       OnExecute = acTraceIntoExecute
     end
     object acStop: TAction
-      Caption = 'Parar'
+      Caption = 'Stop'
       Hint = 'Interromper (Ctrl+F2)'
       ShortCut = 16497
       OnExecute = acStopExecute
@@ -1143,15 +1137,15 @@ object MainView: TMainView
       OnExecute = acBreakpointExecute
     end
     object acAddWatch: TAction
-      Caption = 'Observar'
+      Caption = 'Add watch'
       Hint = 'Adicionar observa'#231#227'o (Ctrl+F5)'
       ShortCut = 16500
       OnExecute = acAddWatchExecute
     end
   end
   object MainMenu1: TMainMenu
-    Left = 1008
-    Top = 32
+    Left = 512
+    Top = 381
     object File1: TMenuItem
       Caption = 'File'
       object Newproject1: TMenuItem
@@ -1160,12 +1154,56 @@ object MainView: TMainView
       object Open1: TMenuItem
         Action = acOpen
       end
+      object Save1: TMenuItem
+        Action = acSave
+      end
+      object Newunit1: TMenuItem
+        Action = acNewUnit
+      end
+      object NewForm1: TMenuItem
+        Action = acNewForm
+      end
     end
     object abs1: TMenuItem
       Caption = 'Tabs'
-      object UnregisterTabWin321: TMenuItem
-        Caption = 'Unregister Tab Win32'
-        OnClick = UnregisterTabWin321Click
+      object abWin321: TMenuItem
+        Caption = 'Tab Win32'
+        object Unregister1: TMenuItem
+          Caption = 'Unregister'
+          OnClick = Unregister1Click
+        end
+        object Register1: TMenuItem
+          Caption = 'Register'
+          OnClick = Register1Click
+        end
+      end
+    end
+    object Run1: TMenuItem
+      Caption = 'Run'
+      object Run2: TMenuItem
+        Action = acRun
+        Caption = 'Executar'
+      end
+      object Stop1: TMenuItem
+        Action = acStop
+      end
+      object N1: TMenuItem
+        Caption = '-'
+      end
+      object StepOver1: TMenuItem
+        Action = acStepOver
+      end
+      object raceinto1: TMenuItem
+        Action = acTraceInto
+      end
+      object Stop2: TMenuItem
+        Action = acStop
+      end
+      object Breakpoint1: TMenuItem
+        Action = acBreakpoint
+      end
+      object Addwatch1: TMenuItem
+        Action = acAddWatch
       end
     end
   end
