@@ -103,6 +103,9 @@ type
     acParar: TAction;
     acBreakpoint: TAction;
     acObservar: TAction;
+    Button2: TButton;
+    Splitter1: TSplitter;
+    Splitter2: TSplitter;
     procedure FormCreate(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
@@ -127,6 +130,7 @@ type
     procedure acPararExecute(Sender: TObject);
     procedure acBreakpointExecute(Sender: TObject);
     procedure acObservarExecute(Sender: TObject);
+    procedure Button2Click(Sender: TObject);
   private
     FProporcaoCodigo: Double;
     FNovosArquivos: Boolean;
@@ -154,15 +158,14 @@ implementation
 procedure TMainView.FormCreate(Sender: TObject);
 begin
   FProporcaoCodigo := 0.5;
-  IDEObservacoes.Column[0].Caption := 'Expressão';
-  IDEObservacoes.Column[1].Caption := 'Valor';
-  Self.AbrirDemonstracao;
+  IDEObservacoes.Column[0].Caption := 'Expression';
+  IDEObservacoes.Column[1].Caption := 'Value';
+  Self.AtualizarAreas;
 end;
 
 procedure TMainView.AbrirDemonstracao;
 begin
-  // O modelo só é lido. As unidades novas ainda não têm um destino para salvar.
-  var LPasta := TPath.Combine(ExtractFilePath(ParamStr(0)), 'Scripts');
+  var LPasta :=  '../../Scripts'; //TPath.Combine(ExtractFilePath(ParamStr(0)), 'Scripts');
   IDEEngine.NewProject;
   IDEEngine.CreateMainUnits(slPascal);
   IDEEngine.ProjectName := 'DemoBoasVindas';
@@ -196,6 +199,11 @@ begin
   if Assigned(IDEEngine) and Assigned(IDEEngine.ActiveFile) then
     IDEEngine.UpdateIDE(nil);
   inherited;
+end;
+
+procedure TMainView.Button2Click(Sender: TObject);
+begin
+  Self.AbrirDemonstracao;
 end;
 
 procedure TMainView.ExibirArea(APainel: TPanel; AControle: TControl; AExibir: Boolean);

@@ -90,6 +90,7 @@ object MainView: TMainView
     ParentShowHint = False
     ShowHint = True
     TabOrder = 1
+    ExplicitTop = 37
     object btnNovoProjeto: TButton
       AlignWithMargins = True
       Left = 2
@@ -110,9 +111,6 @@ object MainView: TMainView
       Font.Style = []
       ParentFont = False
       TabOrder = 0
-      ExplicitLeft = 12
-      ExplicitTop = 6
-      ExplicitHeight = 32
     end
     object btnAbrir: TButton
       AlignWithMargins = True
@@ -134,9 +132,6 @@ object MainView: TMainView
       Font.Style = []
       ParentFont = False
       TabOrder = 1
-      ExplicitLeft = 114
-      ExplicitTop = 6
-      ExplicitHeight = 32
     end
     object btnSalvar: TButton
       AlignWithMargins = True
@@ -158,9 +153,6 @@ object MainView: TMainView
       Font.Style = []
       ParentFont = False
       TabOrder = 2
-      ExplicitLeft = 178
-      ExplicitTop = 6
-      ExplicitHeight = 32
     end
     object btnNovaUnit: TButton
       AlignWithMargins = True
@@ -182,9 +174,6 @@ object MainView: TMainView
       Font.Style = []
       ParentFont = False
       TabOrder = 3
-      ExplicitLeft = 257
-      ExplicitTop = 6
-      ExplicitHeight = 32
     end
     object btnNovoForm: TButton
       AlignWithMargins = True
@@ -207,9 +196,6 @@ object MainView: TMainView
       Font.Style = []
       ParentFont = False
       TabOrder = 4
-      ExplicitLeft = 343
-      ExplicitTop = 6
-      ExplicitHeight = 32
     end
     object btnExecutar: TButton
       AlignWithMargins = True
@@ -231,9 +217,6 @@ object MainView: TMainView
       Font.Style = []
       ParentFont = False
       TabOrder = 5
-      ExplicitLeft = 477
-      ExplicitTop = 6
-      ExplicitHeight = 32
     end
     object btnPasso: TButton
       AlignWithMargins = True
@@ -255,9 +238,6 @@ object MainView: TMainView
       Font.Style = []
       ParentFont = False
       TabOrder = 6
-      ExplicitLeft = 580
-      ExplicitTop = 6
-      ExplicitHeight = 32
     end
     object btnEntrar: TButton
       AlignWithMargins = True
@@ -279,9 +259,6 @@ object MainView: TMainView
       Font.Style = []
       ParentFont = False
       TabOrder = 7
-      ExplicitLeft = 687
-      ExplicitTop = 6
-      ExplicitHeight = 32
     end
     object btnParar: TButton
       AlignWithMargins = True
@@ -303,9 +280,6 @@ object MainView: TMainView
       Font.Style = []
       ParentFont = False
       TabOrder = 8
-      ExplicitLeft = 773
-      ExplicitTop = 6
-      ExplicitHeight = 32
     end
     object btnBreakpoint: TButton
       AlignWithMargins = True
@@ -326,9 +300,6 @@ object MainView: TMainView
       Font.Style = []
       ParentFont = False
       TabOrder = 9
-      ExplicitLeft = 845
-      ExplicitTop = 6
-      ExplicitHeight = 32
     end
     object btnObservar: TButton
       AlignWithMargins = True
@@ -350,9 +321,16 @@ object MainView: TMainView
       Font.Style = []
       ParentFont = False
       TabOrder = 10
-      ExplicitLeft = 941
-      ExplicitTop = 6
-      ExplicitHeight = 32
+    end
+    object Button2: TButton
+      Left = 1112
+      Top = 2
+      Width = 126
+      Height = 29
+      Align = alRight
+      Caption = 'Open test project'
+      TabOrder = 11
+      OnClick = Button2Click
     end
   end
   object pnRodape: TPanel
@@ -365,7 +343,6 @@ object MainView: TMainView
     Color = 16184046
     ParentBackground = False
     TabOrder = 4
-    ExplicitTop = 693
     object lbExibir: TLabel
       Left = 0
       Top = 0
@@ -396,7 +373,6 @@ object MainView: TMainView
       State = cbChecked
       TabOrder = 0
       OnClick = VisibilidadeClick
-      ExplicitHeight = 47
     end
     object ckDesigner: TCheckBox
       Left = 141
@@ -410,8 +386,6 @@ object MainView: TMainView
       State = cbChecked
       TabOrder = 1
       OnClick = VisibilidadeClick
-      ExplicitLeft = 162
-      ExplicitHeight = 47
     end
     object ckInspetor: TCheckBox
       Left = 231
@@ -425,7 +399,6 @@ object MainView: TMainView
       State = cbChecked
       TabOrder = 2
       OnClick = VisibilidadeClick
-      ExplicitHeight = 47
     end
     object ckSeletor: TCheckBox
       Left = 370
@@ -439,8 +412,6 @@ object MainView: TMainView
       State = cbChecked
       TabOrder = 3
       OnClick = VisibilidadeClick
-      ExplicitLeft = 382
-      ExplicitHeight = 47
     end
     object ckPaleta: TCheckBox
       Left = 460
@@ -454,7 +425,6 @@ object MainView: TMainView
       State = cbChecked
       TabOrder = 4
       OnClick = VisibilidadeClick
-      ExplicitHeight = 47
     end
     object ckObservacoes: TCheckBox
       Left = 546
@@ -464,11 +434,9 @@ object MainView: TMainView
       Cursor = crHandPoint
       Align = alLeft
       Caption = 'Watch list'
-      Checked = True
-      State = cbChecked
       TabOrder = 5
       OnClick = VisibilidadeClick
-      ExplicitHeight = 47
+      ExplicitLeft = 540
     end
     object ckArquivos: TCheckBox
       Left = 641
@@ -482,8 +450,6 @@ object MainView: TMainView
       State = cbChecked
       TabOrder = 6
       OnClick = VisibilidadeClick
-      ExplicitLeft = 652
-      ExplicitHeight = 47
     end
   end
   object pnObservacoes: TPanel
@@ -494,7 +460,6 @@ object MainView: TMainView
     Align = alBottom
     BevelOuter = bvNone
     TabOrder = 3
-    ExplicitTop = 554
     object pnTituloObservacoes: TPanel
       Left = 0
       Top = 0
@@ -531,8 +496,35 @@ object MainView: TMainView
     Align = alClient
     BevelOuter = bvNone
     TabOrder = 2
-    ExplicitTop = 83
-    ExplicitHeight = 471
+    object Splitter1: TSplitter
+      Left = 225
+      Top = 34
+      Width = 6
+      Height = 460
+      AutoSnap = False
+      Color = 14274244
+      MinSize = 150
+      ParentColor = False
+      ResizeStyle = rsUpdate
+      OnMoved = splCodigoMoved
+      ExplicitLeft = 226
+      ExplicitTop = 35
+    end
+    object Splitter2: TSplitter
+      Left = 1054
+      Top = 34
+      Width = 6
+      Height = 460
+      Align = alRight
+      AutoSnap = False
+      Color = 14274244
+      MinSize = 150
+      ParentColor = False
+      ResizeStyle = rsUpdate
+      OnMoved = splCodigoMoved
+      ExplicitLeft = 226
+      ExplicitTop = 35
+    end
     object pnNavegacao: TPanel
       Left = 0
       Top = 0
@@ -585,7 +577,6 @@ object MainView: TMainView
       Align = alLeft
       BevelOuter = bvNone
       TabOrder = 1
-      ExplicitHeight = 437
       object pnTituloInspetor: TPanel
         Left = 0
         Top = 0
@@ -617,7 +608,6 @@ object MainView: TMainView
           'Eventos')
         TabIndex = 0
         OnChange = tabInspetorChange
-        ExplicitHeight = 411
         object IDEInspetor: TIDEInspector
           Left = 4
           Top = 28
@@ -628,7 +618,6 @@ object MainView: TMainView
           Color = clBtnFace
           TabOrder = 0
           OnUpdate = IDEInspetorUpdate
-          ExplicitHeight = 379
         end
       end
     end
@@ -640,7 +629,6 @@ object MainView: TMainView
       Align = alRight
       BevelOuter = bvNone
       TabOrder = 3
-      ExplicitHeight = 437
       object pnTituloPaleta: TPanel
         Left = 0
         Top = 0
@@ -675,7 +663,7 @@ object MainView: TMainView
         Categories = <
           item
             Caption = 'Standard'
-            Color = 16771818
+            Color = 15395839
             Collapsed = False
             Items = <
               item
@@ -720,7 +708,7 @@ object MainView: TMainView
           end
           item
             Caption = 'Additional'
-            Color = 16771839
+            Color = 15466474
             Collapsed = False
             Items = <
               item
@@ -750,7 +738,7 @@ object MainView: TMainView
           end
           item
             Caption = 'Win32'
-            Color = 16053492
+            Color = 16771818
             Collapsed = False
             Items = <
               item
@@ -777,7 +765,7 @@ object MainView: TMainView
           end
           item
             Caption = 'Dialogs'
-            Color = 15395839
+            Color = 16771839
             Collapsed = False
             Items = <
               item
@@ -804,20 +792,19 @@ object MainView: TMainView
         TabOrder = 1
         CategoryColor = clNone
         CategoryColorTo = clNone
-        ExplicitTop = 141
-        ExplicitHeight = 422
       end
     end
     object pnCentro: TPanel
-      Left = 225
+      Left = 231
       Top = 34
-      Width = 835
+      Width = 823
       Height = 460
       Align = alClient
       BevelOuter = bvNone
       TabOrder = 2
       OnResize = pnCentroResize
-      ExplicitHeight = 437
+      ExplicitLeft = 225
+      ExplicitWidth = 835
       object splCodigo: TSplitter
         Left = 417
         Top = 0
@@ -829,7 +816,8 @@ object MainView: TMainView
         ParentColor = False
         ResizeStyle = rsUpdate
         OnMoved = splCodigoMoved
-        ExplicitHeight = 437
+        ExplicitLeft = 423
+        ExplicitTop = -6
       end
       object pnCodigo: TPanel
         Left = 0
@@ -840,7 +828,6 @@ object MainView: TMainView
         BevelOuter = bvNone
         TabOrder = 0
         OnEnter = AreaEnter
-        ExplicitHeight = 437
         object pnTituloCodigo: TPanel
           Left = 0
           Top = 0
@@ -949,7 +936,7 @@ object MainView: TMainView
             '')
           MarkerList.UseDefaultMarkerImageIndex = False
           MarkerList.DefaultMarkerImageIndex = -1
-          MarkerList.ImageTransparentColor = -1
+          MarkerList.ImageTransparentColor = 33554432
           OleDropTarget = []
           PrintOptions.MarginLeft = 0
           PrintOptions.MarginRight = 0
@@ -980,24 +967,22 @@ object MainView: TMainView
           UseStyler = True
           Version = '3.9.3.0'
           WordWrap = wwNone
-          ExplicitTop = 32
-          ExplicitHeight = 411
         end
       end
       object pnDesigner: TPanel
         Left = 423
         Top = 0
-        Width = 412
+        Width = 400
         Height = 460
         Align = alClient
         BevelOuter = bvNone
         TabOrder = 1
         OnEnter = AreaEnter
-        ExplicitHeight = 437
+        ExplicitWidth = 412
         object pnTituloDesigner: TPanel
           Left = 0
           Top = 0
-          Width = 412
+          Width = 400
           Height = 26
           Align = alTop
           Alignment = taLeftJustify
@@ -1012,16 +997,17 @@ object MainView: TMainView
           ParentBackground = False
           ParentFont = False
           TabOrder = 0
+          ExplicitWidth = 412
         end
         object IDEDesigner: TIDEFormDesignControl
           Left = 0
           Top = 26
-          Width = 412
+          Width = 400
           Height = 434
           Align = alClient
           Color = clAppWorkSpace
           ParentColor = False
-          ExplicitHeight = 411
+          ExplicitWidth = 412
         end
       end
     end

@@ -1,7 +1,7 @@
 object frmBoasVindas: TScriptForm
   Left = 12
   Top = 12
-  Caption = 'Boas-vindas'
+  Caption = 'Boas-vindas / Welcome'
   ClientHeight = 150
   ClientWidth = 272
   Color = clBtnFace
@@ -17,27 +17,27 @@ object frmBoasVindas: TScriptForm
   SaveEvents.Strings = (
     'btnOla.OnClick=btnOlaClick')
   PixelsPerInch = 96
-  object lbNome: TLabel
+  object lbName: TLabel
     Left = 20
     Top = 18
     Width = 58
     Height = 17
-    Caption = 'Seu nome'
+    Caption = 'Name'
   end
-  object edtNome: TEdit
+  object edtName: TEdit
     Left = 20
     Top = 42
     Width = 232
     Height = 25
     TabOrder = 0
-    Text = 'Ana'
+    Text = 'Cesar Cardoso'
   end
   object btnOla: TButton
     Left = 86
     Top = 90
     Width = 100
     Height = 32
-    Caption = 'Saudar'
+    Caption = 'Play'
     Default = True
     TabOrder = 1
   end

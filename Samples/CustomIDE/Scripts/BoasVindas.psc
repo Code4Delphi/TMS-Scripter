@@ -10,11 +10,10 @@ uses
 
 procedure btnOlaClick(Sender: TObject);
 var
-  Nome: string;
+  LName: string;
 begin
-  Nome := Trim(edtNome.Text);
-  ShowMessage('Olá, ' + Nome +
-    '! Boas-vindas à Code4Delphi.');
+  LName := Trim(edtName.Text);
+  ShowMessage('Hi, ' + LName + '! Welcome');
 end;
 
 begin
