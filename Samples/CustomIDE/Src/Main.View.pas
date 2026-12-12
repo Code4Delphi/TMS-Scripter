@@ -16,6 +16,8 @@ uses
   Vcl.ComCtrls,
   Vcl.ActnList,
   Vcl.Dialogs,
+  frxClass,
+  frxDBSet,
   Vcl.ScripterInit,
   atScript,
   atScripter,
@@ -109,6 +111,7 @@ type
     btnOpenTestProject: TButton;
     splObjectInspector: TSplitter;
     splPalette: TSplitter;
+    SplitterWatchList: TSplitter;
     procedure FormCreate(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
@@ -160,6 +163,9 @@ implementation
 
 procedure TMainView.FormCreate(Sender: TObject);
 begin
+  IDEEngine.RegisterComponent('FastReport', TfrxReport, 'frxClass');
+  IDEEngine.RegisterComponent('FastReport', TfrxDBDataset, 'frxDBSet');
+
   FCodeWidthRatio := 0.5;
   IDEWatchList.Column[0].Caption := 'Expression';
   IDEWatchList.Column[1].Caption := 'Value';
@@ -238,6 +244,9 @@ begin
   Self.UpdateAreaVisibility;
   if (Sender = ckWatchList) and ckWatchList.Checked then
     IDEWatchList.UpdateList;
+
+  SplitterWatchList.Align := alTop;
+  SplitterWatchList.Align := alBottom;
 end;
 
 procedure TMainView.AdjustCodeSplitter;
@@ -375,8 +384,7 @@ begin
       var LExistingFile := Self.FindExistingFile(IDEEngine.Files[I]);
       if not LExistingFile.IsEmpty then
       begin
-        MessageDlg('O arquivo "' + LExistingFile + '" já existe. Escolha outra pasta para salvar o projeto.',
-          mtWarning, [mbOK], 0);
+        MessageDlg('O arquivo "' + LExistingFile + '" já existe. Escolha outra pasta para salvar', mtWarning, [mbOK], 0);
         Exit;
       end;
     end;
@@ -387,8 +395,8 @@ begin
     FHasNewFiles := False;
 end;
 
-procedure TMainView.IDEEngineSaveDialog(Sender: TObject; IDEFileType: TIDEFileType;
-  var AFileName: string; AFile: TIDEProjectFile; var ResultOk, Handled: Boolean);
+procedure TMainView.IDEEngineSaveDialog(Sender: TObject; IDEFileType: TIDEFileType; var AFileName: string;
+  AFile: TIDEProjectFile; var ResultOk, Handled: Boolean);
 begin
   // DlgSaveAll pede primeiro os nomes das unidades e, por último, o do projeto.
   Handled := True;
@@ -420,8 +428,10 @@ procedure TMainView.acOpenExecute(Sender: TObject);
 begin
   if not dlgOpen.Execute or not Self.CanCloseProject then
     Exit;
+
   if not IDEEngine.OpenProject(dlgOpen.FileName) then
     Exit;
+
   FHasNewFiles := False;
   Self.SelectFirstForm;
 end;

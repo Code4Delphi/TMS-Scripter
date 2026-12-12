@@ -5,7 +5,7 @@ interface
 uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics, Vcl.Controls,
   Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, ScrMemo, ScrMps, IDEMain, atScript, atScripter, Vcl.ExtCtrls, IDEDialog,
-  ap_Classes, ap_Controls, ap_Forms, ap_Graphics, ap_Dialogs, ap_StdCtrls;
+  ap_Classes, ap_Controls, ap_Forms, ap_Graphics, ap_Dialogs, ap_StdCtrls, frxClass;
 
 type
   TMainView = class(TForm)
@@ -23,6 +23,7 @@ type
     IDEDialog1: TIDEDialog;
     IDEEngine1: TIDEEngine;
     edtShowIDE: TButton;
+    frxReport1: TfrxReport;
     procedure btnExecuteClick(Sender: TObject);
     procedure edtShowIDEClick(Sender: TObject);
   private

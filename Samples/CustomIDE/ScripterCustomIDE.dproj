@@ -10,7 +10,6 @@
         <Config Condition="'$(Config)'==''">Base</Config>
         <Platform Condition="'$(Platform)'==''">Win32</Platform>
         <TargetedPlatforms>3</TargetedPlatforms>
-        <ImportEnvOptions>false</ImportEnvOptions>
         <DelphiLibraryPath>$(BDS)\lib\$(Platform)\release</DelphiLibraryPath>
         <DelphiDebugDCUPath>$(BDS)\lib\$(Platform)\debug</DelphiDebugDCUPath>
         <TMSScripterDir Condition="'$(TMSScripterDir)'==''">$(LOCALAPPDATA)\TMS Setup\Products\tms.biz.scripter</TMSScripterDir>
@@ -50,6 +49,7 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
+        <DCCReference Include="Src\Scripter.FastReport.pas"/>
         <DCCReference Include="Src\Main.View.pas">
             <Form>MainView</Form>
             <FormType>dfm</FormType>

@@ -2,6 +2,7 @@ program ScripterCustomIDE;
 
 uses
   Vcl.Forms,
+  Scripter.FastReport in 'Src\Scripter.FastReport.pas',
   Main.View in 'Src\Main.View.pas' {MainView};
 
 {$R *.res}

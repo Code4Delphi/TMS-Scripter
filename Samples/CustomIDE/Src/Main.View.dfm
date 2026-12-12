@@ -19,6 +19,15 @@ object MainView: TMainView
   OnCloseQuery = FormCloseQuery
   OnCreate = FormCreate
   TextHeight = 17
+  object SplitterWatchList: TSplitter
+    Left = 0
+    Top = 560
+    Width = 1240
+    Height = 6
+    Cursor = crVSplit
+    Align = alBottom
+    ExplicitTop = 563
+  end
   object pnHeader: TPanel
     Left = 0
     Top = 0
@@ -490,15 +499,16 @@ object MainView: TMainView
     Left = 0
     Top = 72
     Width = 1240
-    Height = 494
+    Height = 488
     Align = alClient
     BevelOuter = bvNone
     TabOrder = 2
+    ExplicitHeight = 494
     object splObjectInspector: TSplitter
       Left = 225
       Top = 34
       Width = 6
-      Height = 460
+      Height = 454
       AutoSnap = False
       Color = 14274244
       MinSize = 150
@@ -507,12 +517,13 @@ object MainView: TMainView
       OnMoved = splCodeMoved
       ExplicitLeft = 226
       ExplicitTop = 35
+      ExplicitHeight = 460
     end
     object splPalette: TSplitter
       Left = 1054
       Top = 34
       Width = 6
-      Height = 460
+      Height = 454
       Align = alRight
       AutoSnap = False
       Color = 14274244
@@ -522,6 +533,7 @@ object MainView: TMainView
       OnMoved = splCodeMoved
       ExplicitLeft = 226
       ExplicitTop = 35
+      ExplicitHeight = 460
     end
     object pnNavigation: TPanel
       Left = 0
@@ -571,10 +583,11 @@ object MainView: TMainView
       Left = 0
       Top = 34
       Width = 225
-      Height = 460
+      Height = 454
       Align = alLeft
       BevelOuter = bvNone
       TabOrder = 1
+      ExplicitHeight = 460
       object pnObjectInspectorTitle: TPanel
         Left = 0
         Top = 0
@@ -598,7 +611,7 @@ object MainView: TMainView
         Left = 0
         Top = 26
         Width = 225
-        Height = 434
+        Height = 428
         Align = alClient
         TabOrder = 1
         Tabs.Strings = (
@@ -606,16 +619,18 @@ object MainView: TMainView
           'Eventos')
         TabIndex = 0
         OnChange = tabObjectInspectorChange
+        ExplicitHeight = 434
         object IDEObjectInspector: TIDEInspector
           Left = 4
           Top = 28
           Width = 217
-          Height = 402
+          Height = 396
           Align = alClient
           BorderStyle = bsNone
           Color = clBtnFace
           TabOrder = 0
           OnUpdate = IDEObjectInspectorUpdate
+          ExplicitHeight = 402
         end
       end
     end
@@ -623,10 +638,11 @@ object MainView: TMainView
       Left = 1060
       Top = 34
       Width = 180
-      Height = 460
+      Height = 454
       Align = alRight
       BevelOuter = bvNone
       TabOrder = 3
+      ExplicitHeight = 460
       object pnPaletteTitle: TPanel
         Left = 0
         Top = 0
@@ -650,7 +666,7 @@ object MainView: TMainView
         Left = 0
         Top = 26
         Width = 180
-        Height = 434
+        Height = 428
         Align = alClient
         BevelKind = bkFlat
         BorderStyle = bsNone
@@ -661,7 +677,7 @@ object MainView: TMainView
         Categories = <
           item
             Caption = 'Standard'
-            Color = 16771839
+            Color = 16053492
             Collapsed = False
             Items = <
               item
@@ -706,7 +722,7 @@ object MainView: TMainView
           end
           item
             Caption = 'Additional'
-            Color = 16053492
+            Color = 15395839
             Collapsed = False
             Items = <
               item
@@ -736,7 +752,7 @@ object MainView: TMainView
           end
           item
             Caption = 'Win32'
-            Color = 15395839
+            Color = 16771839
             Collapsed = False
             Items = <
               item
@@ -763,7 +779,7 @@ object MainView: TMainView
           end
           item
             Caption = 'Dialogs'
-            Color = 16771839
+            Color = 16771818
             Collapsed = False
             Items = <
               item
@@ -790,22 +806,25 @@ object MainView: TMainView
         TabOrder = 1
         CategoryColor = clNone
         CategoryColorTo = clNone
+        ExplicitTop = 210
+        ExplicitHeight = 434
       end
     end
     object pnCenter: TPanel
       Left = 231
       Top = 34
       Width = 823
-      Height = 460
+      Height = 454
       Align = alClient
       BevelOuter = bvNone
       TabOrder = 2
       OnResize = pnCenterResize
+      ExplicitHeight = 460
       object splCode: TSplitter
         Left = 417
         Top = 0
         Width = 6
-        Height = 460
+        Height = 454
         AutoSnap = False
         Color = 14274244
         MinSize = 150
@@ -814,16 +833,18 @@ object MainView: TMainView
         OnMoved = splCodeMoved
         ExplicitLeft = 423
         ExplicitTop = -6
+        ExplicitHeight = 460
       end
       object pnCode: TPanel
         Left = 0
         Top = 0
         Width = 417
-        Height = 460
+        Height = 454
         Align = alLeft
         BevelOuter = bvNone
         TabOrder = 0
         OnEnter = AreaEnter
+        ExplicitHeight = 460
         object pnCodeTitle: TPanel
           Left = 0
           Top = 0
@@ -847,7 +868,7 @@ object MainView: TMainView
           Left = 0
           Top = 26
           Width = 417
-          Height = 434
+          Height = 428
           Cursor = crIBeam
           ActiveLineSettings.ShowActiveLine = False
           ActiveLineSettings.ShowActiveLineIndicator = False
@@ -963,17 +984,19 @@ object MainView: TMainView
           UseStyler = True
           Version = '3.9.3.0'
           WordWrap = wwNone
+          ExplicitHeight = 434
         end
       end
       object pnDesigner: TPanel
         Left = 423
         Top = 0
         Width = 400
-        Height = 460
+        Height = 454
         Align = alClient
         BevelOuter = bvNone
         TabOrder = 1
         OnEnter = AreaEnter
+        ExplicitHeight = 460
         object pnDesignerTitle: TPanel
           Left = 0
           Top = 0
@@ -997,10 +1020,11 @@ object MainView: TMainView
           Left = 0
           Top = 26
           Width = 400
-          Height = 434
+          Height = 428
           Align = alClient
           Color = clAppWorkSpace
           ParentColor = False
+          ExplicitHeight = 434
         end
       end
     end
