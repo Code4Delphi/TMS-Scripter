@@ -19,7 +19,7 @@ object MainView: TMainView
   OnCloseQuery = FormCloseQuery
   OnCreate = FormCreate
   TextHeight = 17
-  object pnTopo: TPanel
+  object pnHeader: TPanel
     Left = 0
     Top = 0
     Width = 1240
@@ -32,7 +32,7 @@ object MainView: TMainView
     DesignSize = (
       1240
       39)
-    object lbMarca: TLabel
+    object lbBrand: TLabel
       Left = 14
       Top = 0
       Width = 141
@@ -47,7 +47,7 @@ object MainView: TMainView
       ParentFont = False
       Layout = tlCenter
     end
-    object lbProjeto: TLabel
+    object lbProject: TLabel
       Left = 160
       Top = 0
       Width = 610
@@ -62,7 +62,7 @@ object MainView: TMainView
       ParentFont = False
       Layout = tlCenter
     end
-    object lbEstado: TLabel
+    object lbStatus: TLabel
       Left = 1010
       Top = 0
       Width = 214
@@ -74,7 +74,7 @@ object MainView: TMainView
       Layout = tlCenter
     end
   end
-  object pnComandos: TPanel
+  object pnCommands: TPanel
     Left = 0
     Top = 39
     Width = 1240
@@ -91,7 +91,7 @@ object MainView: TMainView
     ShowHint = True
     TabOrder = 1
     ExplicitTop = 37
-    object btnNovoProjeto: TButton
+    object btnNewProject: TButton
       AlignWithMargins = True
       Left = 2
       Top = 2
@@ -101,7 +101,7 @@ object MainView: TMainView
       Margins.Left = 0
       Margins.Top = 0
       Margins.Bottom = 0
-      Action = acNovoProjeto
+      Action = acNewProject
       Align = alLeft
       Caption = 'New project'
       Font.Charset = DEFAULT_CHARSET
@@ -112,7 +112,7 @@ object MainView: TMainView
       ParentFont = False
       TabOrder = 0
     end
-    object btnAbrir: TButton
+    object btnOpen: TButton
       AlignWithMargins = True
       Left = 103
       Top = 2
@@ -122,7 +122,7 @@ object MainView: TMainView
       Margins.Left = 0
       Margins.Top = 0
       Margins.Bottom = 0
-      Action = acAbrir
+      Action = acOpen
       Align = alLeft
       Caption = 'Open'
       Font.Charset = DEFAULT_CHARSET
@@ -133,7 +133,7 @@ object MainView: TMainView
       ParentFont = False
       TabOrder = 1
     end
-    object btnSalvar: TButton
+    object btnSave: TButton
       AlignWithMargins = True
       Left = 166
       Top = 2
@@ -143,7 +143,7 @@ object MainView: TMainView
       Margins.Left = 0
       Margins.Top = 0
       Margins.Bottom = 0
-      Action = acSalvar
+      Action = acSave
       Align = alLeft
       Caption = 'Save'
       Font.Charset = DEFAULT_CHARSET
@@ -154,7 +154,7 @@ object MainView: TMainView
       ParentFont = False
       TabOrder = 2
     end
-    object btnNovaUnit: TButton
+    object btnNewUnit: TButton
       AlignWithMargins = True
       Left = 235
       Top = 2
@@ -164,7 +164,7 @@ object MainView: TMainView
       Margins.Left = 0
       Margins.Top = 0
       Margins.Bottom = 0
-      Action = acNovaUnit
+      Action = acNewUnit
       Align = alLeft
       Caption = 'New unit'
       Font.Charset = DEFAULT_CHARSET
@@ -175,7 +175,7 @@ object MainView: TMainView
       ParentFont = False
       TabOrder = 3
     end
-    object btnNovoForm: TButton
+    object btnNewForm: TButton
       AlignWithMargins = True
       Left = 320
       Top = 2
@@ -186,7 +186,7 @@ object MainView: TMainView
       Margins.Top = 0
       Margins.Right = 10
       Margins.Bottom = 0
-      Action = acNovoForm
+      Action = acNewForm
       Align = alLeft
       Caption = 'New form'
       Font.Charset = DEFAULT_CHARSET
@@ -197,7 +197,7 @@ object MainView: TMainView
       ParentFont = False
       TabOrder = 4
     end
-    object btnExecutar: TButton
+    object btnRun: TButton
       AlignWithMargins = True
       Left = 451
       Top = 2
@@ -207,7 +207,7 @@ object MainView: TMainView
       Margins.Left = 0
       Margins.Top = 0
       Margins.Bottom = 0
-      Action = acExecutar
+      Action = acRun
       Align = alLeft
       Caption = 'Run F9'
       Font.Charset = DEFAULT_CHARSET
@@ -218,7 +218,7 @@ object MainView: TMainView
       ParentFont = False
       TabOrder = 5
     end
-    object btnPasso: TButton
+    object btnStepOver: TButton
       AlignWithMargins = True
       Left = 551
       Top = 2
@@ -228,7 +228,7 @@ object MainView: TMainView
       Margins.Left = 0
       Margins.Top = 0
       Margins.Bottom = 0
-      Action = acPasso
+      Action = acStepOver
       Align = alLeft
       Caption = 'Step over F8'
       Font.Charset = DEFAULT_CHARSET
@@ -239,7 +239,7 @@ object MainView: TMainView
       ParentFont = False
       TabOrder = 6
     end
-    object btnEntrar: TButton
+    object btnTraceInto: TButton
       AlignWithMargins = True
       Left = 655
       Top = 2
@@ -249,7 +249,7 @@ object MainView: TMainView
       Margins.Left = 0
       Margins.Top = 0
       Margins.Bottom = 0
-      Action = acEntrar
+      Action = acTraceInto
       Align = alLeft
       Caption = 'Trace Into F7'
       Font.Charset = DEFAULT_CHARSET
@@ -260,7 +260,7 @@ object MainView: TMainView
       ParentFont = False
       TabOrder = 7
     end
-    object btnParar: TButton
+    object btnStop: TButton
       AlignWithMargins = True
       Left = 738
       Top = 2
@@ -270,7 +270,7 @@ object MainView: TMainView
       Margins.Left = 0
       Margins.Top = 0
       Margins.Bottom = 0
-      Action = acParar
+      Action = acStop
       Align = alLeft
       Caption = 'Stop'
       Font.Charset = DEFAULT_CHARSET
@@ -301,7 +301,7 @@ object MainView: TMainView
       ParentFont = False
       TabOrder = 9
     end
-    object btnObservar: TButton
+    object btnAddWatch: TButton
       AlignWithMargins = True
       Left = 898
       Top = 2
@@ -311,7 +311,7 @@ object MainView: TMainView
       Margins.Left = 0
       Margins.Top = 0
       Margins.Bottom = 0
-      Action = acObservar
+      Action = acAddWatch
       Align = alLeft
       Caption = 'Add watch'
       Font.Charset = DEFAULT_CHARSET
@@ -322,7 +322,7 @@ object MainView: TMainView
       ParentFont = False
       TabOrder = 10
     end
-    object Button2: TButton
+    object btnOpenTestProject: TButton
       Left = 1112
       Top = 2
       Width = 126
@@ -330,10 +330,10 @@ object MainView: TMainView
       Align = alRight
       Caption = 'Open test project'
       TabOrder = 11
-      OnClick = Button2Click
+      OnClick = btnOpenTestProjectClick
     end
   end
-  object pnRodape: TPanel
+  object pnFooter: TPanel
     Left = 0
     Top = 687
     Width = 1240
@@ -343,7 +343,7 @@ object MainView: TMainView
     Color = 16184046
     ParentBackground = False
     TabOrder = 4
-    object lbExibir: TLabel
+    object lbDisplay: TLabel
       Left = 0
       Top = 0
       Width = 72
@@ -361,7 +361,7 @@ object MainView: TMainView
       ExplicitLeft = 16
       ExplicitHeight = 47
     end
-    object ckCodigo: TCheckBox
+    object ckCode: TCheckBox
       Left = 72
       Top = 0
       Width = 69
@@ -372,7 +372,7 @@ object MainView: TMainView
       Checked = True
       State = cbChecked
       TabOrder = 0
-      OnClick = VisibilidadeClick
+      OnClick = VisibilityClick
     end
     object ckDesigner: TCheckBox
       Left = 141
@@ -385,9 +385,9 @@ object MainView: TMainView
       Checked = True
       State = cbChecked
       TabOrder = 1
-      OnClick = VisibilidadeClick
+      OnClick = VisibilityClick
     end
-    object ckInspetor: TCheckBox
+    object ckObjectInspector: TCheckBox
       Left = 231
       Top = 0
       Width = 139
@@ -398,9 +398,9 @@ object MainView: TMainView
       Checked = True
       State = cbChecked
       TabOrder = 2
-      OnClick = VisibilidadeClick
+      OnClick = VisibilityClick
     end
-    object ckSeletor: TCheckBox
+    object ckSelector: TCheckBox
       Left = 370
       Top = 0
       Width = 90
@@ -411,9 +411,9 @@ object MainView: TMainView
       Checked = True
       State = cbChecked
       TabOrder = 3
-      OnClick = VisibilidadeClick
+      OnClick = VisibilityClick
     end
-    object ckPaleta: TCheckBox
+    object ckPalette: TCheckBox
       Left = 460
       Top = 0
       Width = 86
@@ -424,9 +424,9 @@ object MainView: TMainView
       Checked = True
       State = cbChecked
       TabOrder = 4
-      OnClick = VisibilidadeClick
+      OnClick = VisibilityClick
     end
-    object ckObservacoes: TCheckBox
+    object ckWatchList: TCheckBox
       Left = 546
       Top = 0
       Width = 95
@@ -435,10 +435,10 @@ object MainView: TMainView
       Align = alLeft
       Caption = 'Watch list'
       TabOrder = 5
-      OnClick = VisibilidadeClick
+      OnClick = VisibilityClick
       ExplicitLeft = 540
     end
-    object ckArquivos: TCheckBox
+    object ckFileTabs: TCheckBox
       Left = 641
       Top = 0
       Width = 90
@@ -449,10 +449,10 @@ object MainView: TMainView
       Checked = True
       State = cbChecked
       TabOrder = 6
-      OnClick = VisibilidadeClick
+      OnClick = VisibilityClick
     end
   end
-  object pnObservacoes: TPanel
+  object pnWatchList: TPanel
     Left = 0
     Top = 566
     Width = 1240
@@ -460,7 +460,7 @@ object MainView: TMainView
     Align = alBottom
     BevelOuter = bvNone
     TabOrder = 3
-    object pnTituloObservacoes: TPanel
+    object pnWatchListTitle: TPanel
       Left = 0
       Top = 0
       Width = 1240
@@ -479,7 +479,7 @@ object MainView: TMainView
       ParentFont = False
       TabOrder = 0
     end
-    object IDEObservacoes: TIDEWatchListView
+    object IDEWatchList: TIDEWatchListView
       Left = 0
       Top = 26
       Width = 1240
@@ -488,7 +488,7 @@ object MainView: TMainView
       TabOrder = 1
     end
   end
-  object pnTrabalho: TPanel
+  object pnWorkspace: TPanel
     Left = 0
     Top = 72
     Width = 1240
@@ -496,7 +496,7 @@ object MainView: TMainView
     Align = alClient
     BevelOuter = bvNone
     TabOrder = 2
-    object Splitter1: TSplitter
+    object splObjectInspector: TSplitter
       Left = 225
       Top = 34
       Width = 6
@@ -506,11 +506,11 @@ object MainView: TMainView
       MinSize = 150
       ParentColor = False
       ResizeStyle = rsUpdate
-      OnMoved = splCodigoMoved
+      OnMoved = splCodeMoved
       ExplicitLeft = 226
       ExplicitTop = 35
     end
-    object Splitter2: TSplitter
+    object splPalette: TSplitter
       Left = 1054
       Top = 34
       Width = 6
@@ -521,11 +521,11 @@ object MainView: TMainView
       MinSize = 150
       ParentColor = False
       ResizeStyle = rsUpdate
-      OnMoved = splCodigoMoved
+      OnMoved = splCodeMoved
       ExplicitLeft = 226
       ExplicitTop = 35
     end
-    object pnNavegacao: TPanel
+    object pnNavigation: TPanel
       Left = 0
       Top = 0
       Width = 1240
@@ -533,7 +533,7 @@ object MainView: TMainView
       Align = alTop
       BevelOuter = bvNone
       TabOrder = 0
-      object pnSeletor: TPanel
+      object pnSelector: TPanel
         Left = 0
         Top = 0
         Width = 225
@@ -541,7 +541,7 @@ object MainView: TMainView
         Align = alLeft
         BevelOuter = bvNone
         TabOrder = 0
-        object IDESeletor: TIDEComponentComboBox
+        object IDESelector: TIDEComponentComboBox
           Left = 5
           Top = 4
           Width = 215
@@ -550,7 +550,7 @@ object MainView: TMainView
           TabOrder = 0
         end
       end
-      object pnArquivos: TPanel
+      object pnFileTabs: TPanel
         Left = 225
         Top = 0
         Width = 1015
@@ -558,7 +558,7 @@ object MainView: TMainView
         Align = alClient
         BevelOuter = bvNone
         TabOrder = 1
-        object tabArquivos: TTabControl
+        object tabFiles: TTabControl
           Left = 0
           Top = 0
           Width = 1015
@@ -569,7 +569,7 @@ object MainView: TMainView
         end
       end
     end
-    object pnInspetor: TPanel
+    object pnObjectInspector: TPanel
       Left = 0
       Top = 34
       Width = 225
@@ -577,7 +577,7 @@ object MainView: TMainView
       Align = alLeft
       BevelOuter = bvNone
       TabOrder = 1
-      object pnTituloInspetor: TPanel
+      object pnObjectInspectorTitle: TPanel
         Left = 0
         Top = 0
         Width = 225
@@ -596,7 +596,7 @@ object MainView: TMainView
         ParentFont = False
         TabOrder = 0
       end
-      object tabInspetor: TTabControl
+      object tabObjectInspector: TTabControl
         Left = 0
         Top = 26
         Width = 225
@@ -607,8 +607,8 @@ object MainView: TMainView
           'Propriedades'
           'Eventos')
         TabIndex = 0
-        OnChange = tabInspetorChange
-        object IDEInspetor: TIDEInspector
+        OnChange = tabObjectInspectorChange
+        object IDEObjectInspector: TIDEInspector
           Left = 4
           Top = 28
           Width = 217
@@ -617,11 +617,11 @@ object MainView: TMainView
           BorderStyle = bsNone
           Color = clBtnFace
           TabOrder = 0
-          OnUpdate = IDEInspetorUpdate
+          OnUpdate = IDEObjectInspectorUpdate
         end
       end
     end
-    object pnPaleta: TPanel
+    object pnPalette: TPanel
       Left = 1060
       Top = 34
       Width = 180
@@ -629,7 +629,7 @@ object MainView: TMainView
       Align = alRight
       BevelOuter = bvNone
       TabOrder = 3
-      object pnTituloPaleta: TPanel
+      object pnPaletteTitle: TPanel
         Left = 0
         Top = 0
         Width = 180
@@ -648,7 +648,7 @@ object MainView: TMainView
         ParentFont = False
         TabOrder = 0
       end
-      object IDEPaleta: TIDEPaletteButtons
+      object IDEPalette: TIDEPaletteButtons
         Left = 0
         Top = 26
         Width = 180
@@ -794,7 +794,7 @@ object MainView: TMainView
         CategoryColorTo = clNone
       end
     end
-    object pnCentro: TPanel
+    object pnCenter: TPanel
       Left = 231
       Top = 34
       Width = 823
@@ -802,10 +802,10 @@ object MainView: TMainView
       Align = alClient
       BevelOuter = bvNone
       TabOrder = 2
-      OnResize = pnCentroResize
+      OnResize = pnCenterResize
       ExplicitLeft = 225
       ExplicitWidth = 835
-      object splCodigo: TSplitter
+      object splCode: TSplitter
         Left = 417
         Top = 0
         Width = 6
@@ -815,11 +815,11 @@ object MainView: TMainView
         MinSize = 150
         ParentColor = False
         ResizeStyle = rsUpdate
-        OnMoved = splCodigoMoved
+        OnMoved = splCodeMoved
         ExplicitLeft = 423
         ExplicitTop = -6
       end
-      object pnCodigo: TPanel
+      object pnCode: TPanel
         Left = 0
         Top = 0
         Width = 417
@@ -828,7 +828,7 @@ object MainView: TMainView
         BevelOuter = bvNone
         TabOrder = 0
         OnEnter = AreaEnter
-        object pnTituloCodigo: TPanel
+        object pnCodeTitle: TPanel
           Left = 0
           Top = 0
           Width = 417
@@ -847,7 +847,7 @@ object MainView: TMainView
           ParentFont = False
           TabOrder = 0
         end
-        object IDECodigo: TIDEMemo
+        object IDECode: TIDEMemo
           Left = 0
           Top = 26
           Width = 417
@@ -979,7 +979,7 @@ object MainView: TMainView
         TabOrder = 1
         OnEnter = AreaEnter
         ExplicitWidth = 412
-        object pnTituloDesigner: TPanel
+        object pnDesignerTitle: TPanel
           Left = 0
           Top = 0
           Width = 400
@@ -1026,13 +1026,13 @@ object MainView: TMainView
   end
   object IDEEngine: TIDEEngine
     DesignControl = IDEDesigner
-    Inspector = IDEInspetor
-    ComponentCombo = IDESeletor
+    Inspector = IDEObjectInspector
+    ComponentCombo = IDESelector
     Scripter = IDEScripter
-    PaletteButtons = IDEPaleta
-    WatchList = IDEObservacoes
-    Memo = IDECodigo
-    TabControl = tabArquivos
+    PaletteButtons = IDEPalette
+    WatchList = IDEWatchList
+    Memo = IDECode
+    TabControl = tabFiles
     Options.AutoHideTabControl = False
     FileExtPascalUnit = '.psc'
     FileExtForm = '.sfm'
@@ -1045,7 +1045,7 @@ object MainView: TMainView
     Left = 424
     Top = 382
   end
-  object dlgSalvar: TSaveDialog
+  object dlgSave: TSaveDialog
     DefaultExt = 'ssproj'
     Filter = 'Projeto do TMS Scripter (*.ssproj)|*.ssproj'
     Options = [ofOverwritePrompt, ofHideReadOnly, ofNoChangeDir, ofPathMustExist, ofEnableSizing]
@@ -1053,7 +1053,7 @@ object MainView: TMainView
     Left = 616
     Top = 382
   end
-  object dlgAbrir: TOpenDialog
+  object dlgOpen: TOpenDialog
     DefaultExt = 'ssproj'
     Filter = 'Projeto do TMS Scripter (*.ssproj)|*.ssproj'
     Options = [ofHideReadOnly, ofNoChangeDir, ofFileMustExist, ofEnableSizing]
@@ -1061,60 +1061,60 @@ object MainView: TMainView
     Left = 696
     Top = 382
   end
-  object acoes: TActionList
-    OnUpdate = acoesUpdate
+  object actionList: TActionList
+    OnUpdate = actionListUpdate
     Left = 528
     Top = 382
-    object acNovoProjeto: TAction
+    object acNewProject: TAction
       Caption = 'Novo projeto'
       Hint = 'Criar um projeto em branco'
-      OnExecute = acNovoProjetoExecute
+      OnExecute = acNewProjectExecute
     end
-    object acAbrir: TAction
+    object acOpen: TAction
       Caption = 'Abrir'
       Hint = 'Abrir projeto (Ctrl+O)'
       ShortCut = 16463
-      OnExecute = acAbrirExecute
+      OnExecute = acOpenExecute
     end
-    object acSalvar: TAction
+    object acSave: TAction
       Caption = 'Salvar'
       Hint = 'Salvar projeto e arquivos (Ctrl+S)'
       ShortCut = 16467
-      OnExecute = acSalvarExecute
+      OnExecute = acSaveExecute
     end
-    object acNovaUnit: TAction
+    object acNewUnit: TAction
       Caption = 'Nova unit'
       Hint = 'Adicionar unidade de c'#243'digo'
-      OnExecute = acNovaUnitExecute
+      OnExecute = acNewUnitExecute
     end
-    object acNovoForm: TAction
+    object acNewForm: TAction
       Caption = 'Novo formul'#225'rio'
       Hint = 'Adicionar formul'#225'rio'
-      OnExecute = acNovoFormExecute
+      OnExecute = acNewFormExecute
     end
-    object acExecutar: TAction
+    object acRun: TAction
       Caption = 'Executar  F9'
       Hint = 'Executar ou continuar (F9)'
       ShortCut = 120
-      OnExecute = acExecutarExecute
+      OnExecute = acRunExecute
     end
-    object acPasso: TAction
+    object acStepOver: TAction
       Caption = 'Passo  F8'
       Hint = 'Avan'#231'ar sem entrar na rotina (F8)'
       ShortCut = 119
-      OnExecute = acPassoExecute
+      OnExecute = acStepOverExecute
     end
-    object acEntrar: TAction
+    object acTraceInto: TAction
       Caption = 'Entrar  F7'
       Hint = 'Entrar na rotina (F7)'
       ShortCut = 118
-      OnExecute = acEntrarExecute
+      OnExecute = acTraceIntoExecute
     end
-    object acParar: TAction
+    object acStop: TAction
       Caption = 'Parar'
       Hint = 'Interromper (Ctrl+F2)'
       ShortCut = 16497
-      OnExecute = acPararExecute
+      OnExecute = acStopExecute
     end
     object acBreakpoint: TAction
       Caption = 'Breakpoint'
@@ -1122,11 +1122,11 @@ object MainView: TMainView
       ShortCut = 116
       OnExecute = acBreakpointExecute
     end
-    object acObservar: TAction
+    object acAddWatch: TAction
       Caption = 'Observar'
       Hint = 'Adicionar observa'#231#227'o (Ctrl+F5)'
       ShortCut = 16500
-      OnExecute = acObservarExecute
+      OnExecute = acAddWatchExecute
     end
   end
 end

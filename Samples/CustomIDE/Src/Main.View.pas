@@ -34,103 +34,106 @@ uses
   ap_Menus,
   ap_Mask,
   ap_ImgList,
-  ap_ComCtrls, ScrMemo, Vcl.CategoryButtons, InspectorControls;
+  ap_ComCtrls,
+  ScrMemo,
+  Vcl.CategoryButtons,
+  InspectorControls;
 
 type
   TMainView = class(TForm)
-    pnTopo: TPanel;
-    lbMarca: TLabel;
-    lbProjeto: TLabel;
-    lbEstado: TLabel;
-    pnComandos: TPanel;
-    btnNovoProjeto: TButton;
-    btnAbrir: TButton;
-    btnSalvar: TButton;
-    btnNovaUnit: TButton;
-    btnNovoForm: TButton;
-    btnExecutar: TButton;
-    btnPasso: TButton;
-    btnEntrar: TButton;
-    btnParar: TButton;
+    pnHeader: TPanel;
+    lbBrand: TLabel;
+    lbProject: TLabel;
+    lbStatus: TLabel;
+    pnCommands: TPanel;
+    btnNewProject: TButton;
+    btnOpen: TButton;
+    btnSave: TButton;
+    btnNewUnit: TButton;
+    btnNewForm: TButton;
+    btnRun: TButton;
+    btnStepOver: TButton;
+    btnTraceInto: TButton;
+    btnStop: TButton;
     btnBreakpoint: TButton;
-    btnObservar: TButton;
-    pnRodape: TPanel;
-    lbExibir: TLabel;
-    ckCodigo: TCheckBox;
+    btnAddWatch: TButton;
+    pnFooter: TPanel;
+    lbDisplay: TLabel;
+    ckCode: TCheckBox;
     ckDesigner: TCheckBox;
-    ckInspetor: TCheckBox;
-    ckSeletor: TCheckBox;
-    ckPaleta: TCheckBox;
-    ckObservacoes: TCheckBox;
-    ckArquivos: TCheckBox;
-    pnObservacoes: TPanel;
-    pnTituloObservacoes: TPanel;
-    IDEObservacoes: TIDEWatchListView;
-    pnTrabalho: TPanel;
-    pnNavegacao: TPanel;
-    pnSeletor: TPanel;
-    IDESeletor: TIDEComponentComboBox;
-    pnArquivos: TPanel;
-    tabArquivos: TTabControl;
-    pnInspetor: TPanel;
-    pnTituloInspetor: TPanel;
-    tabInspetor: TTabControl;
-    IDEInspetor: TIDEInspector;
-    pnPaleta: TPanel;
-    pnTituloPaleta: TPanel;
-    IDEPaleta: TIDEPaletteButtons;
-    pnCentro: TPanel;
-    pnCodigo: TPanel;
-    pnTituloCodigo: TPanel;
-    IDECodigo: TIDEMemo;
-    splCodigo: TSplitter;
+    ckObjectInspector: TCheckBox;
+    ckSelector: TCheckBox;
+    ckPalette: TCheckBox;
+    ckWatchList: TCheckBox;
+    ckFileTabs: TCheckBox;
+    pnWatchList: TPanel;
+    pnWatchListTitle: TPanel;
+    IDEWatchList: TIDEWatchListView;
+    pnWorkspace: TPanel;
+    pnNavigation: TPanel;
+    pnSelector: TPanel;
+    IDESelector: TIDEComponentComboBox;
+    pnFileTabs: TPanel;
+    tabFiles: TTabControl;
+    pnObjectInspector: TPanel;
+    pnObjectInspectorTitle: TPanel;
+    tabObjectInspector: TTabControl;
+    IDEObjectInspector: TIDEInspector;
+    pnPalette: TPanel;
+    pnPaletteTitle: TPanel;
+    IDEPalette: TIDEPaletteButtons;
+    pnCenter: TPanel;
+    pnCode: TPanel;
+    pnCodeTitle: TPanel;
+    IDECode: TIDEMemo;
+    splCode: TSplitter;
     pnDesigner: TPanel;
-    pnTituloDesigner: TPanel;
+    pnDesignerTitle: TPanel;
     IDEDesigner: TIDEFormDesignControl;
     IDEScripter: TIDEScripter;
     IDEEngine: TIDEEngine;
-    dlgSalvar: TSaveDialog;
-    dlgAbrir: TOpenDialog;
-    acoes: TActionList;
-    acNovoProjeto: TAction;
-    acAbrir: TAction;
-    acSalvar: TAction;
-    acNovaUnit: TAction;
-    acNovoForm: TAction;
-    acExecutar: TAction;
-    acPasso: TAction;
-    acEntrar: TAction;
-    acParar: TAction;
+    dlgSave: TSaveDialog;
+    dlgOpen: TOpenDialog;
+    actionList: TActionList;
+    acNewProject: TAction;
+    acOpen: TAction;
+    acSave: TAction;
+    acNewUnit: TAction;
+    acNewForm: TAction;
+    acRun: TAction;
+    acStepOver: TAction;
+    acTraceInto: TAction;
+    acStop: TAction;
     acBreakpoint: TAction;
-    acObservar: TAction;
-    Button2: TButton;
-    Splitter1: TSplitter;
-    Splitter2: TSplitter;
+    acAddWatch: TAction;
+    btnOpenTestProject: TButton;
+    splObjectInspector: TSplitter;
+    splPalette: TSplitter;
     procedure FormCreate(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
-    procedure VisibilidadeClick(Sender: TObject);
-    procedure splCodigoMoved(Sender: TObject);
-    procedure pnCentroResize(Sender: TObject);
+    procedure VisibilityClick(Sender: TObject);
+    procedure splCodeMoved(Sender: TObject);
+    procedure pnCenterResize(Sender: TObject);
     procedure AreaEnter(Sender: TObject);
-    procedure tabInspetorChange(Sender: TObject);
-    procedure IDEInspetorUpdate(Sender: TObject);
+    procedure tabObjectInspectorChange(Sender: TObject);
+    procedure IDEObjectInspectorUpdate(Sender: TObject);
     procedure IDEEngineActiveFileChanged(Sender: TObject);
     procedure IDEEngineSaveDialog(Sender: TObject; IDEFileType: TIDEFileType;
       var AFileName: string; AFile: TIDEProjectFile; var ResultOk, Handled: Boolean);
-    procedure acoesUpdate(Action: TBasicAction; var Handled: Boolean);
-    procedure acNovoProjetoExecute(Sender: TObject);
-    procedure acAbrirExecute(Sender: TObject);
-    procedure acSalvarExecute(Sender: TObject);
-    procedure acNovaUnitExecute(Sender: TObject);
-    procedure acNovoFormExecute(Sender: TObject);
-    procedure acExecutarExecute(Sender: TObject);
-    procedure acPassoExecute(Sender: TObject);
-    procedure acEntrarExecute(Sender: TObject);
-    procedure acPararExecute(Sender: TObject);
+    procedure actionListUpdate(Action: TBasicAction; var Handled: Boolean);
+    procedure acNewProjectExecute(Sender: TObject);
+    procedure acOpenExecute(Sender: TObject);
+    procedure acSaveExecute(Sender: TObject);
+    procedure acNewUnitExecute(Sender: TObject);
+    procedure acNewFormExecute(Sender: TObject);
+    procedure acRunExecute(Sender: TObject);
+    procedure acStepOverExecute(Sender: TObject);
+    procedure acTraceIntoExecute(Sender: TObject);
+    procedure acStopExecute(Sender: TObject);
     procedure acBreakpointExecute(Sender: TObject);
-    procedure acObservarExecute(Sender: TObject);
-    procedure Button2Click(Sender: TObject);
+    procedure acAddWatchExecute(Sender: TObject);
+    procedure btnOpenTestProjectClick(Sender: TObject);
   private
     FProporcaoCodigo: Double;
     FNovosArquivos: Boolean;
@@ -158,8 +161,8 @@ implementation
 procedure TMainView.FormCreate(Sender: TObject);
 begin
   FProporcaoCodigo := 0.5;
-  IDEObservacoes.Column[0].Caption := 'Expression';
-  IDEObservacoes.Column[1].Caption := 'Value';
+  IDEWatchList.Column[0].Caption := 'Expression';
+  IDEWatchList.Column[1].Caption := 'Value';
   Self.AtualizarAreas;
 end;
 
@@ -201,7 +204,7 @@ begin
   inherited;
 end;
 
-procedure TMainView.Button2Click(Sender: TObject);
+procedure TMainView.btnOpenTestProjectClick(Sender: TObject);
 begin
   Self.AbrirDemonstracao;
 end;
@@ -217,73 +220,73 @@ end;
 procedure TMainView.AtualizarAreas;
 begin
   var LTemFormulario := Assigned(IDEEngine.ActiveFile) and IDEEngine.ActiveFile.IsForm;
-  Self.ExibirArea(pnCodigo, IDECodigo, ckCodigo.Checked);
+  Self.ExibirArea(pnCode, IDECode, ckCode.Checked);
   Self.ExibirArea(pnDesigner, IDEDesigner, ckDesigner.Checked and LTemFormulario);
-  Self.ExibirArea(pnInspetor, IDEInspetor, ckInspetor.Checked);
-  Self.ExibirArea(pnSeletor, IDESeletor, ckSeletor.Checked);
-  Self.ExibirArea(pnPaleta, IDEPaleta, ckPaleta.Checked);
-  Self.ExibirArea(pnObservacoes, IDEObservacoes, ckObservacoes.Checked);
-  Self.ExibirArea(pnArquivos, tabArquivos, ckArquivos.Checked);
-  pnNavegacao.Visible := pnSeletor.Visible or pnArquivos.Visible;
-  splCodigo.Visible := pnCodigo.Visible and pnDesigner.Visible;
+  Self.ExibirArea(pnObjectInspector, IDEObjectInspector, ckObjectInspector.Checked);
+  Self.ExibirArea(pnSelector, IDESelector, ckSelector.Checked);
+  Self.ExibirArea(pnPalette, IDEPalette, ckPalette.Checked);
+  Self.ExibirArea(pnWatchList, IDEWatchList, ckWatchList.Checked);
+  Self.ExibirArea(pnFileTabs, tabFiles, ckFileTabs.Checked);
+  pnNavigation.Visible := pnSelector.Visible or pnFileTabs.Visible;
+  splCode.Visible := pnCode.Visible and pnDesigner.Visible;
   Self.AjustarDivisor;
 end;
 
-procedure TMainView.VisibilidadeClick(Sender: TObject);
+procedure TMainView.VisibilityClick(Sender: TObject);
 begin
   Self.AtualizarAreas;
-  if (Sender = ckObservacoes) and ckObservacoes.Checked then
-    IDEObservacoes.UpdateList;
+  if (Sender = ckWatchList) and ckWatchList.Checked then
+    IDEWatchList.UpdateList;
 end;
 
 procedure TMainView.AjustarDivisor;
 begin
-  if not pnCodigo.Visible then
+  if not pnCode.Visible then
     Exit;
-  if not splCodigo.Visible then
-    pnCodigo.Width := pnCentro.ClientWidth
+  if not splCode.Visible then
+    pnCode.Width := pnCenter.ClientWidth
   else
   begin
-    var LLargura := pnCentro.ClientWidth - splCodigo.Width;
-    if LLargura >= 2 * splCodigo.MinSize then
-      pnCodigo.Width := EnsureRange(Integer(Round(LLargura * FProporcaoCodigo)),
-        splCodigo.MinSize, LLargura - splCodigo.MinSize);
-    splCodigo.Left := pnCodigo.Width;
+    var LLargura := pnCenter.ClientWidth - splCode.Width;
+    if LLargura >= 2 * splCode.MinSize then
+      pnCode.Width := EnsureRange(Integer(Round(LLargura * FProporcaoCodigo)),
+        splCode.MinSize, LLargura - splCode.MinSize);
+    splCode.Left := pnCode.Width;
   end;
 end;
 
-procedure TMainView.pnCentroResize(Sender: TObject);
+procedure TMainView.pnCenterResize(Sender: TObject);
 begin
   if FProporcaoCodigo > 0 then
     Self.AjustarDivisor;
 end;
 
-procedure TMainView.splCodigoMoved(Sender: TObject);
+procedure TMainView.splCodeMoved(Sender: TObject);
 begin
-  var LLargura := pnCentro.ClientWidth - splCodigo.Width;
+  var LLargura := pnCenter.ClientWidth - splCode.Width;
   if LLargura > 0 then
-    FProporcaoCodigo := pnCodigo.Width / LLargura;
+    FProporcaoCodigo := pnCode.Width / LLargura;
 end;
 
 procedure TMainView.AreaEnter(Sender: TObject);
 begin
   if not Assigned(IDEEngine.ActiveFile) then
     Exit;
-  if Sender = pnCodigo then
+  if Sender = pnCode then
     IDEEngine.ActiveFile.ViewMode := vmUnit
   else
     IDEEngine.ActiveFile.ViewMode := vmForm;
 end;
 
-procedure TMainView.tabInspetorChange(Sender: TObject);
+procedure TMainView.tabObjectInspectorChange(Sender: TObject);
 begin
-  IDEInspetor.Mode := TCompInspMode(tabInspetor.TabIndex);
+  IDEObjectInspector.Mode := TCompInspMode(tabObjectInspector.TabIndex);
 end;
 
-procedure TMainView.IDEInspetorUpdate(Sender: TObject);
+procedure TMainView.IDEObjectInspectorUpdate(Sender: TObject);
 begin
-  if tabInspetor.TabIndex <> Ord(IDEInspetor.Mode) then
-    tabInspetor.TabIndex := Ord(IDEInspetor.Mode);
+  if tabObjectInspector.TabIndex <> Ord(IDEObjectInspector.Mode) then
+    tabObjectInspector.TabIndex := Ord(IDEObjectInspector.Mode);
 end;
 
 procedure TMainView.IDEEngineActiveFileChanged(Sender: TObject);
@@ -329,7 +332,7 @@ function TMainView.CaminhoUnit(AFile: TIDEProjectFile): string;
 begin
   var LPasta := IDEEngine.BasePath;
   if LPasta.IsEmpty then
-    LPasta := ExtractFilePath(dlgSalvar.FileName);
+    LPasta := ExtractFilePath(dlgSave.FileName);
 
   var LExtensao := IDEEngine.FileExtPascalUnit;
   if AFile.Script is TatBasicScript then
@@ -361,8 +364,8 @@ begin
 
   if IDEEngine.BasePath.IsEmpty then
   begin
-    dlgSalvar.FileName := IDEEngine.ProjectName + IDEEngine.ProjectExt;
-    if not dlgSalvar.Execute then
+    dlgSave.FileName := IDEEngine.ProjectName + IDEEngine.ProjectExt;
+    if not dlgSave.Execute then
       Exit;
 
     // Verifica todos os nomes antes de gravar a primeira unidade do projeto.
@@ -391,7 +394,7 @@ begin
   ResultOk := True;
   if IDEFileType = iftProject then
   begin
-    AFileName := dlgSalvar.FileName;
+    AFileName := dlgSave.FileName;
     Exit;
   end;
 
@@ -400,7 +403,7 @@ begin
   Handled := Self.ArquivoExistente(AFile).IsEmpty;
 end;
 
-procedure TMainView.acNovoProjetoExecute(Sender: TObject);
+procedure TMainView.acNewProjectExecute(Sender: TObject);
 begin
   var LLinguagem := IDEEngine.DlgSelectLanguage('projeto');
   if not Self.PodeFecharProjeto then
@@ -411,49 +414,49 @@ begin
   Self.SelecionarFormulario;
 end;
 
-procedure TMainView.acAbrirExecute(Sender: TObject);
+procedure TMainView.acOpenExecute(Sender: TObject);
 begin
-  if not dlgAbrir.Execute or not Self.PodeFecharProjeto then
+  if not dlgOpen.Execute or not Self.PodeFecharProjeto then
     Exit;
-  if not IDEEngine.OpenProject(dlgAbrir.FileName) then
+  if not IDEEngine.OpenProject(dlgOpen.FileName) then
     Exit;
   FNovosArquivos := False;
   Self.SelecionarFormulario;
 end;
 
-procedure TMainView.acSalvarExecute(Sender: TObject);
+procedure TMainView.acSaveExecute(Sender: TObject);
 begin
   Self.SalvarProjeto;
 end;
 
-procedure TMainView.acNovaUnitExecute(Sender: TObject);
+procedure TMainView.acNewUnitExecute(Sender: TObject);
 begin
   IDEEngine.NewUnit(IDEEngine.DlgSelectLanguage('unit'));
   FNovosArquivos := True;
 end;
 
-procedure TMainView.acNovoFormExecute(Sender: TObject);
+procedure TMainView.acNewFormExecute(Sender: TObject);
 begin
   IDEEngine.NewFormUnit(IDEEngine.DlgSelectLanguage('formulário'));
   FNovosArquivos := True;
 end;
 
-procedure TMainView.acExecutarExecute(Sender: TObject);
+procedure TMainView.acRunExecute(Sender: TObject);
 begin
   IDEEngine.RunProject;
 end;
 
-procedure TMainView.acPassoExecute(Sender: TObject);
+procedure TMainView.acStepOverExecute(Sender: TObject);
 begin
   IDEEngine.DebugStepOver;
 end;
 
-procedure TMainView.acEntrarExecute(Sender: TObject);
+procedure TMainView.acTraceIntoExecute(Sender: TObject);
 begin
   IDEEngine.DebugTraceInto;
 end;
 
-procedure TMainView.acPararExecute(Sender: TObject);
+procedure TMainView.acStopExecute(Sender: TObject);
 begin
   IDEEngine.DebugReset;
 end;
@@ -463,39 +466,39 @@ begin
   IDEEngine.DebugToggleBreak;
 end;
 
-procedure TMainView.acObservarExecute(Sender: TObject);
+procedure TMainView.acAddWatchExecute(Sender: TObject);
 begin
   IDEEngine.DlgAddWatch;
 end;
 
-procedure TMainView.acoesUpdate(Action: TBasicAction; var Handled: Boolean);
+procedure TMainView.actionListUpdate(Action: TBasicAction; var Handled: Boolean);
 begin
   var LExecutando := IDEScripter.Running;
   var LTemArquivo := Assigned(IDEEngine.ActiveFile);
   var LPodeExecutar := Assigned(IDEEngine.MainUnit) and (not LExecutando or IDEScripter.Paused);
 
-  acNovoProjeto.Enabled := not LExecutando;
-  acAbrir.Enabled := not LExecutando;
-  acSalvar.Enabled := LTemArquivo and not LExecutando;
-  acNovaUnit.Enabled := not LExecutando;
-  acNovoForm.Enabled := not LExecutando;
-  acExecutar.Enabled := LPodeExecutar;
-  acPasso.Enabled := LPodeExecutar;
-  acEntrar.Enabled := LPodeExecutar;
-  acParar.Enabled := LExecutando;
-  acBreakpoint.Enabled := LTemArquivo and ckCodigo.Checked;
-  acObservar.Enabled := LTemArquivo and ckObservacoes.Checked;
+  acNewProject.Enabled := not LExecutando;
+  acOpen.Enabled := not LExecutando;
+  acSave.Enabled := LTemArquivo and not LExecutando;
+  acNewUnit.Enabled := not LExecutando;
+  acNewForm.Enabled := not LExecutando;
+  acRun.Enabled := LPodeExecutar;
+  acStepOver.Enabled := LPodeExecutar;
+  acTraceInto.Enabled := LPodeExecutar;
+  acStop.Enabled := LExecutando;
+  acBreakpoint.Enabled := LTemArquivo and ckCode.Checked;
+  acAddWatch.Enabled := LTemArquivo and ckWatchList.Checked;
   Handled := True;
 
-  lbProjeto.Caption := IDEEngine.ProjectName;
+  lbProject.Caption := IDEEngine.ProjectName;
   if LExecutando and IDEScripter.Paused then
-    lbEstado.Caption := 'Pausado'
+    lbStatus.Caption := 'Pausado'
   else if LExecutando then
-    lbEstado.Caption := 'Em execução'
+    lbStatus.Caption := 'Em execução'
   else if Self.TemAlteracoes then
-    lbEstado.Caption := 'Alterações não salvas'
+    lbStatus.Caption := 'Alterações não salvas'
   else
-    lbEstado.Caption := 'Em edição';
+    lbStatus.Caption := 'Em edição';
 end;
 
 end.
