@@ -168,7 +168,7 @@ end;
 
 procedure TMainView.OpenTestProject;
 begin
-  var LFolder :=  '../../Scripts'; //TPath.Combine(ExtractFilePath(ParamStr(0)), 'Scripts');
+  var LFolder :=  '../../Scripts';
   IDEEngine.NewProject;
   IDEEngine.CreateMainUnits(slPascal);
   IDEEngine.ProjectName := 'DemoBoasVindas';
@@ -201,6 +201,7 @@ begin
   // A liberação direta do formulário não passa pelo OnClose.
   if Assigned(IDEEngine) and Assigned(IDEEngine.ActiveFile) then
     IDEEngine.UpdateIDE(nil);
+
   inherited;
 end;
 
@@ -243,14 +244,14 @@ procedure TMainView.AdjustCodeSplitter;
 begin
   if not pnCode.Visible then
     Exit;
+
   if not splCode.Visible then
     pnCode.Width := pnCenter.ClientWidth
   else
   begin
     var LAvailableWidth := pnCenter.ClientWidth - splCode.Width;
     if LAvailableWidth >= 2 * splCode.MinSize then
-      pnCode.Width := EnsureRange(Integer(Round(LAvailableWidth * FCodeWidthRatio)),
-        splCode.MinSize, LAvailableWidth - splCode.MinSize);
+      pnCode.Width := EnsureRange(Integer(Round(LAvailableWidth * FCodeWidthRatio)), splCode.MinSize, LAvailableWidth - splCode.MinSize);
     splCode.Left := pnCode.Width;
   end;
 end;
@@ -272,6 +273,7 @@ procedure TMainView.AreaEnter(Sender: TObject);
 begin
   if not Assigned(IDEEngine.ActiveFile) then
     Exit;
+
   if Sender = pnCode then
     IDEEngine.ActiveFile.ViewMode := vmUnit
   else
@@ -319,8 +321,7 @@ begin
   if not Self.HasChanges then
     Exit(True);
 
-  case MessageDlg('Salvar as alterações do projeto antes de continuar?', mtConfirmation,
-    [mbYes, mbNo, mbCancel], 0) of
+  case MessageDlg('Salvar as alterações do projeto antes de continuar?', mtConfirmation, [mbYes, mbNo, mbCancel], 0) of
     mrYes: Result := Self.SaveProject;
     mrNo: Result := True;
   else
@@ -408,6 +409,7 @@ begin
   var LLanguage := IDEEngine.DlgSelectLanguage('projeto');
   if not Self.CanCloseProject then
     Exit;
+
   IDEEngine.NewProject;
   FHasNewFiles := False;
   IDEEngine.CreateMainUnits(LLanguage);
@@ -492,13 +494,13 @@ begin
 
   lbProject.Caption := IDEEngine.ProjectName;
   if LIsRunning and IDEScripter.Paused then
-    lbStatus.Caption := 'Pausado'
+    lbStatus.Caption := 'Paused'
   else if LIsRunning then
-    lbStatus.Caption := 'Em execução'
+    lbStatus.Caption := 'In execution'
   else if Self.HasChanges then
-    lbStatus.Caption := 'Alterações não salvas'
+    lbStatus.Caption := 'Unsaved changes'
   else
-    lbStatus.Caption := 'Em edição';
+    lbStatus.Caption := 'In edition';
 end;
 
 end.

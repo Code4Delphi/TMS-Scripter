@@ -90,7 +90,6 @@ object MainView: TMainView
     ParentShowHint = False
     ShowHint = True
     TabOrder = 1
-    ExplicitTop = 37
     object btnNewProject: TButton
       AlignWithMargins = True
       Left = 2
@@ -436,7 +435,6 @@ object MainView: TMainView
       Caption = 'Watch list'
       TabOrder = 5
       OnClick = VisibilityClick
-      ExplicitLeft = 540
     end
     object ckFileTabs: TCheckBox
       Left = 641
@@ -663,7 +661,7 @@ object MainView: TMainView
         Categories = <
           item
             Caption = 'Standard'
-            Color = 15395839
+            Color = 16771839
             Collapsed = False
             Items = <
               item
@@ -708,7 +706,7 @@ object MainView: TMainView
           end
           item
             Caption = 'Additional'
-            Color = 15466474
+            Color = 16053492
             Collapsed = False
             Items = <
               item
@@ -738,7 +736,7 @@ object MainView: TMainView
           end
           item
             Caption = 'Win32'
-            Color = 16771818
+            Color = 15395839
             Collapsed = False
             Items = <
               item
@@ -803,8 +801,6 @@ object MainView: TMainView
       BevelOuter = bvNone
       TabOrder = 2
       OnResize = pnCenterResize
-      ExplicitLeft = 225
-      ExplicitWidth = 835
       object splCode: TSplitter
         Left = 417
         Top = 0
@@ -978,7 +974,6 @@ object MainView: TMainView
         BevelOuter = bvNone
         TabOrder = 1
         OnEnter = AreaEnter
-        ExplicitWidth = 412
         object pnDesignerTitle: TPanel
           Left = 0
           Top = 0
@@ -997,7 +992,6 @@ object MainView: TMainView
           ParentBackground = False
           ParentFont = False
           TabOrder = 0
-          ExplicitWidth = 412
         end
         object IDEDesigner: TIDEFormDesignControl
           Left = 0
@@ -1007,7 +1001,6 @@ object MainView: TMainView
           Align = alClient
           Color = clAppWorkSpace
           ParentColor = False
-          ExplicitWidth = 412
         end
       end
     end
