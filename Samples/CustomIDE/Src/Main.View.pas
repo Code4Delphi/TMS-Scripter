@@ -39,7 +39,7 @@ uses
   ap_ComCtrls,
   ScrMemo,
   Vcl.CategoryButtons,
-  InspectorControls;
+  InspectorControls, Vcl.Menus;
 
 type
   TMainView = class(TForm)
@@ -112,6 +112,12 @@ type
     splObjectInspector: TSplitter;
     splPalette: TSplitter;
     SplitterWatchList: TSplitter;
+    MainMenu1: TMainMenu;
+    File1: TMenuItem;
+    Newproject1: TMenuItem;
+    Open1: TMenuItem;
+    abs1: TMenuItem;
+    UnregisterTabWin321: TMenuItem;
     procedure FormCreate(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
@@ -137,6 +143,7 @@ type
     procedure acBreakpointExecute(Sender: TObject);
     procedure acAddWatchExecute(Sender: TObject);
     procedure btnOpenTestProjectClick(Sender: TObject);
+    procedure UnregisterTabWin321Click(Sender: TObject);
   private
     FCodeWidthRatio: Double;
     FHasNewFiles: Boolean;
@@ -237,6 +244,11 @@ begin
   pnNavigation.Visible := pnSelector.Visible or pnFileTabs.Visible;
   splCode.Visible := pnCode.Visible and pnDesigner.Visible;
   Self.AdjustCodeSplitter;
+end;
+
+procedure TMainView.UnregisterTabWin321Click(Sender: TObject);
+begin
+  IDEEngine.UnregisterTab('Win32');
 end;
 
 procedure TMainView.VisibilityClick(Sender: TObject);

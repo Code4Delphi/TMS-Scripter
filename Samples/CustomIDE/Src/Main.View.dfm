@@ -13,6 +13,7 @@ object MainView: TMainView
   Font.Name = 'Segoe UI'
   Font.Style = []
   KeyPreview = True
+  Menu = MainMenu1
   Position = poScreenCenter
   WindowState = wsMaximized
   OnClose = FormClose
@@ -99,6 +100,7 @@ object MainView: TMainView
     ParentShowHint = False
     ShowHint = True
     TabOrder = 1
+    ExplicitTop = 37
     object btnNewProject: TButton
       AlignWithMargins = True
       Left = 2
@@ -140,6 +142,7 @@ object MainView: TMainView
       Font.Style = []
       ParentFont = False
       TabOrder = 1
+      ExplicitTop = 1
     end
     object btnSave: TButton
       AlignWithMargins = True
@@ -1144,6 +1147,26 @@ object MainView: TMainView
       Hint = 'Adicionar observa'#231#227'o (Ctrl+F5)'
       ShortCut = 16500
       OnExecute = acAddWatchExecute
+    end
+  end
+  object MainMenu1: TMainMenu
+    Left = 1008
+    Top = 32
+    object File1: TMenuItem
+      Caption = 'File'
+      object Newproject1: TMenuItem
+        Action = acNewProject
+      end
+      object Open1: TMenuItem
+        Action = acOpen
+      end
+    end
+    object abs1: TMenuItem
+      Caption = 'Tabs'
+      object UnregisterTabWin321: TMenuItem
+        Caption = 'Unregister Tab Win32'
+        OnClick = UnregisterTabWin321Click
+      end
     end
   end
 end
