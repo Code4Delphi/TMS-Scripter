@@ -1,4 +1,4 @@
-{$FORM TfrmBoasVindas, BoasVindas.sfm}
+{$FORM TfrmWelcome, BoasVindas.sfm}
 
 uses
   Classes,
@@ -8,7 +8,7 @@ uses
   Dialogs,
   StdCtrls;
 
-procedure btnOlaClick(Sender: TObject);
+procedure btnPlayClick(Sender: TObject);
 var
   LName: string;
 begin

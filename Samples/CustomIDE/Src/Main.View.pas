@@ -135,18 +135,18 @@ type
     procedure acAddWatchExecute(Sender: TObject);
     procedure btnOpenTestProjectClick(Sender: TObject);
   private
-    FProporcaoCodigo: Double;
-    FNovosArquivos: Boolean;
-    procedure AbrirDemonstracao;
-    procedure SelecionarFormulario;
-    procedure ExibirArea(APainel: TPanel; AControle: TControl; AExibir: Boolean);
-    procedure AtualizarAreas;
-    procedure AjustarDivisor;
-    function TemAlteracoes: Boolean;
-    function CaminhoUnit(AFile: TIDEProjectFile): string;
-    function ArquivoExistente(AFile: TIDEProjectFile): string;
-    function SalvarProjeto: Boolean;
-    function PodeFecharProjeto: Boolean;
+    FCodeWidthRatio: Double;
+    FHasNewFiles: Boolean;
+    procedure OpenTestProject;
+    procedure SelectFirstForm;
+    procedure SetAreaVisible(APanel: TPanel; AControl: TControl; AVisible: Boolean);
+    procedure UpdateAreaVisibility;
+    procedure AdjustCodeSplitter;
+    function HasChanges: Boolean;
+    function GetUnitFilePath(AFile: TIDEProjectFile): string;
+    function FindExistingFile(AFile: TIDEProjectFile): string;
+    function SaveProject: Boolean;
+    function CanCloseProject: Boolean;
   public
     procedure BeforeDestruction; override;
   end;
@@ -160,34 +160,34 @@ implementation
 
 procedure TMainView.FormCreate(Sender: TObject);
 begin
-  FProporcaoCodigo := 0.5;
+  FCodeWidthRatio := 0.5;
   IDEWatchList.Column[0].Caption := 'Expression';
   IDEWatchList.Column[1].Caption := 'Value';
-  Self.AtualizarAreas;
+  Self.UpdateAreaVisibility;
 end;
 
-procedure TMainView.AbrirDemonstracao;
+procedure TMainView.OpenTestProject;
 begin
-  var LPasta :=  '../../Scripts'; //TPath.Combine(ExtractFilePath(ParamStr(0)), 'Scripts');
+  var LFolder :=  '../../Scripts'; //TPath.Combine(ExtractFilePath(ParamStr(0)), 'Scripts');
   IDEEngine.NewProject;
   IDEEngine.CreateMainUnits(slPascal);
   IDEEngine.ProjectName := 'DemoBoasVindas';
   IDEEngine.ActiveFile := nil;
 
-  var LFormulario := IDEEngine.Files[1];
-  LFormulario.UnitName := 'BoasVindas';
-  LFormulario.LoadFormFromString(TFile.ReadAllText(TPath.Combine(LPasta, 'BoasVindas.sfm')));
-  LFormulario.Script.SourceCode.Text := TFile.ReadAllText(TPath.Combine(LPasta, 'BoasVindas.psc'));
+  var LFormFile := IDEEngine.Files[1];
+  LFormFile.UnitName := 'BoasVindas';
+  LFormFile.LoadFormFromString(TFile.ReadAllText(TPath.Combine(LFolder, 'BoasVindas.sfm')));
+  LFormFile.Script.SourceCode.Text := TFile.ReadAllText(TPath.Combine(LFolder, 'BoasVindas.psc'));
   IDEEngine.MainUnit.UnitName := 'Principal';
-  IDEEngine.MainUnit.Script.SourceCode.Text := TFile.ReadAllText(TPath.Combine(LPasta, 'Principal.psc'));
-  IDEEngine.ActiveFile := LFormulario;
+  IDEEngine.MainUnit.Script.SourceCode.Text := TFile.ReadAllText(TPath.Combine(LFolder, 'Principal.psc'));
+  IDEEngine.ActiveFile := LFormFile;
 end;
 
 procedure TMainView.FormCloseQuery(Sender: TObject; var CanClose: Boolean);
 begin
   if IDEScripter.Running then
     IDEEngine.DebugReset;
-  CanClose := not IDEScripter.Running and Self.PodeFecharProjeto;
+  CanClose := not IDEScripter.Running and Self.CanCloseProject;
 end;
 
 procedure TMainView.FormClose(Sender: TObject; var Action: TCloseAction);
@@ -206,40 +206,40 @@ end;
 
 procedure TMainView.btnOpenTestProjectClick(Sender: TObject);
 begin
-  Self.AbrirDemonstracao;
+  Self.OpenTestProject;
 end;
 
-procedure TMainView.ExibirArea(APainel: TPanel; AControle: TControl; AExibir: Boolean);
+procedure TMainView.SetAreaVisible(APanel: TPanel; AControl: TControl; AVisible: Boolean);
 begin
-  APainel.Visible := AExibir;
-  APainel.Enabled := AExibir;
-  AControle.Visible := AExibir;
-  AControle.Enabled := AExibir;
+  APanel.Visible := AVisible;
+  APanel.Enabled := AVisible;
+  AControl.Visible := AVisible;
+  AControl.Enabled := AVisible;
 end;
 
-procedure TMainView.AtualizarAreas;
+procedure TMainView.UpdateAreaVisibility;
 begin
-  var LTemFormulario := Assigned(IDEEngine.ActiveFile) and IDEEngine.ActiveFile.IsForm;
-  Self.ExibirArea(pnCode, IDECode, ckCode.Checked);
-  Self.ExibirArea(pnDesigner, IDEDesigner, ckDesigner.Checked and LTemFormulario);
-  Self.ExibirArea(pnObjectInspector, IDEObjectInspector, ckObjectInspector.Checked);
-  Self.ExibirArea(pnSelector, IDESelector, ckSelector.Checked);
-  Self.ExibirArea(pnPalette, IDEPalette, ckPalette.Checked);
-  Self.ExibirArea(pnWatchList, IDEWatchList, ckWatchList.Checked);
-  Self.ExibirArea(pnFileTabs, tabFiles, ckFileTabs.Checked);
+  var LHasForm := Assigned(IDEEngine.ActiveFile) and IDEEngine.ActiveFile.IsForm;
+  Self.SetAreaVisible(pnCode, IDECode, ckCode.Checked);
+  Self.SetAreaVisible(pnDesigner, IDEDesigner, ckDesigner.Checked and LHasForm);
+  Self.SetAreaVisible(pnObjectInspector, IDEObjectInspector, ckObjectInspector.Checked);
+  Self.SetAreaVisible(pnSelector, IDESelector, ckSelector.Checked);
+  Self.SetAreaVisible(pnPalette, IDEPalette, ckPalette.Checked);
+  Self.SetAreaVisible(pnWatchList, IDEWatchList, ckWatchList.Checked);
+  Self.SetAreaVisible(pnFileTabs, tabFiles, ckFileTabs.Checked);
   pnNavigation.Visible := pnSelector.Visible or pnFileTabs.Visible;
   splCode.Visible := pnCode.Visible and pnDesigner.Visible;
-  Self.AjustarDivisor;
+  Self.AdjustCodeSplitter;
 end;
 
 procedure TMainView.VisibilityClick(Sender: TObject);
 begin
-  Self.AtualizarAreas;
+  Self.UpdateAreaVisibility;
   if (Sender = ckWatchList) and ckWatchList.Checked then
     IDEWatchList.UpdateList;
 end;
 
-procedure TMainView.AjustarDivisor;
+procedure TMainView.AdjustCodeSplitter;
 begin
   if not pnCode.Visible then
     Exit;
@@ -247,25 +247,25 @@ begin
     pnCode.Width := pnCenter.ClientWidth
   else
   begin
-    var LLargura := pnCenter.ClientWidth - splCode.Width;
-    if LLargura >= 2 * splCode.MinSize then
-      pnCode.Width := EnsureRange(Integer(Round(LLargura * FProporcaoCodigo)),
-        splCode.MinSize, LLargura - splCode.MinSize);
+    var LAvailableWidth := pnCenter.ClientWidth - splCode.Width;
+    if LAvailableWidth >= 2 * splCode.MinSize then
+      pnCode.Width := EnsureRange(Integer(Round(LAvailableWidth * FCodeWidthRatio)),
+        splCode.MinSize, LAvailableWidth - splCode.MinSize);
     splCode.Left := pnCode.Width;
   end;
 end;
 
 procedure TMainView.pnCenterResize(Sender: TObject);
 begin
-  if FProporcaoCodigo > 0 then
-    Self.AjustarDivisor;
+  if FCodeWidthRatio > 0 then
+    Self.AdjustCodeSplitter;
 end;
 
 procedure TMainView.splCodeMoved(Sender: TObject);
 begin
-  var LLargura := pnCenter.ClientWidth - splCode.Width;
-  if LLargura > 0 then
-    FProporcaoCodigo := pnCode.Width / LLargura;
+  var LAvailableWidth := pnCenter.ClientWidth - splCode.Width;
+  if LAvailableWidth > 0 then
+    FCodeWidthRatio := pnCode.Width / LAvailableWidth;
 end;
 
 procedure TMainView.AreaEnter(Sender: TObject);
@@ -292,10 +292,10 @@ end;
 procedure TMainView.IDEEngineActiveFileChanged(Sender: TObject);
 begin
   if not (csDestroying in ComponentState) then
-    Self.AtualizarAreas;
+    Self.UpdateAreaVisibility;
 end;
 
-procedure TMainView.SelecionarFormulario;
+procedure TMainView.SelectFirstForm;
 begin
   for var I := 0 to Pred(IDEEngine.Files.Count) do
     if IDEEngine.Files[I].IsForm then
@@ -306,57 +306,57 @@ begin
   IDEEngine.ActiveFile := IDEEngine.MainUnit;
 end;
 
-function TMainView.TemAlteracoes: Boolean;
+function TMainView.HasChanges: Boolean;
 begin
   for var I := 0 to Pred(IDEEngine.Files.Count) do
     if IDEEngine.Files[I].Modified then
       Exit(True);
-  Result := FNovosArquivos;
+  Result := FHasNewFiles;
 end;
 
-function TMainView.PodeFecharProjeto: Boolean;
+function TMainView.CanCloseProject: Boolean;
 begin
-  if not Self.TemAlteracoes then
+  if not Self.HasChanges then
     Exit(True);
 
   case MessageDlg('Salvar as alterações do projeto antes de continuar?', mtConfirmation,
     [mbYes, mbNo, mbCancel], 0) of
-    mrYes: Result := Self.SalvarProjeto;
+    mrYes: Result := Self.SaveProject;
     mrNo: Result := True;
   else
     Result := False;
   end;
 end;
 
-function TMainView.CaminhoUnit(AFile: TIDEProjectFile): string;
+function TMainView.GetUnitFilePath(AFile: TIDEProjectFile): string;
 begin
-  var LPasta := IDEEngine.BasePath;
-  if LPasta.IsEmpty then
-    LPasta := ExtractFilePath(dlgSave.FileName);
+  var LFolder := IDEEngine.BasePath;
+  if LFolder.IsEmpty then
+    LFolder := ExtractFilePath(dlgSave.FileName);
 
-  var LExtensao := IDEEngine.FileExtPascalUnit;
+  var LFileExtension := IDEEngine.FileExtPascalUnit;
   if AFile.Script is TatBasicScript then
-    LExtensao := IDEEngine.FileExtBasicUnit
+    LFileExtension := IDEEngine.FileExtBasicUnit
   else if AFile.Script is TatJavaScriptScript then
-    LExtensao := IDEEngine.FileExtJavaScriptUnit;
-  Result := TPath.Combine(LPasta, AFile.UnitName + LExtensao);
+    LFileExtension := IDEEngine.FileExtJavaScriptUnit;
+  Result := TPath.Combine(LFolder, AFile.UnitName + LFileExtension);
 end;
 
-function TMainView.ArquivoExistente(AFile: TIDEProjectFile): string;
+function TMainView.FindExistingFile(AFile: TIDEProjectFile): string;
 begin
-  var LCaminho := Self.CaminhoUnit(AFile);
-  if FileExists(LCaminho) then
-    Exit(LCaminho);
+  var LFilePath := Self.GetUnitFilePath(AFile);
+  if FileExists(LFilePath) then
+    Exit(LFilePath);
   if AFile.IsForm then
   begin
-    LCaminho := ChangeFileExt(LCaminho, IDEEngine.FileExtForm);
-    if FileExists(LCaminho) then
-      Exit(LCaminho);
+    LFilePath := ChangeFileExt(LFilePath, IDEEngine.FileExtForm);
+    if FileExists(LFilePath) then
+      Exit(LFilePath);
   end;
   Result := '';
 end;
 
-function TMainView.SalvarProjeto: Boolean;
+function TMainView.SaveProject: Boolean;
 begin
   Result := False;
   if IDEScripter.Running then
@@ -371,10 +371,10 @@ begin
     // Verifica todos os nomes antes de gravar a primeira unidade do projeto.
     for var I := 0 to Pred(IDEEngine.Files.Count) do
     begin
-      var LExistente := Self.ArquivoExistente(IDEEngine.Files[I]);
-      if not LExistente.IsEmpty then
+      var LExistingFile := Self.FindExistingFile(IDEEngine.Files[I]);
+      if not LExistingFile.IsEmpty then
       begin
-        MessageDlg('O arquivo "' + LExistente + '" já existe. Escolha outra pasta para salvar o projeto.',
+        MessageDlg('O arquivo "' + LExistingFile + '" já existe. Escolha outra pasta para salvar o projeto.',
           mtWarning, [mbOK], 0);
         Exit;
       end;
@@ -383,7 +383,7 @@ begin
 
   Result := IDEEngine.DlgSaveAll;
   if Result then
-    FNovosArquivos := False;
+    FHasNewFiles := False;
 end;
 
 procedure TMainView.IDEEngineSaveDialog(Sender: TObject; IDEFileType: TIDEFileType;
@@ -398,47 +398,47 @@ begin
     Exit;
   end;
 
-  AFileName := Self.CaminhoUnit(AFile);
+  AFileName := Self.GetUnitFilePath(AFile);
   // Em projetos já salvos, o diálogo nativo resolve conflitos de nomes de novas unidades.
-  Handled := Self.ArquivoExistente(AFile).IsEmpty;
+  Handled := Self.FindExistingFile(AFile).IsEmpty;
 end;
 
 procedure TMainView.acNewProjectExecute(Sender: TObject);
 begin
-  var LLinguagem := IDEEngine.DlgSelectLanguage('projeto');
-  if not Self.PodeFecharProjeto then
+  var LLanguage := IDEEngine.DlgSelectLanguage('projeto');
+  if not Self.CanCloseProject then
     Exit;
   IDEEngine.NewProject;
-  FNovosArquivos := False;
-  IDEEngine.CreateMainUnits(LLinguagem);
-  Self.SelecionarFormulario;
+  FHasNewFiles := False;
+  IDEEngine.CreateMainUnits(LLanguage);
+  Self.SelectFirstForm;
 end;
 
 procedure TMainView.acOpenExecute(Sender: TObject);
 begin
-  if not dlgOpen.Execute or not Self.PodeFecharProjeto then
+  if not dlgOpen.Execute or not Self.CanCloseProject then
     Exit;
   if not IDEEngine.OpenProject(dlgOpen.FileName) then
     Exit;
-  FNovosArquivos := False;
-  Self.SelecionarFormulario;
+  FHasNewFiles := False;
+  Self.SelectFirstForm;
 end;
 
 procedure TMainView.acSaveExecute(Sender: TObject);
 begin
-  Self.SalvarProjeto;
+  Self.SaveProject;
 end;
 
 procedure TMainView.acNewUnitExecute(Sender: TObject);
 begin
   IDEEngine.NewUnit(IDEEngine.DlgSelectLanguage('unit'));
-  FNovosArquivos := True;
+  FHasNewFiles := True;
 end;
 
 procedure TMainView.acNewFormExecute(Sender: TObject);
 begin
   IDEEngine.NewFormUnit(IDEEngine.DlgSelectLanguage('formulário'));
-  FNovosArquivos := True;
+  FHasNewFiles := True;
 end;
 
 procedure TMainView.acRunExecute(Sender: TObject);
@@ -473,29 +473,29 @@ end;
 
 procedure TMainView.actionListUpdate(Action: TBasicAction; var Handled: Boolean);
 begin
-  var LExecutando := IDEScripter.Running;
-  var LTemArquivo := Assigned(IDEEngine.ActiveFile);
-  var LPodeExecutar := Assigned(IDEEngine.MainUnit) and (not LExecutando or IDEScripter.Paused);
+  var LIsRunning := IDEScripter.Running;
+  var LHasActiveFile := Assigned(IDEEngine.ActiveFile);
+  var LCanRun := Assigned(IDEEngine.MainUnit) and (not LIsRunning or IDEScripter.Paused);
 
-  acNewProject.Enabled := not LExecutando;
-  acOpen.Enabled := not LExecutando;
-  acSave.Enabled := LTemArquivo and not LExecutando;
-  acNewUnit.Enabled := not LExecutando;
-  acNewForm.Enabled := not LExecutando;
-  acRun.Enabled := LPodeExecutar;
-  acStepOver.Enabled := LPodeExecutar;
-  acTraceInto.Enabled := LPodeExecutar;
-  acStop.Enabled := LExecutando;
-  acBreakpoint.Enabled := LTemArquivo and ckCode.Checked;
-  acAddWatch.Enabled := LTemArquivo and ckWatchList.Checked;
+  acNewProject.Enabled := not LIsRunning;
+  acOpen.Enabled := not LIsRunning;
+  acSave.Enabled := LHasActiveFile and not LIsRunning;
+  acNewUnit.Enabled := not LIsRunning;
+  acNewForm.Enabled := not LIsRunning;
+  acRun.Enabled := LCanRun;
+  acStepOver.Enabled := LCanRun;
+  acTraceInto.Enabled := LCanRun;
+  acStop.Enabled := LIsRunning;
+  acBreakpoint.Enabled := LHasActiveFile and ckCode.Checked;
+  acAddWatch.Enabled := LHasActiveFile and ckWatchList.Checked;
   Handled := True;
 
   lbProject.Caption := IDEEngine.ProjectName;
-  if LExecutando and IDEScripter.Paused then
+  if LIsRunning and IDEScripter.Paused then
     lbStatus.Caption := 'Pausado'
-  else if LExecutando then
+  else if LIsRunning then
     lbStatus.Caption := 'Em execução'
-  else if Self.TemAlteracoes then
+  else if Self.HasChanges then
     lbStatus.Caption := 'Alterações não salvas'
   else
     lbStatus.Caption := 'Em edição';

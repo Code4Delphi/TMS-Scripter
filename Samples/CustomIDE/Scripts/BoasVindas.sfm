@@ -1,4 +1,4 @@
-object frmBoasVindas: TScriptForm
+object frmWelcome: TScriptForm
   Left = 12
   Top = 12
   Caption = 'Boas-vindas / Welcome'
@@ -15,7 +15,7 @@ object frmBoasVindas: TScriptForm
     'Visible=False'
     'Position=poScreenCenter')
   SaveEvents.Strings = (
-    'btnOla.OnClick=btnOlaClick')
+    'btnPlay.OnClick=btnPlayClick')
   PixelsPerInch = 96
   object lbName: TLabel
     Left = 20
@@ -32,7 +32,7 @@ object frmBoasVindas: TScriptForm
     TabOrder = 0
     Text = 'Cesar Cardoso'
   end
-  object btnOla: TButton
+  object btnPlay: TButton
     Left = 86
     Top = 90
     Width = 100

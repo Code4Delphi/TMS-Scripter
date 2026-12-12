@@ -7,8 +7,8 @@ uses
   BoasVindas;
 
 var
-  Janela: TfrmBoasVindas;
+  WelcomeForm: TfrmWelcome;
 begin
-  Janela := TfrmBoasVindas.Create(Application);
-  Janela.Show;
+  WelcomeForm := TfrmWelcome.Create(Application);
+  WelcomeForm.Show;
 end;
