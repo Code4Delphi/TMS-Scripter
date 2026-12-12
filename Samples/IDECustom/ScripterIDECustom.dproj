@@ -4,7 +4,7 @@
         <ProjectVersion>20.3</ProjectVersion>
         <FrameworkType>VCL</FrameworkType>
         <AppType>Application</AppType>
-        <MainSource>ScripterCustomIDE.dpr</MainSource>
+        <MainSource>ScripterIDECustom.dpr</MainSource>
         <ProjectName>ScripterCustomIDE</ProjectName>
         <Base>True</Base>
         <Config Condition="'$(Config)'==''">Base</Config>
@@ -13,7 +13,7 @@
         <DelphiLibraryPath>$(BDS)\lib\$(Platform)\release</DelphiLibraryPath>
         <DelphiDebugDCUPath>$(BDS)\lib\$(Platform)\debug</DelphiDebugDCUPath>
         <TMSScripterDir Condition="'$(TMSScripterDir)'==''">$(LOCALAPPDATA)\TMS Setup\Products\tms.biz.scripter</TMSScripterDir>
-        <ProjectName Condition="'$(ProjectName)'==''">ScripterCustomIDE</ProjectName>
+        <ProjectName Condition="'$(ProjectName)'==''">ScripterIDECustom</ProjectName>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Config)'=='Base' or '$(Base)'!=''">
         <Base>true</Base>
@@ -37,7 +37,7 @@
         <Manifest_File>$(BDS)\bin\default_app.manifest</Manifest_File>
         <VerInfo_Locale>1046</VerInfo_Locale>
         <AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
-        <SanitizedProjectName>ScripterCustomIDE</SanitizedProjectName>
+        <SanitizedProjectName>ScripterIDECustom</SanitizedProjectName>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Base_Win32)'!=''">
         <BT_BuildType>Debug</BT_BuildType>
@@ -64,7 +64,7 @@
         <BorlandProject>
             <Delphi.Personality>
                 <Source>
-                    <Source Name="MainSource">ScripterCustomIDE.dpr</Source>
+                    <Source Name="MainSource">ScripterIDECustom.dpr</Source>
                 </Source>
             </Delphi.Personality>
             <Platforms>

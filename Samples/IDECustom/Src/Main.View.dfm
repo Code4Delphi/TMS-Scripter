@@ -100,7 +100,6 @@ object MainView: TMainView
     ParentShowHint = False
     ShowHint = True
     TabOrder = 1
-    ExplicitTop = 37
     object btnNewProject: TButton
       AlignWithMargins = True
       Left = 2
@@ -141,7 +140,6 @@ object MainView: TMainView
       Font.Style = []
       ParentFont = False
       TabOrder = 1
-      ExplicitTop = 1
     end
     object btnSave: TButton
       AlignWithMargins = True
@@ -244,7 +242,6 @@ object MainView: TMainView
       Font.Style = []
       ParentFont = False
       TabOrder = 6
-      ExplicitTop = 1
     end
     object btnTraceInto: TButton
       AlignWithMargins = True
@@ -500,7 +497,6 @@ object MainView: TMainView
     Align = alClient
     BevelOuter = bvNone
     TabOrder = 2
-    ExplicitHeight = 494
     object splObjectInspector: TSplitter
       Left = 225
       Top = 34
@@ -584,7 +580,6 @@ object MainView: TMainView
       Align = alLeft
       BevelOuter = bvNone
       TabOrder = 1
-      ExplicitHeight = 460
       object pnObjectInspectorTitle: TPanel
         Left = 0
         Top = 0
@@ -616,7 +611,6 @@ object MainView: TMainView
           'Eventos')
         TabIndex = 0
         OnChange = tabObjectInspectorChange
-        ExplicitHeight = 434
         object IDEObjectInspector: TIDEInspector
           Left = 4
           Top = 28
@@ -627,7 +621,6 @@ object MainView: TMainView
           Color = clBtnFace
           TabOrder = 0
           OnUpdate = IDEObjectInspectorUpdate
-          ExplicitHeight = 402
         end
       end
     end
@@ -639,7 +632,6 @@ object MainView: TMainView
       Align = alRight
       BevelOuter = bvNone
       TabOrder = 3
-      ExplicitHeight = 460
       object pnPaletteTitle: TPanel
         Left = 0
         Top = 0
@@ -724,7 +716,7 @@ object MainView: TMainView
         Categories = <
           item
             Caption = 'Standard'
-            Color = 16053492
+            Color = 16771839
             Collapsed = False
             Items = <
               item
@@ -769,7 +761,7 @@ object MainView: TMainView
           end
           item
             Caption = 'Additional'
-            Color = 15395839
+            Color = 16771818
             Collapsed = False
             Items = <
               item
@@ -799,7 +791,7 @@ object MainView: TMainView
           end
           item
             Caption = 'Win32'
-            Color = 16771839
+            Color = 15400959
             Collapsed = False
             Items = <
               item
@@ -826,7 +818,7 @@ object MainView: TMainView
           end
           item
             Caption = 'Dialogs'
-            Color = 16771818
+            Color = 16777194
             Collapsed = False
             Items = <
               item
@@ -853,8 +845,6 @@ object MainView: TMainView
         TabOrder = 1
         CategoryColor = clNone
         CategoryColorTo = clNone
-        ExplicitTop = 210
-        ExplicitHeight = 434
       end
     end
     object pnCenter: TPanel
@@ -866,7 +856,6 @@ object MainView: TMainView
       BevelOuter = bvNone
       TabOrder = 2
       OnResize = pnCenterResize
-      ExplicitHeight = 460
       object splCode: TSplitter
         Left = 417
         Top = 0
@@ -891,7 +880,6 @@ object MainView: TMainView
         BevelOuter = bvNone
         TabOrder = 0
         OnEnter = AreaEnter
-        ExplicitHeight = 460
         object pnCodeTitle: TPanel
           Left = 0
           Top = 0
@@ -1031,7 +1019,6 @@ object MainView: TMainView
           UseStyler = True
           Version = '3.9.3.0'
           WordWrap = wwNone
-          ExplicitHeight = 434
         end
       end
       object pnDesigner: TPanel
@@ -1043,7 +1030,6 @@ object MainView: TMainView
         BevelOuter = bvNone
         TabOrder = 1
         OnEnter = AreaEnter
-        ExplicitHeight = 460
         object pnDesignerTitle: TPanel
           Left = 0
           Top = 0
@@ -1071,7 +1057,6 @@ object MainView: TMainView
           Align = alClient
           Color = clAppWorkSpace
           ParentColor = False
-          ExplicitHeight = 434
         end
       end
     end
