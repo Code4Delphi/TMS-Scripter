@@ -17,6 +17,7 @@ Automatize tarefas e **personalize regras de negócio** sem recompilar o projeto
 - [BusinessRules](Samples/BusinessRules/): regras de desconto com parâmetros, retorno, arquivos externos e depuração na IDE, sem recompilar o aplicativo
 - [CustomReports](Samples/CustomReports/): relatório de vendas em texto com título e comissão personalizados por script, sem recompilar o aplicativo
 - [ScriptFiles](Samples/ScriptFiles/): dois arquivos `.psc` com políticas de desconto, edição com `TIDEMemo` e botões para carregar e salvar cada script
+- [CustomIDE](Samples/CustomIDE/): IDE da Code4Delphi com editor e designer lado a lado, sete áreas configuráveis, gerenciamento de projetos e depuração de uma demonstração em Pascal Script
 - [Globals](Samples/Globals/): constantes Delphi com `AddConstant` e variáveis globais com `DefineProp`, leitura e escrita pelo script em uma tela simples
 - [RegularRoutines](Samples/RegularRoutines/): chamada de funções e procedimentos regulares do Delphi pelo script, com `DefineMethod`, parâmetros e retorno
 - [MyLib](Samples/MyLib/): biblioteca própria `TMyLibrary`, disponibilizada ao script por uma única chamada de `AddLibrary`

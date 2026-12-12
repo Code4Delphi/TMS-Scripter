@@ -1,0 +1,44 @@
+object frmBoasVindas: TScriptForm
+  Left = 12
+  Top = 12
+  Caption = 'Boas-vindas'
+  ClientHeight = 150
+  ClientWidth = 272
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  KeyPreview = True
+  SaveProps.Strings = (
+    'Visible=False'
+    'Position=poScreenCenter')
+  SaveEvents.Strings = (
+    'btnOla.OnClick=btnOlaClick')
+  PixelsPerInch = 96
+  object lbNome: TLabel
+    Left = 20
+    Top = 18
+    Width = 58
+    Height = 17
+    Caption = 'Seu nome'
+  end
+  object edtNome: TEdit
+    Left = 20
+    Top = 42
+    Width = 232
+    Height = 25
+    TabOrder = 0
+    Text = 'Ana'
+  end
+  object btnOla: TButton
+    Left = 86
+    Top = 90
+    Width = 100
+    Height = 32
+    Caption = 'Saudar'
+    Default = True
+    TabOrder = 1
+  end
+end
