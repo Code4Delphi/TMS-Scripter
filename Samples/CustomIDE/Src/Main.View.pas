@@ -34,7 +34,7 @@ uses
   ap_Menus,
   ap_Mask,
   ap_ImgList,
-  ap_ComCtrls;
+  ap_ComCtrls, ScrMemo, Vcl.CategoryButtons, InspectorControls;
 
 type
   TMainView = class(TForm)
