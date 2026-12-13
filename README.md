@@ -9,12 +9,12 @@ Imagine **mudar o comportamento** da sua aplicação **sem precisar recompilar**
 Automatize tarefas e **personalize regras de negócio** sem recompilar o projeto.
 
 ## Vídeos de demonstração
-- [TMS Scripter #01: Execute Scripts Dentro do seu Sistema Delphi e Reprograme sem Recompilar](https://www.youtube.com/watch?v=uRqc9_hjzn4&list=PLJMTALPbC9oA)
-- [TMS Scripter #02: Parâmetros, Retornos e Acesso a Componentes e Funções Delphi](https://www.youtube.com/watch?v=X0P-4joUEx4&list=PLJMTALPbC9oA)
-- [TMS Scripter #03: Persistência de Scripts, Compartilhamento de Constantes, Variáveis e Métodos](https://www.youtube.com/watch?v=pBrxI0pjPnc&list=PLJMTALPbC9oA)
-- [TMS Scripter #04: Pascal, JavaScript e Basic no Mesmo Aplicativo Delphi](https://www.youtube.com/watch?v=kN0ko1ovb94&list=PLJMTALPbC9oA)
+- [TMS Scripter #01 - Execute Scripts Dentro do seu Sistema Delphi e Reprograme sem Recompilar](https://www.youtube.com/watch?v=uRqc9_hjzn4&list=PLJMTALPbC9oA)
+- [TMS Scripter #02 - Parâmetros, Retornos e Acesso a Componentes e Funções Delphi](https://www.youtube.com/watch?v=X0P-4joUEx4&list=PLJMTALPbC9oA)
+- [TMS Scripter #03 - Persistência de Scripts, Compartilhamento de Constantes, Variáveis e Métodos](https://www.youtube.com/watch?v=pBrxI0pjPnc&list=PLJMTALPbC9oA)
+- [TMS Scripter #04 - Pascal, JavaScript e Basic no Mesmo Aplicativo Delphi](https://www.youtube.com/watch?v=kN0ko1ovb94&list=PLJMTALPbC9oA)
 - [TMS Scripter #05 - DataSet e Registro de Bibliotecas Prontas e Personalizadas](https://www.youtube.com/watch?v=u7nRuHRdgQ8&list=PLJMTALPbC9oA)
-- [TMS Scripter #06: Crie sua IDE para Delphi, JavaScript e Basic com Editor, Designer e Depurador](https://www.youtube.com/watch?v=tI_9IsoOGyo&list=PLJMTALPbC9oA)
+- [TMS Scripter #06 - Crie sua IDE para Delphi, JavaScript e Basic com Editor, Designer e Depurador](https://www.youtube.com/watch?v=tI_9IsoOGyo&list=PLJMTALPbC9oA)
 
 ## Exemplos
 
