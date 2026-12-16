@@ -77,7 +77,7 @@ end;
 
 function TMainView.ScriptFileName: string;
 begin
-  Result := TPath.Combine(ExtractFilePath(ParamStr(0)), 'Scripts\Relatorio.psc');
+  Result := '..\..\Scripts\Relatorio.psc';
 end;
 
 procedure TMainView.PrepararVendas;

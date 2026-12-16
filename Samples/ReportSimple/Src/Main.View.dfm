@@ -24,6 +24,9 @@ object MainView: TMainView
     Align = alTop
     BevelOuter = bvNone
     TabOrder = 0
+    DesignSize = (
+      1100
+      88)
     object lbInstrucao: TLabel
       Left = 12
       Top = 55
@@ -31,7 +34,9 @@ object MainView: TMainView
       Height = 25
       Anchors = [akLeft, akTop, akRight]
       AutoSize = False
-      Caption = 'O Delphi prepara as vendas. O script define o t'#237'tulo e calcula a comiss'#227'o.'
+      Caption = 
+        'O Delphi prepara as vendas. O script define o t'#237'tulo e calcula a' +
+        ' comiss'#227'o.'
     end
     object btnGerarRelatorio: TButton
       Left = 12
@@ -63,6 +68,13 @@ object MainView: TMainView
     Padding.Right = 12
     Padding.Bottom = 8
     TabOrder = 1
+    object splitterRelatorio: TSplitter
+      Left = 502
+      Top = 0
+      Width = 8
+      Height = 400
+      MinSize = 280
+    end
     object gBoxScript: TGroupBox
       Left = 12
       Top = 0
@@ -93,13 +105,6 @@ object MainView: TMainView
         WordWrap = False
         OnChange = memoScriptChange
       end
-    end
-    object splitterRelatorio: TSplitter
-      Left = 502
-      Top = 0
-      Width = 8
-      Height = 400
-      MinSize = 280
     end
     object gBoxRelatorio: TGroupBox
       Left = 510
@@ -157,9 +162,14 @@ object MainView: TMainView
   object Scripter: TatScripter
     DefaultLanguage = slPascal
     SaveCompiledCode = False
-    ShortBooleanEval = True
     OnCompileError = ScripterError
     OnRuntimeError = ScripterError
+    ShortBooleanEval = True
+    LibOptions.SearchPath.Strings = (
+      '$(CURDIR)'
+      '$(APPDIR)')
+    LibOptions.UseScriptFiles = False
+    CallExecHookEvent = False
     Left = 392
     Top = 12
   end
