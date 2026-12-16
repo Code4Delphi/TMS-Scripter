@@ -120,6 +120,7 @@ object MainView: TMainView
       Font.Style = []
       ParentFont = False
       TabOrder = 0
+      ExplicitTop = 1
     end
     object btnOpen: TButton
       AlignWithMargins = True
@@ -621,6 +622,8 @@ object MainView: TMainView
           Color = clBtnFace
           TabOrder = 0
           OnUpdate = IDEObjectInspectorUpdate
+          ExplicitLeft = 8
+          ExplicitTop = 29
         end
       end
     end

@@ -4,7 +4,7 @@ interface
 
 uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.ExtCtrls, Vcl.StdCtrls, IDEDialog, atScript, atScripter, IDEMain;
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.ExtCtrls, Vcl.StdCtrls, IDEDialog, atScript, atScripter, IDEMain, frxClass;
 
 type
   TMainView = class(TForm)
@@ -13,6 +13,7 @@ type
     IDEScripter1: TIDEScripter;
     IDEEngine1: TIDEEngine;
     IDEDialog1: TIDEDialog;
+    frxReport1: TfrxReport;
     procedure edtShowIDEClick(Sender: TObject);
   private
     { Private declarations }
@@ -29,10 +30,6 @@ implementation
 
 procedure TMainView.edtShowIDEClick(Sender: TObject);
 begin
-//  IDEScripter1.AddComponent(Edit1);
-//  IDEScripter1.AddComponent(Edit2);
-//  IDEScripter1.AddComponent(Edit3);
-
   IDEDialog1.Execute;
 end;
 
