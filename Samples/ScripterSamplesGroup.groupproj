@@ -18,9 +18,6 @@
         <Projects Include="BusinessRules\ScripterDiscountRules.dproj">
             <Dependencies/>
         </Projects>
-        <Projects Include="CustomReports\ScripterCustomReports.dproj">
-            <Dependencies/>
-        </Projects>
         <Projects Include="ScriptFiles\ScripterScriptFiles.dproj">
             <Dependencies/>
         </Projects>
@@ -49,6 +46,9 @@
             <Dependencies/>
         </Projects>
         <Projects Include="IDECustom\ScripterIDECustom.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="ReportSimple\ScripterReportSimple.dproj">
             <Dependencies/>
         </Projects>
     </ItemGroup>
@@ -103,15 +103,6 @@
     </Target>
     <Target Name="ScripterDiscountRules:Make">
         <MSBuild Projects="BusinessRules\ScripterDiscountRules.dproj" Targets="Make"/>
-    </Target>
-    <Target Name="ScripterCustomReports">
-        <MSBuild Projects="CustomReports\ScripterCustomReports.dproj"/>
-    </Target>
-    <Target Name="ScripterCustomReports:Clean">
-        <MSBuild Projects="CustomReports\ScripterCustomReports.dproj" Targets="Clean"/>
-    </Target>
-    <Target Name="ScripterCustomReports:Make">
-        <MSBuild Projects="CustomReports\ScripterCustomReports.dproj" Targets="Make"/>
     </Target>
     <Target Name="ScripterScriptFiles">
         <MSBuild Projects="ScriptFiles\ScripterScriptFiles.dproj"/>
@@ -203,14 +194,23 @@
     <Target Name="ScripterIDECustom:Make">
         <MSBuild Projects="IDECustom\ScripterIDECustom.dproj" Targets="Make"/>
     </Target>
+    <Target Name="ScripterReportSimple">
+        <MSBuild Projects="ReportSimple\ScripterReportSimple.dproj"/>
+    </Target>
+    <Target Name="ScripterReportSimple:Clean">
+        <MSBuild Projects="ReportSimple\ScripterReportSimple.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="ScripterReportSimple:Make">
+        <MSBuild Projects="ReportSimple\ScripterReportSimple.dproj" Targets="Make"/>
+    </Target>
     <Target Name="Build">
-        <CallTarget Targets="ScripterSimple;ScripterShippingCalculator;ScripterFunctions;ScripterObjectParameters;ScripterDiscountRules;ScripterCustomReports;ScripterScriptFiles;ScripterGlobals;ScripterRegularRoutines;ScripterLanguages;ScripterJavaScript;ScripterDatasetSimple;ScripterDatasetAdvanced;ScripterMyLib;ScripterIDE;ScripterIDECustom"/>
+        <CallTarget Targets="ScripterSimple;ScripterShippingCalculator;ScripterFunctions;ScripterObjectParameters;ScripterDiscountRules;ScripterScriptFiles;ScripterGlobals;ScripterRegularRoutines;ScripterLanguages;ScripterJavaScript;ScripterDatasetSimple;ScripterDatasetAdvanced;ScripterMyLib;ScripterIDE;ScripterIDECustom;ScripterReportSimple"/>
     </Target>
     <Target Name="Clean">
-        <CallTarget Targets="ScripterSimple:Clean;ScripterShippingCalculator:Clean;ScripterFunctions:Clean;ScripterObjectParameters:Clean;ScripterDiscountRules:Clean;ScripterCustomReports:Clean;ScripterScriptFiles:Clean;ScripterGlobals:Clean;ScripterRegularRoutines:Clean;ScripterLanguages:Clean;ScripterJavaScript:Clean;ScripterDatasetSimple:Clean;ScripterDatasetAdvanced:Clean;ScripterMyLib:Clean;ScripterIDE:Clean;ScripterIDECustom:Clean"/>
+        <CallTarget Targets="ScripterSimple:Clean;ScripterShippingCalculator:Clean;ScripterFunctions:Clean;ScripterObjectParameters:Clean;ScripterDiscountRules:Clean;ScripterScriptFiles:Clean;ScripterGlobals:Clean;ScripterRegularRoutines:Clean;ScripterLanguages:Clean;ScripterJavaScript:Clean;ScripterDatasetSimple:Clean;ScripterDatasetAdvanced:Clean;ScripterMyLib:Clean;ScripterIDE:Clean;ScripterIDECustom:Clean;ScripterReportSimple:Clean"/>
     </Target>
     <Target Name="Make">
-        <CallTarget Targets="ScripterSimple:Make;ScripterShippingCalculator:Make;ScripterFunctions:Make;ScripterObjectParameters:Make;ScripterDiscountRules:Make;ScripterCustomReports:Make;ScripterScriptFiles:Make;ScripterGlobals:Make;ScripterRegularRoutines:Make;ScripterLanguages:Make;ScripterJavaScript:Make;ScripterDatasetSimple:Make;ScripterDatasetAdvanced:Make;ScripterMyLib:Make;ScripterIDE:Make;ScripterIDECustom:Make"/>
+        <CallTarget Targets="ScripterSimple:Make;ScripterShippingCalculator:Make;ScripterFunctions:Make;ScripterObjectParameters:Make;ScripterDiscountRules:Make;ScripterScriptFiles:Make;ScripterGlobals:Make;ScripterRegularRoutines:Make;ScripterLanguages:Make;ScripterJavaScript:Make;ScripterDatasetSimple:Make;ScripterDatasetAdvanced:Make;ScripterMyLib:Make;ScripterIDE:Make;ScripterIDECustom:Make;ScripterReportSimple:Make"/>
     </Target>
     <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
 </Project>

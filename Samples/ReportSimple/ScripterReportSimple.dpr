@@ -1,4 +1,4 @@
-﻿program ScripterCustomReports;
+﻿program ScripterReportSimple;
 
 uses
   Vcl.Forms,

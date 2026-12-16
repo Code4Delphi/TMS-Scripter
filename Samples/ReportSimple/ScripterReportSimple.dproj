@@ -4,7 +4,7 @@
         <ProjectVersion>20.3</ProjectVersion>
         <FrameworkType>VCL</FrameworkType>
         <AppType>Application</AppType>
-        <MainSource>ScripterCustomReports.dpr</MainSource>
+        <MainSource>ScripterReportSimple.dpr</MainSource>
         <ProjectName>ScripterCustomReports</ProjectName>
         <Base>True</Base>
         <Config Condition="'$(Config)'==''">Base</Config>
@@ -14,7 +14,7 @@
         <DelphiLibraryPath>$(BDS)\lib\$(Platform)\release</DelphiLibraryPath>
         <DelphiDebugDCUPath>$(BDS)\lib\$(Platform)\debug</DelphiDebugDCUPath>
         <TMSScripterDir Condition="'$(TMSScripterDir)'==''">$(LOCALAPPDATA)\TMS Setup\Products\tms.biz.scripter</TMSScripterDir>
-        <ProjectName Condition="'$(ProjectName)'==''">ScripterCustomReports</ProjectName>
+        <ProjectName Condition="'$(ProjectName)'==''">ScripterReportSimple</ProjectName>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Config)'=='Base' or '$(Base)'!=''">
         <Base>true</Base>
@@ -34,12 +34,11 @@
         <DCC_ExeOutput>Bin\$(Platform)</DCC_ExeOutput>
         <DCC_Namespace>System;Xml;Data;Vcl;Vcl.Imaging;Winapi;System.Win;$(DCC_Namespace)</DCC_Namespace>
         <DCC_UnitSearchPath>$(TMSScripterDir)\source\core;$(TMSScripterDir)\source\ide;$(TMSScripterDir)\source\memo;$(TMSScripterDir)\source\vcl;$(TMSScripterDir)\source\imports\rtl;$(TMSScripterDir)\source\imports\vcl;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
-        <DCC_UsePackage>;$(DCC_UsePackage)</DCC_UsePackage>
         <Icon_MainIcon>$(BDS)\bin\delphi_PROJECTICON.ico</Icon_MainIcon>
         <Manifest_File>$(BDS)\bin\default_app.manifest</Manifest_File>
         <VerInfo_Locale>1046</VerInfo_Locale>
         <AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
-        <SanitizedProjectName>ScripterCustomReports</SanitizedProjectName>
+        <SanitizedProjectName>ScripterReportSimple</SanitizedProjectName>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Base_Win32)'!=''">
         <BT_BuildType>Debug</BT_BuildType>
@@ -66,13 +65,14 @@
         <BorlandProject>
             <Delphi.Personality>
                 <Source>
-                    <Source Name="MainSource">ScripterCustomReports.dpr</Source>
+                    <Source Name="MainSource">ScripterReportSimple.dpr</Source>
                 </Source>
             </Delphi.Personality>
             <Platforms>
                 <Platform value="Win32">True</Platform>
                 <Platform value="Win64">True</Platform>
             </Platforms>
+            <Deployment Version="5"/>
         </BorlandProject>
         <ProjectFileVersion>12</ProjectFileVersion>
     </ProjectExtensions>
@@ -83,4 +83,5 @@
     </Target>
     <Import Project="$(BDS)\Bin\CodeGear.Delphi.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Delphi.Targets')"/>
     <Import Project="$(APPDATA)\Embarcadero\$(BDSAPPDATABASEDIR)\$(PRODUCTVERSION)\UserTools.proj" Condition="Exists('$(APPDATA)\Embarcadero\$(BDSAPPDATABASEDIR)\$(PRODUCTVERSION)\UserTools.proj')"/>
+    <Import Project="$(MSBuildProjectName).deployproj" Condition="Exists('$(MSBuildProjectName).deployproj')"/>
 </Project>
