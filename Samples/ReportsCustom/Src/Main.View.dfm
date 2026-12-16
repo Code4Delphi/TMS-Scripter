@@ -2,7 +2,7 @@ object MainView: TMainView
   Left = 0
   Top = 0
   Caption = 'TMS Scripter - Custom Reports'
-  ClientHeight = 612
+  ClientHeight = 721
   ClientWidth = 1100
   Color = clBtnFace
   Constraints.MinHeight = 420
@@ -22,17 +22,17 @@ object MainView: TMainView
     Left = 0
     Top = 0
     Width = 1100
-    Height = 58
+    Height = 50
     Align = alTop
     BevelOuter = bvNone
     TabOrder = 0
     DesignSize = (
       1100
-      58)
+      50)
     object lbFile: TLabel
       Left = 386
       Top = 18
-      Width = 440
+      Width = 294
       Height = 22
       Anchors = [akLeft, akTop, akRight]
       AutoSize = False
@@ -77,7 +77,7 @@ object MainView: TMainView
       OnClick = btnSaveClick
     end
     object btnRun: TButton
-      Left = 838
+      Left = 692
       Top = 12
       Width = 104
       Height = 34
@@ -88,7 +88,7 @@ object MainView: TMainView
       OnClick = btnRunClick
     end
     object btnExport: TButton
-      Left = 950
+      Left = 804
       Top = 12
       Width = 138
       Height = 34
@@ -98,30 +98,44 @@ object MainView: TMainView
       TabOrder = 5
       OnClick = btnExportClick
     end
+    object btnOpenInExcel: TButton
+      Left = 950
+      Top = 12
+      Width = 138
+      Height = 34
+      Anchors = [akTop, akRight]
+      Caption = 'Open in Excel'
+      Enabled = False
+      TabOrder = 6
+      OnClick = btnOpenInExcelClick
+    end
   end
   object pnContent: TPanel
     Left = 0
-    Top = 58
+    Top = 50
     Width = 1100
-    Height = 508
+    Height = 648
     Align = alClient
     BevelOuter = bvNone
     Padding.Left = 12
     Padding.Right = 12
     TabOrder = 1
+    ExplicitTop = 58
+    ExplicitHeight = 508
     object splitterPreview: TSplitter
       Left = 532
       Top = 0
       Width = 10
-      Height = 508
+      Height = 648
       AutoSnap = False
       MinSize = 260
+      ExplicitHeight = 508
     end
     object gBoxScript: TGroupBox
       Left = 12
       Top = 0
       Width = 520
-      Height = 508
+      Height = 648
       Align = alLeft
       Caption = ' Pascal Script '
       Padding.Left = 6
@@ -129,11 +143,12 @@ object MainView: TMainView
       Padding.Right = 6
       Padding.Bottom = 6
       TabOrder = 0
+      ExplicitHeight = 508
       object mmScript: TScrMemo
         Left = 8
         Top = 25
         Width = 504
-        Height = 475
+        Height = 615
         Cursor = crIBeam
         ActiveLineSettings.ShowActiveLine = False
         ActiveLineSettings.ShowActiveLineIndicator = False
@@ -214,7 +229,7 @@ object MainView: TMainView
           '')
         MarkerList.UseDefaultMarkerImageIndex = False
         MarkerList.DefaultMarkerImageIndex = -1
-        MarkerList.ImageTransparentColor = -1
+        MarkerList.ImageTransparentColor = 33554432
         OleDropTarget = []
         PrintOptions.MarginLeft = 0
         PrintOptions.MarginRight = 0
@@ -247,13 +262,14 @@ object MainView: TMainView
         Version = '3.9.3.0'
         WordWrap = wwNone
         OnChange = mmScriptChange
+        ExplicitHeight = 475
       end
     end
     object gBoxPreview: TGroupBox
       Left = 542
       Top = 0
       Width = 546
-      Height = 508
+      Height = 648
       Align = alClient
       Caption = ' CSV Preview '
       Padding.Left = 6
@@ -261,11 +277,12 @@ object MainView: TMainView
       Padding.Right = 6
       Padding.Bottom = 6
       TabOrder = 1
+      ExplicitHeight = 508
       object memoPreview: TMemo
         Left = 8
         Top = 25
         Width = 530
-        Height = 475
+        Height = 615
         Align = alClient
         BorderStyle = bsNone
         Font.Charset = DEFAULT_CHARSET
@@ -278,14 +295,15 @@ object MainView: TMainView
         ScrollBars = ssBoth
         TabOrder = 0
         WordWrap = False
+        ExplicitHeight = 475
       end
     end
   end
   object pnStatus: TPanel
     Left = 0
-    Top = 566
+    Top = 698
     Width = 1100
-    Height = 46
+    Height = 23
     Align = alBottom
     BevelOuter = bvNone
     Padding.Left = 12
@@ -295,12 +313,13 @@ object MainView: TMainView
       Left = 12
       Top = 0
       Width = 1076
-      Height = 46
+      Height = 23
       Align = alClient
       AutoSize = False
       ShowAccelChar = False
       Layout = tlCenter
       WordWrap = True
+      ExplicitHeight = 46
     end
   end
   object Scripter: TatScripter

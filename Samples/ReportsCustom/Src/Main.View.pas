@@ -3,6 +3,8 @@ unit Main.View;
 interface
 
 uses
+  Winapi.Windows,
+  Winapi.ShellAPI,
   System.SysUtils,
   System.Classes,
   System.IOUtils,
@@ -19,6 +21,7 @@ uses
   FireDAC.Stan.Param,
   FireDAC.Stan.Error,
   FireDAC.Stan.Def,
+  FireDAC.Stan.ExprFuncs,
   FireDAC.Stan.Pool,
   FireDAC.DatS,
   FireDAC.Phys.Intf,
@@ -37,7 +40,7 @@ uses
   atScripter,
   ScrMemo,
   ScrMps,
-  Report.Script, FireDAC.Stan.ExprFuncs;
+  Report.Script;
 
 type
   TMainView = class(TForm)
@@ -48,6 +51,7 @@ type
     btnSaveAs: TButton;
     btnRun: TButton;
     btnExport: TButton;
+    btnOpenInExcel: TButton;
     lbFile: TLabel;
     pnContent: TPanel;
     gBoxScript: TGroupBox;
@@ -73,6 +77,7 @@ type
     procedure btnSaveClick(Sender: TObject);
     procedure btnRunClick(Sender: TObject);
     procedure btnExportClick(Sender: TObject);
+    procedure btnOpenInExcelClick(Sender: TObject);
     procedure mmScriptChange(Sender: TObject);
     procedure ScripterError(Sender: TObject; var Msg: string; Row, Col: Integer;
       var ShowException: Boolean);
@@ -83,6 +88,7 @@ type
     procedure LoadScript(const AFileName: string);
     function SaveChanges(ASaveAs: Boolean): Boolean;
     function CanDiscard: Boolean;
+    function CSVFileName: string;
     procedure ResetPreview(const AMessage: string);
   end;
 
@@ -120,6 +126,7 @@ begin
   FCSV := '';
   memoPreview.Clear;
   btnExport.Enabled := False;
+  btnOpenInExcel.Enabled := False;
   lbStatus.Caption := AMessage;
 end;
 
@@ -206,22 +213,44 @@ begin
     FCSV := FRunner.Run(mmScript.Lines);
     memoPreview.Text := FCSV;
     btnExport.Enabled := True;
-    lbStatus.Caption := 'Preview ready. Click Export CSV to save the file.';
+    btnOpenInExcel.Enabled := True;
+    lbStatus.Caption := 'Preview ready. Export the CSV or open it in Excel.';
   except
     on E: Exception do
       Self.ResetPreview('Error: ' + E.Message);
   end;
 end;
 
+function TMainView.CSVFileName: string;
+begin
+  if FFileName.IsEmpty then
+    Exit('Orders.csv');
+  Result := ChangeFileExt(ExtractFileName(FFileName), '.csv');
+end;
+
 procedure TMainView.btnExportClick(Sender: TObject);
 begin
-  SaveCSV.FileName := ChangeFileExt(ExtractFileName(FFileName), '.csv');
-  if FFileName.IsEmpty then
-    SaveCSV.FileName := 'Orders.csv';
+  SaveCSV.FileName := Self.CSVFileName;
   if SaveCSV.Execute then
   begin
     TFile.WriteAllText(SaveCSV.FileName, FCSV, TEncoding.UTF8);
     lbStatus.Caption := 'Exported ' + SaveCSV.FileName;
+  end;
+end;
+
+procedure TMainView.btnOpenInExcelClick(Sender: TObject);
+begin
+  try
+    var LSuffix := '_' + ChangeFileExt(TPath.GetRandomFileName, '.csv');
+    var LFileName := TPath.Combine(TPath.GetTempPath, ChangeFileExt(Self.CSVFileName, LSuffix));
+    TFile.WriteAllText(LFileName, FCSV, TEncoding.UTF8);
+    if ShellExecute(Handle, 'open', 'excel.exe', PChar('"' + LFileName + '"'), nil, SW_SHOWNORMAL) <= 32 then
+      lbStatus.Caption := 'Could not start Excel. CSV saved to ' + LFileName
+    else
+      lbStatus.Caption := 'Opening in Excel: ' + LFileName;
+  except
+    on E: Exception do
+      lbStatus.Caption := 'Could not save the temporary CSV: ' + E.Message;
   end;
 end;
 

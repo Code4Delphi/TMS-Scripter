@@ -6,7 +6,7 @@ Create reports at runtime in a Delphi VCL application. FireDAC reads 300 sample 
 
 1. Open `ScripterReportsCustom.dproj` in Delphi 12 with TMS Scripter and FireDAC installed. Select **Debug / Win32** and run.
 2. Click **Run** to preview `OrdersByCustomer.psc`. Change the report title or change the date sort direction from `DESC` to `ASC` and click **Run** again.
-3. Click **Export CSV** to save the current preview. Editing the script clears the preview. Run it again before exporting.
+3. Click **Export CSV** to choose where to save the preview, or **Open in Excel** to save a new copy in the Windows temporary folder (`%TEMP%`) and open it in Microsoft Excel. After editing the script, click **Run** again to refresh the preview.
 4. Use **Save As** to keep your own copy of a script. **New** starts a table with the order ID column. **Open** loads another `.psc` file.
 
 The project uses the default TMS Setup installation. Set the MSBuild property `TMSScripterDir` if your installation is elsewhere. Keep `Bin\Win32`, `Scripts` and `Data` in their original locations. The application resolves both folders from the executable path. It edits the actual files in `Scripts`, so a rebuild keeps your changes.
