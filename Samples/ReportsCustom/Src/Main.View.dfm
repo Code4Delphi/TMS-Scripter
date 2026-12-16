@@ -3,7 +3,7 @@ object MainView: TMainView
   Top = 0
   Caption = 'TMS Scripter - Custom Reports'
   ClientHeight = 721
-  ClientWidth = 1100
+  ClientWidth = 1302
   Color = clBtnFace
   Constraints.MinHeight = 420
   Constraints.MinWidth = 910
@@ -21,24 +21,26 @@ object MainView: TMainView
   object pnActions: TPanel
     Left = 0
     Top = 0
-    Width = 1100
+    Width = 1302
     Height = 50
     Align = alTop
     BevelOuter = bvNone
     TabOrder = 0
+    ExplicitWidth = 1100
     DesignSize = (
-      1100
+      1302
       50)
     object lbFile: TLabel
       Left = 386
       Top = 18
-      Width = 294
+      Width = 496
       Height = 22
       Anchors = [akLeft, akTop, akRight]
       AutoSize = False
       Caption = 'Untitled.psc'
       EllipsisPosition = epEndEllipsis
       ShowAccelChar = False
+      ExplicitWidth = 294
     end
     object btnNew: TButton
       Left = 12
@@ -77,7 +79,7 @@ object MainView: TMainView
       OnClick = btnSaveClick
     end
     object btnRun: TButton
-      Left = 692
+      Left = 894
       Top = 12
       Width = 104
       Height = 34
@@ -86,9 +88,10 @@ object MainView: TMainView
       Enabled = False
       TabOrder = 4
       OnClick = btnRunClick
+      ExplicitLeft = 692
     end
     object btnExport: TButton
-      Left = 804
+      Left = 1006
       Top = 12
       Width = 138
       Height = 34
@@ -97,9 +100,10 @@ object MainView: TMainView
       Enabled = False
       TabOrder = 5
       OnClick = btnExportClick
+      ExplicitLeft = 804
     end
     object btnOpenInExcel: TButton
-      Left = 950
+      Left = 1152
       Top = 12
       Width = 138
       Height = 34
@@ -108,12 +112,13 @@ object MainView: TMainView
       Enabled = False
       TabOrder = 6
       OnClick = btnOpenInExcelClick
+      ExplicitLeft = 950
     end
   end
   object pnContent: TPanel
     Left = 0
     Top = 50
-    Width = 1100
+    Width = 1302
     Height = 648
     Align = alClient
     BevelOuter = bvNone
@@ -121,20 +126,22 @@ object MainView: TMainView
     Padding.Right = 12
     TabOrder = 1
     ExplicitTop = 58
+    ExplicitWidth = 1100
     ExplicitHeight = 508
     object splitterPreview: TSplitter
-      Left = 532
+      Left = 705
       Top = 0
       Width = 10
       Height = 648
       AutoSnap = False
       MinSize = 260
+      ExplicitLeft = 532
       ExplicitHeight = 508
     end
     object gBoxScript: TGroupBox
       Left = 12
       Top = 0
-      Width = 520
+      Width = 693
       Height = 648
       Align = alLeft
       Caption = ' Pascal Script '
@@ -143,11 +150,10 @@ object MainView: TMainView
       Padding.Right = 6
       Padding.Bottom = 6
       TabOrder = 0
-      ExplicitHeight = 508
       object mmScript: TScrMemo
         Left = 8
         Top = 25
-        Width = 504
+        Width = 677
         Height = 615
         Cursor = crIBeam
         ActiveLineSettings.ShowActiveLine = False
@@ -262,13 +268,14 @@ object MainView: TMainView
         Version = '3.9.3.0'
         WordWrap = wwNone
         OnChange = mmScriptChange
-        ExplicitHeight = 475
+        ExplicitLeft = 7
+        ExplicitTop = 27
       end
     end
     object gBoxPreview: TGroupBox
-      Left = 542
+      Left = 715
       Top = 0
-      Width = 546
+      Width = 575
       Height = 648
       Align = alClient
       Caption = ' CSV Preview '
@@ -277,11 +284,13 @@ object MainView: TMainView
       Padding.Right = 6
       Padding.Bottom = 6
       TabOrder = 1
+      ExplicitLeft = 542
+      ExplicitWidth = 546
       ExplicitHeight = 508
       object memoPreview: TMemo
         Left = 8
         Top = 25
-        Width = 530
+        Width = 559
         Height = 615
         Align = alClient
         BorderStyle = bsNone
@@ -295,6 +304,7 @@ object MainView: TMainView
         ScrollBars = ssBoth
         TabOrder = 0
         WordWrap = False
+        ExplicitWidth = 530
         ExplicitHeight = 475
       end
     end
@@ -302,23 +312,25 @@ object MainView: TMainView
   object pnStatus: TPanel
     Left = 0
     Top = 698
-    Width = 1100
+    Width = 1302
     Height = 23
     Align = alBottom
     BevelOuter = bvNone
     Padding.Left = 12
     Padding.Right = 12
     TabOrder = 2
+    ExplicitWidth = 1100
     object lbStatus: TLabel
       Left = 12
       Top = 0
-      Width = 1076
+      Width = 1278
       Height = 23
       Align = alClient
       AutoSize = False
       ShowAccelChar = False
       Layout = tlCenter
       WordWrap = True
+      ExplicitWidth = 1076
       ExplicitHeight = 46
     end
   end
@@ -482,23 +494,23 @@ object MainView: TMainView
     Filter = 'Pascal scripts (*.psc)|*.psc'
     Options = [ofHideReadOnly, ofNoChangeDir, ofFileMustExist, ofEnableSizing]
     Title = 'Open Script'
-    Left = 674
-    Top = 338
+    Left = 138
+    Top = 514
   end
   object SaveScript: TSaveDialog
     DefaultExt = 'psc'
     Filter = 'Pascal scripts (*.psc)|*.psc'
     Options = [ofOverwritePrompt, ofHideReadOnly, ofNoChangeDir, ofEnableSizing]
     Title = 'Save Script'
-    Left = 774
-    Top = 338
+    Left = 238
+    Top = 514
   end
   object SaveCSV: TSaveDialog
     DefaultExt = 'csv'
     Filter = 'CSV files (*.csv)|*.csv'
     Options = [ofOverwritePrompt, ofHideReadOnly, ofNoChangeDir, ofEnableSizing]
     Title = 'Export CSV'
-    Left = 874
-    Top = 338
+    Left = 338
+    Top = 514
   end
 end
