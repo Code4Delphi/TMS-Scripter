@@ -90,6 +90,7 @@ begin
 
   atScripter1.AddLibrary(TatDBLibrary);
   atScripter1.AddComponent(MTB_Payment);
+  atScripter1.AddComponent(cBoxLanguage);
 end;
 
 procedure TMainView.btnRunScriptClick(Sender: TObject);

@@ -118,8 +118,6 @@ object MainView: TMainView
     Padding.Right = 12
     Padding.Bottom = 12
     TabOrder = 1
-    ExplicitLeft = 575
-    ExplicitWidth = 625
     object pageControlScripts: TPageControl
       Left = 12
       Top = 12
@@ -128,7 +126,6 @@ object MainView: TMainView
       ActivePage = tabCurrentPayment
       Align = alClient
       TabOrder = 0
-      ExplicitWidth = 601
       object tabCurrentPayment: TTabSheet
         Caption = 'Description'
         object mmCurrentPayment: TScrMemo
@@ -225,10 +222,13 @@ object MainView: TMainView
             '  LDate := MTB_Payment.FieldByName('#39'date'#39').DisplayText;'
             '  LSaleId := MTB_Payment.FieldByName('#39'sale_number'#39').AsInteger;'
             ''
-            
-              '  LDescription := '#39'%s paid the amount of %.2f on %s relating to ' +
-              'sale %d'#39';'
-            
+            '  if cBoxLanguage.ItemIndex = 1 then'
+              '    LDescription := '#39'%s pagou o valor de %.2f em %s referente ' +
+              #224' venda %d'''
+            '  else'
+              '    LDescription := '#39'%s paid the amount of %.2f on %s relating ' +
+              'to sale %d'#39';'
+            ''
               '  Result := Format(LDescription, [LName, LValue, LDate, LSaleId]' +
               ');'
             'end.')
@@ -266,8 +266,6 @@ object MainView: TMainView
           UseStyler = True
           Version = '3.9.3.0'
           WordWrap = wwNone
-          ExplicitTop = -2
-          ExplicitWidth = 593
         end
       end
     end
@@ -279,7 +277,6 @@ object MainView: TMainView
       Align = alBottom
       BevelOuter = bvNone
       TabOrder = 1
-      ExplicitWidth = 601
       object Label2: TLabel
         Left = 4
         Top = 17
@@ -318,7 +315,6 @@ object MainView: TMainView
       Align = alBottom
       BevelOuter = bvNone
       TabOrder = 2
-      ExplicitWidth = 601
       object Label1: TLabel
         Left = 0
         Top = 0
@@ -342,7 +338,6 @@ object MainView: TMainView
         Height = 106
         Align = alClient
         TabOrder = 0
-        ExplicitWidth = 601
       end
     end
   end
