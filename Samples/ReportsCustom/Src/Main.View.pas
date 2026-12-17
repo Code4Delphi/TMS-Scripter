@@ -60,8 +60,6 @@ type
     splitterPreview: TSplitter;
     gBoxPreview: TGroupBox;
     memoPreview: TMemo;
-    pnStatus: TPanel;
-    lbStatus: TLabel;
     Scripter: TatScripter;
     PascalStyler: TScrPascalMemoStyler;
     Connection: TFDConnection;
@@ -78,7 +76,6 @@ type
     procedure btnExportClick(Sender: TObject);
     procedure btnOpenInExcelClick(Sender: TObject);
     procedure mmScriptChange(Sender: TObject);
-    procedure ScripterError(Sender: TObject; var Msg: string; Row, Col: Integer; var ShowException: Boolean);
   private
     FFileName: string;
     FCSV: string;
@@ -100,7 +97,7 @@ type
     procedure LoadScript(const AFileName: string);
     function SaveChanges(ASaveAs: Boolean): Boolean;
     function CSVFileName: string;
-    procedure ResetPreview(const AMessage: string);
+    procedure ResetPreview;
   end;
 
 var
@@ -123,7 +120,10 @@ begin
     Self.LoadScript(TPath.Combine(OpenDialog1.InitialDir, 'OrdersByCustomer.psc'));
   except
     on E: Exception do
-      Self.ResetPreview(E.Message);
+    begin
+      Self.ResetPreview;
+      ShowMessage(E.Message);
+    end;
   end;
 end;
 
@@ -142,30 +142,6 @@ begin
   Scripter.DefineMethod('GenerateReport', 0, tkNone, nil, Self.GenerateReport);
   Scripter.DefineMethod('AddCell', 1, tkNone, nil, Self.AddCell);
   Scripter.DefineMethod('EndRow', 0, tkNone, nil, Self.EndRow);
-end;
-
-function TMainView.RunScript: string;
-begin
-  QOrders.First;
-  FGenerateRequested := False;
-  FReport := TReportEngine.Create(QOrders);
-  try
-    Scripter.SourceCode := mmScript.Lines;
-    Scripter.Compile;
-    Scripter.Execute;
-
-    // Calculated columns call back into the script after its main block finishes.
-    if FGenerateRequested then
-      FReport.Generate(Self.CalculateColumn);
-    Result := FReport.OutputText;
-  finally
-    FreeAndNil(FReport);
-  end;
-end;
-
-function TMainView.CalculateColumn(const AName: string): Variant;
-begin
-  Result := Scripter.ExecuteSubroutineAsVariant(AName);
 end;
 
 procedure TMainView.SetReportMode(AMachine: TatVirtualMachine);
@@ -219,13 +195,12 @@ begin
   FReport.EndRow;
 end;
 
-procedure TMainView.ResetPreview(const AMessage: string);
+procedure TMainView.ResetPreview;
 begin
   FCSV := '';
   memoPreview.Clear;
   btnExport.Enabled := False;
   btnOpenInExcel.Enabled := False;
-  lbStatus.Caption := AMessage;
 end;
 
 procedure TMainView.LoadScript(const AFileName: string);
@@ -247,7 +222,8 @@ begin
     lbFile.Caption := 'Untitled.psc'
   else
     lbFile.Caption := ExtractFileName(FFileName);
-  Self.ResetPreview('Edit the script and click Run to preview the CSV.');
+
+  Self.ResetPreview;
 end;
 
 function TMainView.SaveChanges(ASaveAs: Boolean): Boolean;
@@ -265,7 +241,6 @@ begin
   FFileName := LFileName;
 
   lbFile.Caption := ExtractFileName(FFileName);
-  lbStatus.Caption := 'Saved ' + FFileName;
   Result := True;
 end;
 
@@ -287,23 +262,50 @@ end;
 
 procedure TMainView.btnRunClick(Sender: TObject);
 begin
-  Self.ResetPreview('Running...');
+  Self.ResetPreview;
   try
     FCSV := Self.RunScript;
     memoPreview.Text := FCSV;
     btnExport.Enabled := True;
     btnOpenInExcel.Enabled := True;
-    lbStatus.Caption := 'Preview ready. Export the CSV or open it in Excel.';
   except
     on E: Exception do
-      Self.ResetPreview('Error: ' + E.Message);
+    begin
+      Self.ResetPreview;
+      Raise;
+    end;
   end;
+end;
+
+function TMainView.RunScript: string;
+begin
+  QOrders.First;
+  FGenerateRequested := False;
+  FReport := TReportEngine.Create(QOrders);
+  try
+    Scripter.SourceCode := mmScript.Lines;
+    Scripter.Compile;
+    Scripter.Execute;
+
+    // Calculated columns call back into the script after its main block finishes
+    if FGenerateRequested then
+      FReport.Generate(Self.CalculateColumn);
+    Result := FReport.OutputText;
+  finally
+    FreeAndNil(FReport);
+  end;
+end;
+
+function TMainView.CalculateColumn(const AName: string): Variant;
+begin
+  Result := Scripter.ExecuteSubroutineAsVariant(AName);
 end;
 
 function TMainView.CSVFileName: string;
 begin
   if FFileName.IsEmpty then
     Exit('Orders.csv');
+
   Result := ChangeFileExt(ExtractFileName(FFileName), '.csv');
 end;
 
@@ -311,10 +313,7 @@ procedure TMainView.btnExportClick(Sender: TObject);
 begin
   SaveDialogCSV.FileName := Self.CSVFileName;
   if SaveDialogCSV.Execute then
-  begin
     TFile.WriteAllText(SaveDialogCSV.FileName, FCSV, TEncoding.UTF8);
-    lbStatus.Caption := 'Exported ' + SaveDialogCSV.FileName;
-  end;
 end;
 
 procedure TMainView.btnOpenInExcelClick(Sender: TObject);
@@ -323,27 +322,17 @@ begin
     var LSuffix := '_' + ChangeFileExt(TPath.GetRandomFileName, '.csv');
     var LFileName := TPath.Combine(TPath.GetTempPath, ChangeFileExt(Self.CSVFileName, LSuffix));
     TFile.WriteAllText(LFileName, FCSV, TEncoding.UTF8);
-    if ShellExecute(Handle, 'open', 'excel.exe', PChar('"' + LFileName + '"'), nil, SW_SHOWNORMAL) <= 32 then
-      lbStatus.Caption := 'Could not start Excel. CSV saved to ' + LFileName
-    else
-      lbStatus.Caption := 'Opening in Excel: ' + LFileName;
+    ShellExecute(Handle, 'open', 'excel.exe', PChar('"' + LFileName + '"'), nil, SW_SHOWNORMAL);
   except
     on E: Exception do
-      lbStatus.Caption := 'Could not save the temporary CSV: ' + E.Message;
+      raise Exception.Create('Could not save the temporary CSV: ' + E.Message);
   end;
 end;
 
 procedure TMainView.mmScriptChange(Sender: TObject);
 begin
   lbFile.Caption := lbFile.Caption + ' *';
-
-  Self.ResetPreview('Script changed. Click Run to refresh the preview.');
-end;
-
-procedure TMainView.ScripterError(Sender: TObject; var Msg: string; Row, Col: Integer; var ShowException: Boolean);
-begin
-  if Row > 0 then
-    Msg := Format('Line %d, column %d: %s', [Row, Col, Msg]);
+  Self.ResetPreview;
 end;
 
 end.

@@ -113,17 +113,18 @@ object MainView: TMainView
     Left = 0
     Top = 50
     Width = 1302
-    Height = 648
+    Height = 671
     Align = alClient
     BevelOuter = bvNone
     Padding.Left = 12
     Padding.Right = 12
     TabOrder = 1
+    ExplicitHeight = 648
     object splitterPreview: TSplitter
       Left = 705
       Top = 0
       Width = 10
-      Height = 648
+      Height = 671
       AutoSnap = False
       MinSize = 260
       ExplicitLeft = 532
@@ -133,7 +134,7 @@ object MainView: TMainView
       Left = 12
       Top = 0
       Width = 693
-      Height = 648
+      Height = 671
       Align = alLeft
       Caption = ' Pascal Script '
       Padding.Left = 6
@@ -141,11 +142,12 @@ object MainView: TMainView
       Padding.Right = 6
       Padding.Bottom = 6
       TabOrder = 0
+      ExplicitHeight = 648
       object mmScript: TScrMemo
         Left = 8
         Top = 25
         Width = 677
-        Height = 615
+        Height = 638
         Cursor = crIBeam
         ActiveLineSettings.ShowActiveLine = False
         ActiveLineSettings.ShowActiveLineIndicator = False
@@ -261,13 +263,14 @@ object MainView: TMainView
         OnChange = mmScriptChange
         ExplicitLeft = 7
         ExplicitTop = 24
+        ExplicitHeight = 615
       end
     end
     object gBoxPreview: TGroupBox
       Left = 715
       Top = 0
       Width = 575
-      Height = 648
+      Height = 671
       Align = alClient
       Caption = ' CSV Preview '
       Padding.Left = 6
@@ -275,11 +278,12 @@ object MainView: TMainView
       Padding.Right = 6
       Padding.Bottom = 6
       TabOrder = 1
+      ExplicitHeight = 648
       object memoPreview: TMemo
         Left = 8
         Top = 25
         Width = 559
-        Height = 615
+        Height = 638
         Align = alClient
         BorderStyle = bsNone
         Font.Charset = DEFAULT_CHARSET
@@ -292,38 +296,13 @@ object MainView: TMainView
         ScrollBars = ssBoth
         TabOrder = 0
         WordWrap = False
+        ExplicitHeight = 615
       end
-    end
-  end
-  object pnStatus: TPanel
-    Left = 0
-    Top = 698
-    Width = 1302
-    Height = 23
-    Align = alBottom
-    BevelOuter = bvNone
-    Padding.Left = 12
-    Padding.Right = 12
-    TabOrder = 2
-    object lbStatus: TLabel
-      Left = 12
-      Top = 0
-      Width = 1278
-      Height = 23
-      Align = alClient
-      AutoSize = False
-      ShowAccelChar = False
-      Layout = tlCenter
-      WordWrap = True
-      ExplicitWidth = 1076
-      ExplicitHeight = 46
     end
   end
   object Scripter: TatScripter
     DefaultLanguage = slPascal
     SaveCompiledCode = False
-    OnCompileError = ScripterError
-    OnRuntimeError = ScripterError
     ShortBooleanEval = True
     LibOptions.SearchPath.Strings = (
       '$(CURDIR)'
