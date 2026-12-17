@@ -2,7 +2,7 @@ object MainView: TMainView
   Left = 0
   Top = 0
   Caption = 'TMS Scripter - Custom Payment Description'
-  ClientHeight = 591
+  ClientHeight = 651
   ClientWidth = 1300
   Color = clBtnFace
   Constraints.MinHeight = 440
@@ -20,7 +20,7 @@ object MainView: TMainView
     Left = 545
     Top = 0
     Width = 6
-    Height = 591
+    Height = 651
     MinSize = 360
     ExplicitLeft = 569
     ExplicitHeight = 560
@@ -29,7 +29,7 @@ object MainView: TMainView
     Left = 0
     Top = 0
     Width = 545
-    Height = 591
+    Height = 651
     Align = alLeft
     BevelOuter = bvNone
     Padding.Left = 12
@@ -37,6 +37,7 @@ object MainView: TMainView
     Padding.Right = 12
     Padding.Bottom = 12
     TabOrder = 0
+    ExplicitHeight = 591
     object lbPayment: TLabel
       Left = 12
       Top = 12
@@ -57,7 +58,7 @@ object MainView: TMainView
       Left = 12
       Top = 37
       Width = 521
-      Height = 542
+      Height = 602
       Align = alClient
       DataSource = DS_Payment
       Options = [dgTitles, dgIndicator, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgRowSelect, dgConfirmDelete, dgCancelOnExit]
@@ -110,7 +111,7 @@ object MainView: TMainView
     Left = 551
     Top = 0
     Width = 749
-    Height = 591
+    Height = 651
     Align = alClient
     BevelOuter = bvNone
     Padding.Left = 12
@@ -118,21 +119,23 @@ object MainView: TMainView
     Padding.Right = 12
     Padding.Bottom = 12
     TabOrder = 1
+    ExplicitHeight = 591
     object pageControlScripts: TPageControl
       Left = 12
       Top = 12
       Width = 725
-      Height = 398
+      Height = 458
       ActivePage = tabCurrentPayment
       Align = alClient
       TabOrder = 0
+      ExplicitHeight = 398
       object tabCurrentPayment: TTabSheet
         Caption = 'Description'
         object mmCurrentPayment: TScrMemo
           Left = 0
           Top = 0
           Width = 717
-          Height = 366
+          Height = 426
           Cursor = crIBeam
           ActiveLineSettings.ShowActiveLine = False
           ActiveLineSettings.ShowActiveLineIndicator = False
@@ -223,12 +226,15 @@ object MainView: TMainView
             '  LSaleId := MTB_Payment.FieldByName('#39'sale_number'#39').AsInteger;'
             ''
             '  if cBoxLanguage.ItemIndex = 1 then'
-              '    LDescription := '#39'%s pagou o valor de %.2f em %s referente ' +
-              #224' venda %d'''
+            
+              '    LDescription := '#39'%s pagou o valor de %.2f em %s referente '#224' ' +
+              'venda %d'#39
             '  else'
-              '    LDescription := '#39'%s paid the amount of %.2f on %s relating ' +
-              'to sale %d'#39';'
+            
+              '    LDescription := '#39'%s paid the amount of %.2f on %s relating t' +
+              'o sale %d'#39';'
             ''
+            
               '  Result := Format(LDescription, [LName, LValue, LDate, LSaleId]' +
               ');'
             'end.')
@@ -266,17 +272,20 @@ object MainView: TMainView
           UseStyler = True
           Version = '3.9.3.0'
           WordWrap = wwNone
+          ExplicitTop = -2
+          ExplicitHeight = 366
         end
       end
     end
     object pnActions: TPanel
       Left = 12
-      Top = 410
+      Top = 470
       Width = 725
       Height = 46
       Align = alBottom
       BevelOuter = bvNone
       TabOrder = 1
+      ExplicitTop = 410
       object Label2: TLabel
         Left = 4
         Top = 17
@@ -309,12 +318,13 @@ object MainView: TMainView
     end
     object Panel1: TPanel
       Left = 12
-      Top = 456
+      Top = 516
       Width = 725
       Height = 123
       Align = alBottom
       BevelOuter = bvNone
       TabOrder = 2
+      ExplicitTop = 456
       object Label1: TLabel
         Left = 0
         Top = 0
@@ -387,8 +397,8 @@ object MainView: TMainView
       '$(APPDIR)')
     LibOptions.UseScriptFiles = False
     CallExecHookEvent = False
-    Left = 696
-    Top = 320
+    Left = 856
+    Top = 64
   end
   object ScrPascalMemoStyler1: TScrPascalMemoStyler
     AutoBlockEnd = True
@@ -662,7 +672,7 @@ object MainView: TMainView
         RegionType = rtClosed
         ShowComments = False
       end>
-    Left = 812
-    Top = 321
+    Left = 964
+    Top = 65
   end
 end
