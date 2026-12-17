@@ -1,6 +1,6 @@
 ﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
     <PropertyGroup>
-        <ProjectGuid>{530DB45B-70CC-47F6-A2D9-D8B350AA52E9}</ProjectGuid>
+        <ProjectGuid>{C6364FEA-EC78-4088-A68A-920FAB9EF9DD}</ProjectGuid>
         <ProjectVersion>20.3</ProjectVersion>
         <FrameworkType>VCL</FrameworkType>
         <AppType>Application</AppType>

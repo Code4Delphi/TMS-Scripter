@@ -71,7 +71,6 @@ type
     SaveCSV: TSaveDialog;
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
-    procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
     procedure btnNewClick(Sender: TObject);
     procedure btnOpenClick(Sender: TObject);
     procedure btnSaveClick(Sender: TObject);
@@ -79,15 +78,13 @@ type
     procedure btnExportClick(Sender: TObject);
     procedure btnOpenInExcelClick(Sender: TObject);
     procedure mmScriptChange(Sender: TObject);
-    procedure ScripterError(Sender: TObject; var Msg: string; Row, Col: Integer;
-      var ShowException: Boolean);
+    procedure ScripterError(Sender: TObject; var Msg: string; Row, Col: Integer; var ShowException: Boolean);
   private
     FRunner: TReportScript;
-    FFileName, FCSV: string;
-    FModified: Boolean;
+    FFileName: string;
+    FCSV: string;
     procedure LoadScript(const AFileName: string);
     function SaveChanges(ASaveAs: Boolean): Boolean;
-    function CanDiscard: Boolean;
     function CSVFileName: string;
     procedure ResetPreview(const AMessage: string);
   end;
@@ -144,7 +141,7 @@ begin
   mmScript.CurX := 0;
   mmScript.TopLine := 0;
   FFileName := AFileName;
-  FModified := False;
+
   if FFileName.IsEmpty then
     lbFile.Caption := 'Untitled.psc'
   else
@@ -165,39 +162,20 @@ begin
   end;
   TFile.WriteAllText(LFileName, mmScript.Lines.Text, TEncoding.UTF8);
   FFileName := LFileName;
-  FModified := False;
+
   lbFile.Caption := ExtractFileName(FFileName);
   lbStatus.Caption := 'Saved ' + FFileName;
   Result := True;
 end;
 
-function TMainView.CanDiscard: Boolean;
-begin
-  if not FModified then
-    Exit(True);
-  case MessageDlg('Save changes to the current script?', mtConfirmation,
-    [mbYes, mbNo, mbCancel], 0) of
-    mrYes: Result := Self.SaveChanges(False);
-    mrNo: Result := True;
-  else
-    Result := False;
-  end;
-end;
-
-procedure TMainView.FormCloseQuery(Sender: TObject; var CanClose: Boolean);
-begin
-  CanClose := Self.CanDiscard;
-end;
-
 procedure TMainView.btnNewClick(Sender: TObject);
 begin
-  if Self.CanDiscard then
-    Self.LoadScript('');
+  Self.LoadScript('');
 end;
 
 procedure TMainView.btnOpenClick(Sender: TObject);
 begin
-  if Self.CanDiscard and OpenScript.Execute then
+  if OpenScript.Execute then
     Self.LoadScript(OpenScript.FileName);
 end;
 
@@ -256,14 +234,12 @@ end;
 
 procedure TMainView.mmScriptChange(Sender: TObject);
 begin
-  if not FModified then
-    lbFile.Caption := lbFile.Caption + ' *';
-  FModified := True;
+  lbFile.Caption := lbFile.Caption + ' *';
+
   Self.ResetPreview('Script changed. Click Run to refresh the preview.');
 end;
 
-procedure TMainView.ScripterError(Sender: TObject; var Msg: string; Row, Col: Integer;
-  var ShowException: Boolean);
+procedure TMainView.ScripterError(Sender: TObject; var Msg: string; Row, Col: Integer; var ShowException: Boolean);
 begin
   if Row > 0 then
     Msg := Format('Line %d, column %d: %s', [Row, Col, Msg]);

@@ -33,27 +33,32 @@ uses
 
 type
   TMainView = class(TForm)
-    pnSales: TPanel;
-    lbSales: TLabel;
-    gridSales: TDBGrid;
-    splitterSales: TSplitter;
+    pnPayment: TPanel;
+    lbPayment: TLabel;
+    gridPayment: TDBGrid;
+    splitterPayment: TSplitter;
     pnScripts: TPanel;
     pageControlScripts: TPageControl;
-    tabCurrentSale: TTabSheet;
-    mmCurrentSale: TScrMemo;
+    tabCurrentPayment: TTabSheet;
+    mmCurrentPayment: TScrMemo;
     pnActions: TPanel;
     btnRunScript: TButton;
-    DS_Sales: TDataSource;
-    MTB_Sales: TFDMemTable;
-    MTB_SalesCustomer: TStringField;
-    MTB_SalesQuantity: TIntegerField;
-    MTB_SalesPrice: TCurrencyField;
-    MTB_SalesTotal: TCurrencyField;
+    DS_Payment: TDataSource;
+    MTB_Payment: TFDMemTable;
+    MTB_PaymentIdCustomer: TIntegerField;
+    MTB_PaymentNameCustomer: TStringField;
+    MTB_PaymentSaleNumber: TIntegerField;
+    MTB_PaymentDate: TDateField;
+    MTB_PaymentValue: TCurrencyField;
     atScripter1: TatScripter;
     ScrPascalMemoStyler1: TScrPascalMemoStyler;
+    Panel1: TPanel;
+    Label1: TLabel;
+    mmDescription: TMemo;
+    cBoxLanguage: TComboBox;
+    Label2: TLabel;
     procedure FormCreate(Sender: TObject);
     procedure btnRunScriptClick(Sender: TObject);
-    procedure ScripterError(Sender: TObject; var Msg: string; Row, Col: Integer; var ShowException: Boolean);
   end;
 
 var
@@ -64,32 +69,33 @@ implementation
 {$R *.dfm}
 
 procedure TMainView.FormCreate(Sender: TObject);
+
+  function RandomValue: Currency;
+  begin
+    Result := (1 + Random(100000)) / 100;
+  end;
+
 begin
-  MTB_Sales.CreateDataSet;
-  MTB_Sales.AppendRecord(['Cesar Teste', 10, 20, 200]);
-  MTB_Sales.AppendRecord(['Alice Johnson', 3, 49.90, 149.70]);
-  MTB_Sales.AppendRecord(['Daniel Smith', 5, 12.50, 62.50]);
-  MTB_Sales.AppendRecord(['Emma Davis', 2, 89.90, 179.80]);
-  MTB_Sales.AppendRecord(['Lucas Brown', 8, 15.75, 126]);
-  MTB_Sales.AppendRecord(['Olivia Wilson', 4, 32.40, 129.60]);
-  MTB_Sales.AppendRecord(['Noah Miller', 6, 27.25, 163.50]);
-  MTB_Sales.First;
+  Randomize;
+  MTB_Payment.CreateDataSet;
+  MTB_Payment.AppendRecord([1, 'Cesar Teste', 1000 + Random(1000), Date - Random(30), RandomValue]);
+  MTB_Payment.AppendRecord([2, 'Alice Johnson', 2000 + Random(1000), Date - Random(30), RandomValue]);
+  MTB_Payment.AppendRecord([3, 'Daniel Smith', 3000 + Random(1000), Date - Random(30), RandomValue]);
+  MTB_Payment.AppendRecord([4, 'Emma Davis', 4000 + Random(1000), Date - Random(30), RandomValue]);
+  MTB_Payment.AppendRecord([5, 'Lucas Brown', 5000 + Random(1000), Date - Random(30), RandomValue]);
+  MTB_Payment.AppendRecord([6, 'Olivia Wilson', 6000 + Random(1000), Date - Random(30), RandomValue]);
+  MTB_Payment.AppendRecord([7, 'Noah Miller', 7000 + Random(1000), Date - Random(30), RandomValue]);
+  MTB_Payment.AppendRecord([8, 'Sophia Clark', 8000 + Random(1000), Date - Random(30), RandomValue]);
+  MTB_Payment.First;
 
   atScripter1.AddLibrary(TatDBLibrary);
-  atScripter1.AddComponent(MTB_Sales);
+  atScripter1.AddComponent(MTB_Payment);
 end;
 
 procedure TMainView.btnRunScriptClick(Sender: TObject);
 begin
-  atScripter1.SourceCode := mmCurrentSale.Lines;
-  atScripter1.Execute;
-end;
-
-procedure TMainView.ScripterError(Sender: TObject; var Msg: string; Row, Col: Integer;
-  var ShowException: Boolean);
-begin
-  if Row > 0 then
-    Msg := Format('Line %d, column %d: %s', [Row, Col, Msg]);
+  atScripter1.SourceCode := mmCurrentPayment.Lines;
+  mmDescription.Text := atScripter1.ExecuteAsVariant;
 end;
 
 end.

@@ -54,6 +54,9 @@
         <Projects Include="ReportsCustom\ScripterReportsCustom.dproj">
             <Dependencies/>
         </Projects>
+        <Projects Include="CustomDescription\ScripterCustomDescription.dproj">
+            <Dependencies/>
+        </Projects>
     </ItemGroup>
     <ProjectExtensions>
         <Borland.Personality>Default.Personality.12</Borland.Personality>
@@ -215,14 +218,23 @@
     <Target Name="ScripterReportsCustom:Make">
         <MSBuild Projects="ReportsCustom\ScripterReportsCustom.dproj" Targets="Make"/>
     </Target>
+    <Target Name="ScripterCustomDescription">
+        <MSBuild Projects="CustomDescription\ScripterCustomDescription.dproj"/>
+    </Target>
+    <Target Name="ScripterCustomDescription:Clean">
+        <MSBuild Projects="CustomDescription\ScripterCustomDescription.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="ScripterCustomDescription:Make">
+        <MSBuild Projects="CustomDescription\ScripterCustomDescription.dproj" Targets="Make"/>
+    </Target>
     <Target Name="Build">
-        <CallTarget Targets="ScripterSimple;ScripterShippingCalculator;ScripterFunctions;ScripterObjectParameters;ScripterDiscountRules;ScripterScriptFiles;ScripterGlobals;ScripterRegularRoutines;ScripterLanguages;ScripterJavaScript;ScripterDatasetSimple;ScripterDatasetAdvanced;ScripterMyLib;ScripterIDE;ScripterIDECustom;ScripterReportSimple;ScripterReportsCustom"/>
+        <CallTarget Targets="ScripterSimple;ScripterShippingCalculator;ScripterFunctions;ScripterObjectParameters;ScripterDiscountRules;ScripterScriptFiles;ScripterGlobals;ScripterRegularRoutines;ScripterLanguages;ScripterJavaScript;ScripterDatasetSimple;ScripterDatasetAdvanced;ScripterMyLib;ScripterIDE;ScripterIDECustom;ScripterReportSimple;ScripterReportsCustom;ScripterCustomDescription"/>
     </Target>
     <Target Name="Clean">
-        <CallTarget Targets="ScripterSimple:Clean;ScripterShippingCalculator:Clean;ScripterFunctions:Clean;ScripterObjectParameters:Clean;ScripterDiscountRules:Clean;ScripterScriptFiles:Clean;ScripterGlobals:Clean;ScripterRegularRoutines:Clean;ScripterLanguages:Clean;ScripterJavaScript:Clean;ScripterDatasetSimple:Clean;ScripterDatasetAdvanced:Clean;ScripterMyLib:Clean;ScripterIDE:Clean;ScripterIDECustom:Clean;ScripterReportSimple:Clean;ScripterReportsCustom:Clean"/>
+        <CallTarget Targets="ScripterSimple:Clean;ScripterShippingCalculator:Clean;ScripterFunctions:Clean;ScripterObjectParameters:Clean;ScripterDiscountRules:Clean;ScripterScriptFiles:Clean;ScripterGlobals:Clean;ScripterRegularRoutines:Clean;ScripterLanguages:Clean;ScripterJavaScript:Clean;ScripterDatasetSimple:Clean;ScripterDatasetAdvanced:Clean;ScripterMyLib:Clean;ScripterIDE:Clean;ScripterIDECustom:Clean;ScripterReportSimple:Clean;ScripterReportsCustom:Clean;ScripterCustomDescription:Clean"/>
     </Target>
     <Target Name="Make">
-        <CallTarget Targets="ScripterSimple:Make;ScripterShippingCalculator:Make;ScripterFunctions:Make;ScripterObjectParameters:Make;ScripterDiscountRules:Make;ScripterScriptFiles:Make;ScripterGlobals:Make;ScripterRegularRoutines:Make;ScripterLanguages:Make;ScripterJavaScript:Make;ScripterDatasetSimple:Make;ScripterDatasetAdvanced:Make;ScripterMyLib:Make;ScripterIDE:Make;ScripterIDECustom:Make;ScripterReportSimple:Make;ScripterReportsCustom:Make"/>
+        <CallTarget Targets="ScripterSimple:Make;ScripterShippingCalculator:Make;ScripterFunctions:Make;ScripterObjectParameters:Make;ScripterDiscountRules:Make;ScripterScriptFiles:Make;ScripterGlobals:Make;ScripterRegularRoutines:Make;ScripterLanguages:Make;ScripterJavaScript:Make;ScripterDatasetSimple:Make;ScripterDatasetAdvanced:Make;ScripterMyLib:Make;ScripterIDE:Make;ScripterIDECustom:Make;ScripterReportSimple:Make;ScripterReportsCustom:Make;ScripterCustomDescription:Make"/>
     </Target>
     <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
 </Project>

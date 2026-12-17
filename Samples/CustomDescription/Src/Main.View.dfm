@@ -2,8 +2,8 @@ object MainView: TMainView
   Left = 0
   Top = 0
   Caption = 'TMS Scripter - Custom Payment Description'
-  ClientHeight = 560
-  ClientWidth = 1200
+  ClientHeight = 591
+  ClientWidth = 1300
   Color = clBtnFace
   Constraints.MinHeight = 440
   Constraints.MinWidth = 1080
@@ -16,19 +16,20 @@ object MainView: TMainView
   Position = poScreenCenter
   OnCreate = FormCreate
   TextHeight = 17
-  object splitterSales: TSplitter
-    Left = 449
+  object splitterPayment: TSplitter
+    Left = 545
     Top = 0
     Width = 6
-    Height = 560
+    Height = 591
     MinSize = 360
-    ExplicitLeft = 550
+    ExplicitLeft = 569
+    ExplicitHeight = 560
   end
-  object pnSales: TPanel
+  object pnPayment: TPanel
     Left = 0
     Top = 0
-    Width = 449
-    Height = 560
+    Width = 545
+    Height = 591
     Align = alLeft
     BevelOuter = bvNone
     Padding.Left = 12
@@ -36,11 +37,10 @@ object MainView: TMainView
     Padding.Right = 12
     Padding.Bottom = 12
     TabOrder = 0
-    ExplicitTop = -8
-    object lbSales: TLabel
+    object lbPayment: TLabel
       Left = 12
       Top = 12
-      Width = 425
+      Width = 521
       Height = 25
       Align = alTop
       AutoSize = False
@@ -51,15 +51,15 @@ object MainView: TMainView
       Font.Name = 'Segoe UI'
       Font.Style = [fsBold]
       ParentFont = False
-      ExplicitWidth = 526
+      ExplicitWidth = 545
     end
-    object gridSales: TDBGrid
+    object gridPayment: TDBGrid
       Left = 12
       Top = 37
-      Width = 425
-      Height = 511
+      Width = 521
+      Height = 542
       Align = alClient
-      DataSource = DS_Sales
+      DataSource = DS_Payment
       Options = [dgTitles, dgIndicator, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgRowSelect, dgConfirmDelete, dgCancelOnExit]
       ReadOnly = True
       TabOrder = 0
@@ -71,35 +71,46 @@ object MainView: TMainView
       Columns = <
         item
           Expanded = False
-          FieldName = 'Customer'
-          Width = 157
+          FieldName = 'id_customer'
+          Title.Caption = 'Customer ID'
+          Width = 86
           Visible = True
         end
         item
           Expanded = False
-          FieldName = 'Quantity'
-          Width = 66
+          FieldName = 'name_customer'
+          Title.Caption = 'Customer Name'
+          Width = 130
           Visible = True
         end
         item
           Expanded = False
-          FieldName = 'Price'
-          Width = 79
+          FieldName = 'sale_number'
+          Title.Caption = 'Sale Number'
+          Width = 86
           Visible = True
         end
         item
           Expanded = False
-          FieldName = 'Total'
-          Width = 81
+          FieldName = 'date'
+          Title.Caption = 'Date'
+          Width = 90
+          Visible = True
+        end
+        item
+          Expanded = False
+          FieldName = 'value'
+          Title.Caption = 'Value'
+          Width = 80
           Visible = True
         end>
     end
   end
   object pnScripts: TPanel
-    Left = 455
+    Left = 551
     Top = 0
-    Width = 745
-    Height = 560
+    Width = 749
+    Height = 591
     Align = alClient
     BevelOuter = bvNone
     Padding.Left = 12
@@ -107,21 +118,24 @@ object MainView: TMainView
     Padding.Right = 12
     Padding.Bottom = 12
     TabOrder = 1
+    ExplicitLeft = 575
+    ExplicitWidth = 625
     object pageControlScripts: TPageControl
       Left = 12
       Top = 12
-      Width = 721
-      Height = 490
-      ActivePage = tabCurrentSale
+      Width = 725
+      Height = 398
+      ActivePage = tabCurrentPayment
       Align = alClient
       TabOrder = 0
-      object tabCurrentSale: TTabSheet
+      ExplicitWidth = 601
+      object tabCurrentPayment: TTabSheet
         Caption = 'Description'
-        object mmCurrentSale: TScrMemo
+        object mmCurrentPayment: TScrMemo
           Left = 0
           Top = 0
-          Width = 713
-          Height = 458
+          Width = 717
+          Height = 366
           Cursor = crIBeam
           ActiveLineSettings.ShowActiveLine = False
           ActiveLineSettings.ShowActiveLineIndicator = False
@@ -199,17 +213,25 @@ object MainView: TMainView
           Font.Style = []
           HiddenCaret = False
           Lines.Strings = (
-            'var '
+            'var'
             '  LName: string;'
-            '  LTotal: Double;'
+            '  LValue: Double;'
+            '  LDate: string;'
+            '  LSaleId: Integer;'
+            '  LDescription: string;'
             'begin'
-            '  LName := MTB_Sales.FieldByName('#39'Customer'#39').AsString;'
-            '  LTotal := MTB_Sales.FieldByName('#39'Total'#39').AsFloat;'
-            '                                   '
+            '  LName := MTB_Payment.FieldByName('#39'name_customer'#39').AsString;'
+            '  LValue := MTB_Payment.FieldByName('#39'value'#39').AsFloat;'
+            '  LDate := MTB_Payment.FieldByName('#39'date'#39').DisplayText;'
+            '  LSaleId := MTB_Payment.FieldByName('#39'sale_number'#39').AsInteger;'
+            ''
             
-              '  ShowMessage('#39'Customer: '#39'+ LName + #13#10 + '#39' Total: '#39' + FloatT' +
-              'oStr(LTotal));'
-            'end.    ')
+              '  LDescription := '#39'%s paid the amount of %.2f on %s relating to ' +
+              'sale %d'#39';'
+            
+              '  Result := Format(LDescription, [LName, LValue, LDate, LSaleId]' +
+              ');'
+            'end.')
           MarkerList.UseDefaultMarkerImageIndex = False
           MarkerList.DefaultMarkerImageIndex = -1
           MarkerList.ImageTransparentColor = 33554432
@@ -244,34 +266,92 @@ object MainView: TMainView
           UseStyler = True
           Version = '3.9.3.0'
           WordWrap = wwNone
+          ExplicitTop = -2
+          ExplicitWidth = 593
         end
       end
     end
     object pnActions: TPanel
       Left = 12
-      Top = 502
-      Width = 721
+      Top = 410
+      Width = 725
       Height = 46
       Align = alBottom
       BevelOuter = bvNone
       TabOrder = 1
+      ExplicitWidth = 601
+      object Label2: TLabel
+        Left = 4
+        Top = 17
+        Width = 57
+        Height = 17
+        Caption = 'Language'
+      end
       object btnRunScript: TButton
-        Left = 0
-        Top = 12
+        Left = 217
+        Top = 10
         Width = 140
         Height = 34
         Caption = 'Run Script'
         TabOrder = 0
         OnClick = btnRunScriptClick
       end
+      object cBoxLanguage: TComboBox
+        Left = 66
+        Top = 15
+        Width = 145
+        Height = 25
+        Style = csDropDownList
+        ItemIndex = 1
+        TabOrder = 1
+        Text = 'Portugu'#234's'
+        Items.Strings = (
+          'English'
+          'Portugu'#234's')
+      end
+    end
+    object Panel1: TPanel
+      Left = 12
+      Top = 456
+      Width = 725
+      Height = 123
+      Align = alBottom
+      BevelOuter = bvNone
+      TabOrder = 2
+      ExplicitWidth = 601
+      object Label1: TLabel
+        Left = 0
+        Top = 0
+        Width = 725
+        Height = 17
+        Align = alTop
+        Caption = 'Description'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Layout = tlCenter
+        ExplicitWidth = 71
+      end
+      object mmDescription: TMemo
+        Left = 0
+        Top = 17
+        Width = 725
+        Height = 106
+        Align = alClient
+        TabOrder = 0
+        ExplicitWidth = 601
+      end
     end
   end
-  object DS_Sales: TDataSource
-    DataSet = MTB_Sales
+  object DS_Payment: TDataSource
+    DataSet = MTB_Payment
     Left = 64
     Top = 320
   end
-  object MTB_Sales: TFDMemTable
+  object MTB_Payment: TFDMemTable
     FieldDefs = <>
     IndexDefs = <>
     FetchOptions.AssignedValues = [evMode]
@@ -284,27 +364,28 @@ object MainView: TMainView
     StoreDefs = True
     Left = 160
     Top = 320
-    object MTB_SalesCustomer: TStringField
-      FieldName = 'Customer'
+    object MTB_PaymentIdCustomer: TIntegerField
+      FieldName = 'id_customer'
+    end
+    object MTB_PaymentNameCustomer: TStringField
+      FieldName = 'name_customer'
       Size = 60
     end
-    object MTB_SalesQuantity: TIntegerField
-      FieldName = 'Quantity'
+    object MTB_PaymentSaleNumber: TIntegerField
+      FieldName = 'sale_number'
     end
-    object MTB_SalesPrice: TCurrencyField
-      FieldName = 'Price'
-      DisplayFormat = '#,##0.00'
+    object MTB_PaymentDate: TDateField
+      FieldName = 'date'
+      DisplayFormat = 'dd/mm/yyyy'
     end
-    object MTB_SalesTotal: TCurrencyField
-      FieldName = 'Total'
+    object MTB_PaymentValue: TCurrencyField
+      FieldName = 'value'
       DisplayFormat = '#,##0.00'
     end
   end
   object atScripter1: TatScripter
     DefaultLanguage = slPascal
     SaveCompiledCode = False
-    OnCompileError = ScripterError
-    OnRuntimeError = ScripterError
     ShortBooleanEval = True
     LibOptions.SearchPath.Strings = (
       '$(CURDIR)'

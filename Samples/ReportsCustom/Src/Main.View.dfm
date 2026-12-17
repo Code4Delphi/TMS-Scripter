@@ -14,7 +14,6 @@ object MainView: TMainView
   Font.Style = []
   KeyPreview = True
   Position = poScreenCenter
-  OnCloseQuery = FormCloseQuery
   OnCreate = FormCreate
   OnDestroy = FormDestroy
   TextHeight = 19
@@ -26,7 +25,6 @@ object MainView: TMainView
     Align = alTop
     BevelOuter = bvNone
     TabOrder = 0
-    ExplicitWidth = 1100
     DesignSize = (
       1302
       50)
@@ -88,7 +86,6 @@ object MainView: TMainView
       Enabled = False
       TabOrder = 4
       OnClick = btnRunClick
-      ExplicitLeft = 692
     end
     object btnExport: TButton
       Left = 1006
@@ -100,7 +97,6 @@ object MainView: TMainView
       Enabled = False
       TabOrder = 5
       OnClick = btnExportClick
-      ExplicitLeft = 804
     end
     object btnOpenInExcel: TButton
       Left = 1152
@@ -112,7 +108,6 @@ object MainView: TMainView
       Enabled = False
       TabOrder = 6
       OnClick = btnOpenInExcelClick
-      ExplicitLeft = 950
     end
   end
   object pnContent: TPanel
@@ -125,9 +120,6 @@ object MainView: TMainView
     Padding.Left = 12
     Padding.Right = 12
     TabOrder = 1
-    ExplicitTop = 58
-    ExplicitWidth = 1100
-    ExplicitHeight = 508
     object splitterPreview: TSplitter
       Left = 705
       Top = 0
@@ -268,8 +260,6 @@ object MainView: TMainView
         Version = '3.9.3.0'
         WordWrap = wwNone
         OnChange = mmScriptChange
-        ExplicitLeft = 7
-        ExplicitTop = 27
       end
     end
     object gBoxPreview: TGroupBox
@@ -284,9 +274,6 @@ object MainView: TMainView
       Padding.Right = 6
       Padding.Bottom = 6
       TabOrder = 1
-      ExplicitLeft = 542
-      ExplicitWidth = 546
-      ExplicitHeight = 508
       object memoPreview: TMemo
         Left = 8
         Top = 25
@@ -304,8 +291,6 @@ object MainView: TMainView
         ScrollBars = ssBoth
         TabOrder = 0
         WordWrap = False
-        ExplicitWidth = 530
-        ExplicitHeight = 475
       end
     end
   end
@@ -319,7 +304,6 @@ object MainView: TMainView
     Padding.Left = 12
     Padding.Right = 12
     TabOrder = 2
-    ExplicitWidth = 1100
     object lbStatus: TLabel
       Left = 12
       Top = 0
