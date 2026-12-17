@@ -15,7 +15,6 @@ object MainView: TMainView
   KeyPreview = True
   Position = poScreenCenter
   OnCreate = FormCreate
-  OnDestroy = FormDestroy
   TextHeight = 19
   object pnActions: TPanel
     Left = 0
@@ -260,6 +259,8 @@ object MainView: TMainView
         Version = '3.9.3.0'
         WordWrap = wwNone
         OnChange = mmScriptChange
+        ExplicitLeft = 7
+        ExplicitTop = 24
       end
     end
     object gBoxPreview: TGroupBox
@@ -473,7 +474,7 @@ object MainView: TMainView
     Left = 345
     Top = 422
   end
-  object OpenScript: TOpenDialog
+  object OpenDialog1: TOpenDialog
     DefaultExt = 'psc'
     Filter = 'Pascal scripts (*.psc)|*.psc'
     Options = [ofHideReadOnly, ofNoChangeDir, ofFileMustExist, ofEnableSizing]
@@ -481,7 +482,7 @@ object MainView: TMainView
     Left = 138
     Top = 514
   end
-  object SaveScript: TSaveDialog
+  object SaveDialog1: TSaveDialog
     DefaultExt = 'psc'
     Filter = 'Pascal scripts (*.psc)|*.psc'
     Options = [ofOverwritePrompt, ofHideReadOnly, ofNoChangeDir, ofEnableSizing]
@@ -489,7 +490,7 @@ object MainView: TMainView
     Left = 238
     Top = 514
   end
-  object SaveCSV: TSaveDialog
+  object SaveDialogCSV: TSaveDialog
     DefaultExt = 'csv'
     Filter = 'CSV files (*.csv)|*.csv'
     Options = [ofOverwritePrompt, ofHideReadOnly, ofNoChangeDir, ofEnableSizing]

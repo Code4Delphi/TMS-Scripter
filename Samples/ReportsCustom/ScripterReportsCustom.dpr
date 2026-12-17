@@ -3,8 +3,7 @@ program ScripterReportsCustom;
 uses
   Vcl.Forms,
   Main.View in 'Src\Main.View.pas' {MainView},
-  Report.Engine in 'Src\Report.Engine.pas',
-  Report.Script in 'Src\Report.Script.pas';
+  Report.Engine in 'Src\Report.Engine.pas';
 
 {$R *.res}
 

@@ -78,6 +78,5 @@ The sample contains 30 customers and 24 months. The monthly report shows gross s
 
 ## Source guide
 
-- [Main.View](Src/Main.View.pas) handles the form, script files, FireDAC connection, preview and export.
-- [Report.Script](Src/Report.Script.pas) exposes the commands and dataset to TMS Scripter.
+- [Main.View](Src/Main.View.pas) handles the form, script files, FireDAC connection, preview and export. `ConfigureScripter` registers the report commands and the `Orders` dataset. `RunScript` runs the editor contents and returns the CSV.
 - [Report.Engine](Src/Report.Engine.pas) sorts typed values in memory, groups rows, computes summaries and formats CSV cells.

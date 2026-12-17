@@ -60,7 +60,6 @@
             <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="Src\Report.Engine.pas"/>
-        <DCCReference Include="Src\Report.Script.pas"/>
         <BuildConfiguration Include="Debug">
             <Key>Cfg_1</Key>
             <CfgParent>Base</CfgParent>
