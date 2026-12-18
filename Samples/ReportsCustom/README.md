@@ -1,34 +1,34 @@
-# Custom CSV reports with TMS Scripter
+# Relatórios CSV personalizados com TMS Scripter
 
-Create reports at runtime in a Delphi VCL application. FireDAC reads 300 sample orders from SQLite. A Pascal script chooses the columns, grouping, sort order and summaries, or writes the rows directly.
+Crie relatórios em tempo de execução em uma aplicação Delphi VCL. O FireDAC lê 300 pedidos de exemplo de um banco SQLite. Um script Pascal define as colunas, o agrupamento, a ordenação e os resumos ou escreve as linhas diretamente.
 
-## Run the demo
+## Execute a demonstração
 
-1. Open `ScripterReportsCustom.dproj` in Delphi 12 with TMS Scripter and FireDAC installed. Select **Debug / Win32** and run.
-2. Click **Run** to preview `OrdersByCustomer.psc`. Change the report title or change the date sort direction from `DESC` to `ASC` and click **Run** again.
-3. Click **Export CSV** to choose where to save the preview, or **Open in Excel** to save a new copy in the Windows temporary folder (`%TEMP%`) and open it in Microsoft Excel. After editing the script, click **Run** again to refresh the preview.
-4. Use **Save As** to keep your own copy of a script. **New** starts a table with the order ID column. **Open** loads another `.psc` file.
+1. Abra `ScripterReportsCustom.dproj` no Delphi 12 com o TMS Scripter e o FireDAC instalados. Selecione **Debug / Win32** e execute o projeto.
+2. Clique em **Run** para visualizar o resultado de `OrdersByCustomer.psc`. Altere o título do relatório ou mude a ordenação por data de `DESC` para `ASC` e clique em **Run** novamente.
+3. Clique em **Export CSV** para escolher onde salvar o CSV da prévia ou em **Open in Excel** para salvar uma nova cópia na pasta temporária do Windows (`%TEMP%`) e abri-la no Microsoft Excel. Depois de editar o script, clique em **Run** novamente para atualizar a prévia.
+4. Use **Save As** para salvar uma cópia do script. **New** inicia uma tabela com a coluna de ID do pedido. **Open** carrega outro arquivo `.psc`.
 
-The project uses the default TMS Setup installation. Set the MSBuild property `TMSScripterDir` if your installation is elsewhere. Keep `Bin\Win32`, `Scripts` and `Data` in their original locations. The application resolves both folders from the executable path. It edits the actual files in `Scripts`, so a rebuild keeps your changes.
+O projeto usa o caminho padrão de instalação do TMS Setup. Defina a propriedade `TMSScripterDir` do MSBuild se a instalação estiver em outro local. Mantenha `Bin\Win32`, `Scripts` e `Data` em seus locais originais. A aplicação localiza `Scripts` e `Data` a partir do caminho do executável e edita os arquivos diretamente em `Scripts`, preservando as alterações quando você recompila o projeto.
 
-## Try the examples
+## Experimente os exemplos
 
-| Script | What to look for |
+| Script | O que observar |
 | --- | --- |
-| [AllOrders.psc](Scripts/AllOrders.psc) | One header and 300 data rows with all eight fields. Use this format for Excel filters and formulas. |
-| [OrdersByCustomer.psc](Scripts/OrdersByCustomer.psc) | Customer groups, newest orders first, quantity and net amount subtotals. |
-| [OrdersByMonth.psc](Scripts/OrdersByMonth.psc) | Calculated month and gross amount. Orders are grouped by year and month and sorted by gross amount. |
-| [OrdersSummary.psc](Scripts/OrdersSummary.psc) | Five operations with separate group and overall summaries. |
-| [CustomReport.psc](Scripts/CustomReport.psc) | Direct dataset access. Only the 184 orders with a discount are exported. |
+| [AllOrders.psc](Scripts/AllOrders.psc) | Um cabeçalho e 300 linhas de dados com os oito campos. Use esse formato para aplicar filtros e fórmulas no Excel. |
+| [OrdersByCustomer.psc](Scripts/OrdersByCustomer.psc) | Grupos por cliente, pedidos mais recentes primeiro e subtotais de quantidade e valor líquido. |
+| [OrdersByMonth.psc](Scripts/OrdersByMonth.psc) | Mês e valor bruto calculados. Os pedidos são agrupados por ano e mês e ordenados por valor bruto. |
+| [OrdersSummary.psc](Scripts/OrdersSummary.psc) | Cinco operações com resumos separados por grupo e para o total geral. |
+| [CustomReport.psc](Scripts/CustomReport.psc) | Acesso direto ao conjunto de dados. O script exporta apenas os 184 pedidos que têm desconto. |
 
-## Build a report
+## Crie um relatório
 
 ```pascal
 begin
   SetReportMode('Report');
-  SetTitle('Customer Sales');
-  AddColumn('customer_name', 'Customer');
-  AddColumn('total', 'Net Amount');
+  SetTitle('Vendas por cliente');
+  AddColumn('customer_name', 'Cliente');
+  AddColumn('total', 'Valor líquido');
   GroupBy('customer_name');
   OrderBy('total', 'DESC');
   AddSummary('total', 'SUM', 'Both');
@@ -36,23 +36,33 @@ begin
 end.
 ```
 
-Change `'Report'` to `'Table'` to keep the selected columns and sort order and omit the title, group rows and summaries. Use the table for spreadsheet calculations. Summing a structured report column can count details and subtotals twice.
+Troque `'Report'` por `'Table'` para manter as colunas selecionadas e a ordenação e omitir o título, as linhas de agrupamento e os resumos. Use o modo de tabela para fazer cálculos em planilhas. Ao somar uma coluna no modo de relatório, os valores das linhas de detalhe podem ser contados novamente nos subtotais.
 
-| Command | Behavior |
+| Comando | Comportamento |
 | --- | --- |
-| `SetReportMode(mode)` | Choose `Report` (default) or `Table`. |
-| `SetTitle(text)` | Set the report title. An empty string hides it. |
-| `AddColumn(field, caption)` | Append a field to the output in the order specified. |
-| `AddCalculatedColumn(name, caption)` | Register a Pascal function by name before using it as a column. |
-| `GroupBy(name)` | Start a group when the value changes. Repeat for nested groups. |
-| `OrderBy(name, direction)` | Use `ASC` or `DESC`. Groups take precedence, then the requested sort keys, then order ID. |
-| `AddSummary(name, operation, scope)` | Use `SUM`, `AVG`, `COUNT`, `MIN` or `MAX`. Select `Group`, `GrandTotal` or `Both` for each calculation. |
-| `GenerateReport` | Request automatic output after the main script finishes. |
-| `AddCell(value)` and `EndRow` | Write a custom row one cell at a time. Use these instead of `GenerateReport` for manual output. |
+| `SetReportMode(mode)` | Seleciona `Report` (padrão) ou `Table`. |
+| `SetTitle(text)` | Define o título do relatório. Uma string vazia oculta o título. |
+| `AddColumn(field, caption)` | Adiciona um campo à saída na ordem em que foi especificado. |
+| `AddCalculatedColumn(name, caption)` | Registra uma função Pascal pelo nome antes de usá-la como coluna. |
+| `GroupBy(name)` | Inicia um grupo quando o valor muda. Repita o comando para criar grupos aninhados. |
+| `OrderBy(name, direction)` | Use `ASC` ou `DESC`. A ordenação considera primeiro os grupos, depois os campos de ordenação solicitados e, por último, o ID do pedido. |
+| `AddSummary(name, operation, scope)` | Calcula `SUM`, `AVG`, `COUNT`, `MIN` ou `MAX` de acordo com o escopo informado. |
+| `GenerateReport` | Solicita a geração automática da saída após o término do bloco principal do script. |
+| `AddCell(value)` e `EndRow` | Permitem escrever uma linha personalizada, uma célula por vez. Use esses comandos para gerar a saída manualmente, sem chamar `GenerateReport`. |
 
-### Calculated columns
+### Escopo dos resumos
 
-Declare the function before the main block. Read the current order without moving the cursor. Return a number for a numeric column so it can be sorted and totaled before formatting.
+O parâmetro `scope` de `AddSummary` aceita os valores abaixo.
+
+| Valor          | Comportamento                             |
+| -------------- | ----------------------------------------- |
+| `'Group'`      | Calcula apenas o subtotal de cada grupo.  |
+| `'GrandTotal'` | Calcula apenas o total geral.             |
+| `'Both'`       | Calcula os subtotais e o total geral.      |
+
+### Colunas calculadas
+
+Declare a função antes do bloco principal. Leia o pedido atual sem mover o cursor. Para uma coluna numérica, retorne um número para que o relatório possa ordenar e totalizar os valores antes da formatação.
 
 ```pascal
 function GrossAmount;
@@ -62,21 +72,21 @@ begin
 end;
 ```
 
-Register it with `AddCalculatedColumn('GrossAmount', 'Gross Amount')`. The application evaluates the function once per order. Use its name in `GroupBy`, `OrderBy` and `AddSummary`. For example, `AddSummary('GrossAmount', 'AVG', 'Both')` averages orders in each group and all orders in the report independently.
+Registre a função com `AddCalculatedColumn('GrossAmount', 'Valor bruto')`. A aplicação executa a função uma vez por pedido. Use o nome da função em `GroupBy`, `OrderBy` e `AddSummary`. Por exemplo, `AddSummary('GrossAmount', 'AVG', 'Both')` calcula separadamente a média do valor bruto dos pedidos de cada grupo e a média de todos os pedidos do relatório.
 
-### Direct access to orders
+### Acesso direto aos pedidos
 
-The read-only `Orders` dataset exposes `id`, `id_customer`, `customer_name`, `date`, `unit_price`, `quantity`, `discount` and `total`. The discount is a monetary amount applied once per order. The net amount is `unit_price * quantity - discount`.
+O conjunto de dados `Orders` é somente para leitura e disponibiliza os campos `id`, `id_customer`, `customer_name`, `date`, `unit_price`, `quantity`, `discount` e `total`. O desconto é um valor monetário aplicado uma vez por pedido. O valor líquido é `unit_price * quantity - discount`.
 
-Use `Orders.First`, `Orders.Eof`, `Orders.FieldByName` and `Orders.Next` to choose which rows to write. Both output paths handle quoting and separators. Only run scripts you trust.
+Use `Orders.First`, `Orders.Eof`, `Orders.FieldByName` e `Orders.Next` para escolher quais linhas escrever. A geração automática e a manual tratam as aspas e os separadores do CSV. Execute apenas scripts em que você confia.
 
-## Check the CSV
+## Confira o CSV
 
-Files use UTF-8 with a BOM, semicolons, decimal commas and dates in `dd/MM/yyyy` for Excel with Brazilian regional settings. If Excel uses a different separator, import the file with **Data > From Text/CSV** and select the semicolon delimiter.
+Os arquivos usam UTF-8 com BOM, ponto e vírgula como separador de campos, vírgula como separador decimal e datas no formato `dd/MM/yyyy` para o Excel com as configurações regionais do Brasil. Se o Excel usar outro separador, importe o arquivo em **Dados > De Texto/CSV** e selecione o ponto e vírgula como delimitador.
 
-The sample contains 30 customers and 24 months. The monthly report shows gross sales of **1,382,130.30**, discounts of **103,551.95** and net sales of **1,278,578.35**. The CSV displays the net total as `1278578,35`.
+A base de exemplo contém 30 clientes e cobre 24 meses. O relatório mensal mostra vendas brutas de **1.382.130,30**, descontos de **103.551,95** e vendas líquidas de **1.278.578,35**. No CSV, o total líquido aparece como `1278578,35`.
 
-## Source guide
+## Guia do código-fonte
 
-- [Main.View](Src/Main.View.pas) handles the form, script files, FireDAC connection, preview and export. `ConfigureScripter` registers the report commands and the `Orders` dataset. `RunScript` runs the editor contents and returns the CSV.
-- [Report.Engine](Src/Report.Engine.pas) sorts typed values in memory, groups rows, computes summaries and formats CSV cells.
+- [Main.View](Src/Main.View.pas) gerencia o formulário, os arquivos de script, a conexão com o FireDAC, a prévia e a exportação. `ConfigureScripter` registra os comandos de relatório e o conjunto de dados `Orders`. `RunScript` executa o conteúdo do editor e retorna o CSV.
+- [Report.Engine](Src/Report.Engine.pas) ordena os valores em memória conforme seus tipos, agrupa linhas, calcula os resumos e formata as células do CSV.
