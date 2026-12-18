@@ -56,9 +56,9 @@ O parâmetro `scope` de `AddSummary` aceita os valores abaixo.
 
 | Valor          | Comportamento                             |
 | -------------- | ----------------------------------------- |
-| 'Group'      | Calcula apenas o subtotal de cada grupo.  |
-| 'GrandTotal' | Calcula apenas o total geral.             |
-| 'Both'       | Calcula os subtotais e o total geral.      |
+| `Group`      | Calcula apenas o subtotal de cada grupo  |
+| `GrandTotal` | Calcula apenas o total geral             |
+| `Both`       | Calcula os subtotais e o total geral      |
 
 ### Colunas calculadas
 
