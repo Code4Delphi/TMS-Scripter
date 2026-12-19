@@ -15,6 +15,7 @@ Automatize tarefas e **personalize regras de negócio** sem recompilar o projeto
 - [TMS Scripter #04 - Pascal, JavaScript e Basic no Mesmo Aplicativo Delphi](https://www.youtube.com/watch?v=kN0ko1ovb94&list=PLJMTALPbC9oA)
 - [TMS Scripter #05 - DataSet e Registro de Bibliotecas Prontas e Personalizadas](https://www.youtube.com/watch?v=u7nRuHRdgQ8&list=PLJMTALPbC9oA)
 - [TMS Scripter #06 - Crie sua IDE para Delphi, JavaScript e Basic com Editor, Designer e Depurador](https://www.youtube.com/watch?v=tI_9IsoOGyo&list=PLJMTALPbC9oA)
+- [Crie Relatórios Personalizados sem Recompilar a Aplicação - TMS Scripter #07](https://www.youtube.com/watch?v=Tl8jXzbIFw0&list=PLJMTALPbC9oA)
 
 ## Exemplos
 
